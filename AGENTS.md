@@ -25,10 +25,9 @@ When speaking directly to a human (and, ideally, when composing text that a huma
 - Do no create unnecessary new abstractions
 - Always use coherent sources of truth.
 - Always separate concerns.
-- Always go for flexibility, modularity and simplicity when it comes to syntax. Keep things short, but accurateà
+- Always go for flexibility, modularity and simplicity when it comes to syntax. Keep things short, but accurate
 - Simplicity first: minimum code, any overengineering shows at a glance
 - Do not create implicit state machines: model states explicitly (one status value), never through combinations of booleans.
-- Atomic structure: `components/atoms`, `components/molecules`, `components/organisms`.
 - Reusable pure logic goes into small utils (`utils/`).
 
 ## Documents architecture
