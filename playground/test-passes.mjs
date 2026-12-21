@@ -79,6 +79,25 @@ try {
     const { bloom = 0, grade = 0 } = info.timings;
     console.log(`V2 light chain at ${info.width}x${info.height}: ${Object.entries(info.timings).map(([k, v]) => `${k} ${v.toFixed(3)} ms`).join(", ")}; bloom+grade ${(bloom + grade).toFixed(3)} ms`);
   }
+  // V2 debug panel DOM check
+  if (info.supported) {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(`${base}passes.html?pass=light-chain&debug`);
+    await page.waitForFunction(() => {
+      const txt = [...document.querySelectorAll("pre")].map((p) => p.textContent ?? "").join("\n");
+      return /bloom\s+\d+\.\d+\s*ms/.test(txt) && /grade\s+\d+\.\d+\s*ms/.test(txt);
+    }, null, { timeout: 15000 });
+    const dbg = await page.evaluate(() => [...document.querySelectorAll("pre")].map((p) => p.textContent ?? "").join("\n").trim().replace(/\n/g, " | "));
+    console.log(`ok   V2 debug panel DOM timings: ${dbg}`);
+  }
+  // VA1 distinct-looks check across passes
+  const bloomPng = readFileSync(new URL("bloom.png", goldens));
+  const gradePng = readFileSync(new URL("grade.png", goldens));
+  const fogPng = readFileSync(new URL("fog.png", goldens));
+  const dGrade = (await compare(page, bloomPng, gradePng)).diff;
+  const dFog = (await compare(page, bloomPng, fogPng)).diff;
+  if (dGrade <= 10 || dFog <= 10) throw new Error(`VA1 distinct looks too close: bloom-grade=${dGrade.toFixed(2)}, bloom-fog=${dFog.toFixed(2)}`);
+  console.log(`ok   VA1 distinct looks: bloom-vs-grade diff ${dGrade.toFixed(2)}, bloom-vs-fog diff ${dFog.toFixed(2)}`);
 } finally {
   await browser.close();
   await server.close();

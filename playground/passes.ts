@@ -102,7 +102,7 @@ const app = document.getElementById("app")!;
 const hud = document.getElementById("hud")!;
 if (location.search.includes("capture")) hud.remove();
 
-mount(app, ({ device, context, format, shader, setPassTimings }) => {
+mount(app, ({ device, context, format, shader, setPassTimings, own }) => {
   const timer = createGpuTimer(device);
   setPassTimings(timer.timings);
   const hdr = "rgba16float";
@@ -132,6 +132,14 @@ mount(app, ({ device, context, format, shader, setPassTimings }) => {
 
   let w = 1, h = 1, frame = 0;
   let textures: GPUTexture[] = [];
+  own(() => {
+    for (const p of passes) p.destroy();
+    shadow.destroy();
+    timer.destroy();
+    ubo.destroy();
+    blank.destroy();
+    for (const t of textures) t.destroy();
+  });
   let a!: GPUTextureView, b!: GPUTextureView, depth!: GPUTextureView;
   const eye: V3 = [0, 2.6, 7], sun = norm([0.5, 0.8, 0.3]);
   const info = { mode, supported: timer.supported, timings: timer.timings, width: 0, height: 0 };
