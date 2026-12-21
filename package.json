@@ -5,7 +5,7 @@
   "packageManager": "pnpm@12.14.0",
   "scripts": {
     "build": "pnpm --filter @hephaestos/kit build",
-    "typecheck": "pnpm --filter @hephaestos/kit typecheck && pnpm --filter playground exec tsc --noEmit",
+    "typecheck": "pnpm --filter @hephaestos/kit typecheck && pnpm --filter create-hephaestos typecheck && pnpm --filter playground exec tsc --noEmit",
     "test": "pnpm -r test",
     "changeset": "changeset",
     "play": "pnpm build && pnpm --filter playground dev",

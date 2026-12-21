@@ -173,7 +173,20 @@ importers:
         specifier: ^5.8.0
         version: 5.9.3
 
-  packages/create-hephaestos: {}
+  packages/create-hephaestos:
+    devDependencies:
+      '@hephaestos/kit':
+        specifier: workspace:*
+        version: link:../kit
+      '@webgpu/types':
+        specifier: ^0.1.60
+        version: 0.1.74
+      typescript:
+        specifier: ^5.8.0
+        version: 5.9.3
+      vite:
+        specifier: ^8.0.0
+        version: 8.4.4
 
   packages/kit:
     devDependencies:
