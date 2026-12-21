@@ -46,9 +46,9 @@ export class Studio implements Scene {
   static async create(ctx: SceneContext, json: unknown) {
     const { device, format } = ctx;
     const graph = parseGraph(json, STEPS);
-    const module = (code: string) => device.createShaderModule({ code: head + code });
-    const shaded = module([studio, ggx, material, sceneSrc].join("\n"));
-    const toned = module([srgb, agx, pbrNeutral, tonemap].join("\n"));
+    ctx.setGraph(graph);
+    const shaded = ctx.shader(head + [studio, ggx, material, sceneSrc].join("\n"), "studio");
+    const toned = ctx.shader(head + [srgb, agx, pbrNeutral, tonemap].join("\n"), "tonemap");
     const tonemapper = TONEMAPPERS[(graph.settings as Settings).tonemap] ?? 0;
     const [shade, tone] = await Promise.all([
       device.createRenderPipelineAsync({

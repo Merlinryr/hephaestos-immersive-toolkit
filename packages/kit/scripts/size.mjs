@@ -1,0 +1,20 @@
+import { build } from "esbuild";
+import { gzipSync } from "node:zlib";
+import { readFileSync } from "node:fs";
+
+const BUDGET = { shell: 3, graph: 1.5, utils: 1, wgsl: 2, input: 1.5, dom: 1, debug: 1.5, preload: 1 };
+const { exports } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url)));
+let fail = false;
+for (const [key, { default: file }] of Object.entries(exports)) {
+  const name = key.slice(2);
+  const { outputFiles } = await build({
+    entryPoints: [new URL("../" + file, import.meta.url).pathname.replace(/^\/(\w:)/, "$1")],
+    bundle: true, minify: true, write: false, format: "esm",
+  });
+  const kb = gzipSync(outputFiles[0].contents).length / 1024;
+  const max = BUDGET[name];
+  const ok = max !== undefined && kb <= max;
+  fail ||= !ok;
+  console.log(`${ok ? "ok  " : "FAIL"} ${name.padEnd(8)} ${kb.toFixed(2).padStart(6)} KB / ${max ?? "?"} KB`);
+}
+process.exit(fail ? 1 : 0);

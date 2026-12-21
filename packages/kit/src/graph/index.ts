@@ -1,5 +1,15 @@
 export type Step = { name: string; timeScale: number }
-export type Graph = { version: number; stages: Record<string, Step[]>; chain: string[]; settings: Record<string, unknown> }
+export type Graph = {
+	version: number
+	stages: Record<string, Step[]>
+	chain: string[]
+	settings: Record<string, unknown>
+	degrade: string[]
+	stepNames: string[]
+	setEnabled(name: string, enabled: boolean): void
+	isEnabled(name: string): boolean
+	toJSON(): Record<string, unknown>
+}
 
 type Obj = Record<string, any>
 type Ctx = { on: boolean; scale: number; clock?: string }
@@ -16,7 +26,8 @@ const opt = (v: unknown, type: string, d: any, what: string) => {
 
 export function parseGraph(json: unknown, steps: readonly string[]): Graph {
 	need(isObj(json), 'graph must be an object')
-	const { version, nodes, output, settings = {} } = json
+	const raw: Obj = structuredClone(json)
+	const { version, nodes, output, settings = {}, degrade = [] } = raw
 	need(Number.isInteger(version) && version > 0, `bad version: ${version}`)
 	need(Array.isArray(nodes), 'nodes must be an array')
 	need(isObj(settings), 'settings must be an object')
@@ -55,15 +66,15 @@ export function parseGraph(json: unknown, steps: readonly string[]): Graph {
 	need(typeof output === 'string', 'missing output')
 	const chain = follow(output, lib, 'output', () => {}).reverse()
 
-	const seen = new Set<string>()
+	const seen = new Map<string, Obj>()
 	const leaves = new Set<string>()
-	const stages: Record<string, Step[]> = {}
+	let stages: Record<string, Step[]> = {}
 	const walk = (list: unknown, out: Step[], ctx: Ctx, declared: Set<string>) => {
 		need(Array.isArray(list), 'stage steps must be an array')
 		for (const s of list) {
 			need(isObj(s) && typeof s.name === 'string' && s.name, 'step needs a name')
 			need(!seen.has(s.name), `duplicate step: ${s.name}`)
-			seen.add(s.name)
+			seen.set(s.name, s)
 			const group = s.type === 'Group'
 			need(group || s.type === undefined, `unknown step type "${s.type}" on ${s.name}`)
 			const clock = s.clock ?? ctx.clock
@@ -86,14 +97,22 @@ export function parseGraph(json: unknown, steps: readonly string[]): Graph {
 			if (next.on) out.push({ name: s.name, timeScale: next.scale * (clock === undefined ? 1 : clocks.get(clock)!) })
 		}
 	}
-	for (const n of byName.values()) {
-		if (n.type !== 'Renderer' || n.stages === undefined) continue
-		need(isObj(n.stages), `stages of ${n.name} must be an object`)
-		need(n.clock === undefined || clocks.has(n.clock), `unknown clock "${n.clock}" on ${n.name}`)
-		for (const [stage, list] of Object.entries<unknown>(n.stages)) {
-			walk(list, (stages[stage] ??= []), { on: true, scale: 1, clock: n.clock }, new Set())
+	const compile = () => {
+		seen.clear()
+		stages = {}
+		for (const n of byName.values()) {
+			if (n.type !== 'Renderer' || n.stages === undefined) continue
+			need(isObj(n.stages), `stages of ${n.name} must be an object`)
+			need(n.clock === undefined || clocks.has(n.clock), `unknown clock "${n.clock}" on ${n.name}`)
+			for (const [stage, list] of Object.entries<unknown>(n.stages)) {
+				walk(list, (stages[stage] ??= []), { on: true, scale: 1, clock: n.clock }, new Set())
+			}
 		}
+		return stages
 	}
+	compile()
+	need(Array.isArray(degrade), 'degrade must be an array')
+	for (const d of degrade) need(seen.has(d), `unknown degrade step "${d}"`)
 
 	const reg = new Set<string>()
 	for (const s of steps) {
@@ -102,5 +121,24 @@ export function parseGraph(json: unknown, steps: readonly string[]): Graph {
 		need(leaves.has(s), `registered step missing from graph: ${s}`)
 	}
 	for (const s of leaves) need(reg.has(s), `step not registered: ${s}`)
-	return { version: version as number, stages, chain, settings }
+	const find = (name: string) => {
+		const s = seen.get(name)
+		need(s, `unknown step "${name}"`)
+		return s
+	}
+	const graph: Graph = {
+		version: version as number,
+		stages,
+		chain,
+		settings,
+		degrade: [...degrade],
+		stepNames: [...seen.keys()],
+		setEnabled(name, enabled) {
+			find(name).enabled = enabled
+			graph.stages = compile()
+		},
+		isEnabled: (name) => find(name).enabled !== false,
+		toJSON: () => structuredClone({ ...raw, settings }),
+	}
+	return graph
 }

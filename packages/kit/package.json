@@ -30,11 +30,20 @@
     "./dom": {
       "types": "./dist/dom/index.d.ts",
       "default": "./dist/dom/index.js"
+    },
+    "./debug": {
+      "types": "./dist/debug/index.d.ts",
+      "default": "./dist/debug/index.js"
+    },
+    "./preload": {
+      "types": "./dist/preload/index.d.ts",
+      "default": "./dist/preload/index.js"
     }
   },
   "scripts": {
     "build": "tsc -p .",
-    "test": "node --test \"src/**/*.test.ts\" \"test/**/*.test.ts\""
+    "test": "node --test \"src/**/*.test.ts\" \"test/**/*.test.ts\"",
+    "size": "node scripts/size.mjs"
   },
   "devDependencies": {
     "@webgpu/types": "^0.1.60",

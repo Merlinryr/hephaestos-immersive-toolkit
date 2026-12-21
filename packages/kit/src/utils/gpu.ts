@@ -30,3 +30,10 @@ export function fullscreenPass(
   pass.draw(3);
   pass.end();
 }
+
+export async function checkShader(module: GPUShaderModule, label = "shader") {
+  const { messages } = await module.getCompilationInfo();
+  return messages
+    .filter((m) => m.type === "error")
+    .map((m) => `${label}:${m.lineNum}:${m.linePos} ${m.message}`);
+}

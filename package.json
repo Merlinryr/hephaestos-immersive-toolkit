@@ -9,7 +9,8 @@
     "changeset": "changeset",
     "play": "pnpm build && pnpm --filter playground dev",
     "play:build": "pnpm build && pnpm --filter playground build",
-    "play:capture": "pnpm build && pnpm --filter playground capture"
+    "play:capture": "pnpm build && pnpm --filter playground capture",
+    "size": "pnpm --filter @hephaestos/kit size"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.0",

@@ -130,3 +130,25 @@ test('registration', () => {
 	bad(() => {}, /duplicate registered step: Shade/, [...STEPS, 'Shade'])
 	bad(() => {}, /registered step missing from graph: Quality/, [...STEPS, 'Quality'])
 })
+
+test('degrade, setEnabled, isEnabled, toJSON', () => {
+	const g = base() as any
+	g.degrade = ['Quality', 'Shade']
+	const p = parseGraph(g, STEPS)
+	assert.deepEqual(p.degrade, ['Quality', 'Shade'])
+	assert.deepEqual(p.stepNames, ['MoveCamera', 'WriteUniforms', 'Shade', 'Quality', 'Bloom'])
+	assert.equal(p.isEnabled('Bloom'), false)
+	p.setEnabled('Bloom', true)
+	assert.deepEqual(p.stages.draw.map((s) => s.name), ['Shade', 'Bloom'])
+	p.setEnabled('Quality', false)
+	assert.deepEqual(p.stages.draw.map((s) => s.name), ['Shade'])
+	p.settings.exposure = 2
+	const out = p.toJSON() as any
+	assert.equal(out.settings.exposure, 2)
+	assert.equal(out.nodes[3].stages.draw[1].enabled, false)
+	assert.equal(g.nodes[3].stages.draw[1].enabled, true)
+	assert.deepEqual(parseGraph(out, STEPS).stages.draw.map((s) => s.name), ['Shade'])
+	assert.throws(() => p.setEnabled('Ghost', true), /unknown step "Ghost"/)
+	bad((x: any) => (x.degrade = ['Ghost']), /unknown degrade step "Ghost"/)
+	bad((x: any) => (x.degrade = 'Shade'), /degrade must be an array/)
+})

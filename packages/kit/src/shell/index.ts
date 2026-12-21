@@ -1,13 +1,30 @@
 import { createDevicePool } from "./device.ts";
-import { clampDelta, pixelRatio } from "../utils/index.ts";
+import { createQuality, type QualityState } from "./quality.ts";
+import { checkShader, clampDelta, pixelRatio } from "../utils/index.ts";
+import type { Graph } from "../graph/index.ts";
 
-export type Status = "loading" | "running" | "lost" | "fallback";
+export { createQuality } from "./quality.ts";
+export type { QualityOptions, QualityState } from "./quality.ts";
+
+export type Status = "loading" | "running" | "degraded" | "lost" | "fallback";
+export type Tier = "A" | "B" | "C";
+export type KitError = { kind: "device-lost" | "uncaptured" | "shader" | "boot"; message: string; context?: string; cause?: unknown };
+export type StatusDetail = { status: Status; tier: Tier; level: number; error?: KitError };
 
 export interface SceneContext {
   device: GPUDevice;
   context: GPUCanvasContext;
   canvas: HTMLCanvasElement;
   format: GPUTextureFormat;
+  signal: AbortSignal;
+  own: (fn: () => void) => void;
+  shader: (code: string, label?: string) => GPUShaderModule;
+  setGraph: (graph: Graph) => void;
+}
+
+export interface WebGL2Context {
+  gl: WebGL2RenderingContext;
+  canvas: HTMLCanvasElement;
   signal: AbortSignal;
   own: (fn: () => void) => void;
 }
@@ -17,99 +34,193 @@ export interface Scene {
   resize?(width: number, height: number): void;
 }
 
+export interface MountHandle {
+  destroy(): void;
+  readonly status: Status;
+  readonly tier: Tier;
+  readonly time: number;
+  readonly frameMs: number;
+  readonly quality: QualityState | undefined;
+  readonly graph: Graph | undefined;
+  readonly canvas: HTMLCanvasElement | undefined;
+  readonly capture: { frame(): Promise<void> } | undefined;
+}
+
+export interface DebugModule {
+  attach(handle: MountHandle, signal: AbortSignal): unknown;
+}
+
 export interface MountOptions {
   coarsePixels?: number;
   finePixels?: number;
   maxDelta?: number;
   maxPending?: number;
+  maxRetries?: number;
   capture?: boolean;
-  onStatus?: (status: Status, error?: unknown) => void;
+  adaptive?: boolean;
+  graph?: Graph;
+  fallback?: string;
+  webgl2?: (ctx: WebGL2Context) => void | Promise<void>;
+  debug?: () => Promise<DebugModule>;
+  onStatus?: (status: Status, error?: KitError) => void;
+  onError?: (error: KitError) => void;
 }
 
 const acquire = createDevicePool(async () => {
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
-  return adapter && adapter.requestDevice();
+  const requiredFeatures: GPUFeatureName[] = adapter?.features.has("timestamp-query") ? ["timestamp-query"] : [];
+  return adapter && adapter.requestDevice({ requiredFeatures });
 });
 
 const STEP = 1 / 60;
-const messages = {
-  fallback: "WebGPU not supported",
-  lost: "The GPU connection was lost. Reload to restart.",
-};
 
 export function mount(
   element: HTMLElement,
   scene: (ctx: SceneContext) => Scene | Promise<Scene>,
   opts: MountOptions = {},
-) {
-  const { coarsePixels = 0.95e6, finePixels = 1.85e6, maxDelta = 0.1, maxPending = 2, onStatus } = opts;
+): MountHandle {
+  const { coarsePixels = 0.95e6, finePixels = 1.85e6, maxDelta = 0.1, maxPending = 2, maxRetries = 2, onStatus, onError } = opts;
   const owned = element instanceof HTMLCanvasElement;
   const abort = new AbortController();
   const { signal } = abort;
-  const cleanup: (() => void)[] = [];
-  const own = (fn: () => void) => void cleanup.push(fn);
-  const listen = (target: EventTarget, type: string, fn: EventListener) => {
-    target.addEventListener(type, fn, { signal });
+  const listen = (target: EventTarget, type: string, fn: EventListener, s = signal) => {
+    target.addEventListener(type, fn, { signal: s });
   };
+  const captureMode = opts.capture ?? location.search.includes("capture");
   let status: Status = "loading";
+  let tier: Tier = "A";
   let time = 0;
   let frames = 0;
+  let frameMs = 0;
+  let retries = 0;
+  let graph = opts.graph;
+  let quality: ReturnType<typeof createQuality> | undefined;
+  let canvas: HTMLCanvasElement | undefined;
   let capture: { frame(): Promise<void> } | undefined;
+  // one session per GPU attempt: device loss tears it down without ending the mount
+  let session: { abort: AbortController; cleanup: (() => void)[] } | undefined;
 
-  const set = (next: Status, error?: unknown) => {
+  const set = (next: Status, error?: KitError) => {
     status = next;
+    element.dataset.status = next;
+    element.dataset.tier = tier;
+    const detail: StatusDetail = { status, tier, level: quality?.state.level ?? 0, error };
+    element.dispatchEvent(new CustomEvent("hephaestos:status", { bubbles: true, detail }));
     onStatus?.(next, error);
+  };
+  const report = (error: KitError) => onError?.(error);
+  const open = () => {
+    const s = { abort: new AbortController(), cleanup: [] as (() => void)[] };
+    abort.signal.addEventListener("abort", () => close(s), { once: true });
+    return (session = s);
+  };
+  const close = (s = session) => {
+    if (!s || s.abort.signal.aborted) return;
+    s.abort.abort();
+    while (s.cleanup.length) s.cleanup.pop()!();
+    if (session === s) session = undefined;
   };
   const destroy = () => {
     if (signal.aborted) return;
     abort.abort();
-    while (cleanup.length) cleanup.pop()!();
     if (!owned) element.replaceChildren();
   };
-  const fail = (next: "lost" | "fallback", error?: unknown) => {
-    if (signal.aborted) return;
-    set(next, error);
-    destroy();
-    if (!owned) element.textContent = messages[next];
+  const makeCanvas = () => {
+    if (owned) return element;
+    const c = document.createElement("canvas");
+    c.style.cssText = "display:block;width:100%;height:100%";
+    element.replaceChildren(c);
+    return c;
   };
 
-  const handle = {
+  const handle: MountHandle = {
     destroy,
     get status() { return status; },
+    get tier() { return tier; },
     get time() { return time; },
+    get frameMs() { return frameMs; },
+    get quality() { return quality?.state; },
+    get graph() { return graph; },
+    get canvas() { return canvas; },
     get capture() { return capture; },
   };
 
-  const boot = async () => {
-    if (!navigator.gpu) return fail("fallback");
-    const lease = await acquire((info) => fail("lost", info));
-    if (!lease) return fail("fallback");
-    if (signal.aborted) return lease.release();
+  const fallback = async (error?: KitError) => {
+    if (signal.aborted) return;
+    close();
+    if (opts.webgl2) {
+      const s = open();
+      canvas = makeCanvas();
+      const gl = canvas.getContext("webgl2");
+      try {
+        if (!gl) throw new Error("WebGL2 not supported");
+        tier = "B";
+        await opts.webgl2({ gl, canvas, signal: s.abort.signal, own: (fn) => void s.cleanup.push(fn) });
+        if (!signal.aborted) set("fallback", error);
+        return;
+      } catch (cause) {
+        report({ kind: "boot", message: "WebGL2 tier failed", cause });
+        close(s);
+      }
+    }
+    tier = "C";
+    canvas = undefined;
+    if (!owned) element.textContent = opts.fallback ?? "WebGPU not supported";
+    set("fallback", error);
+  };
+
+  const lost = (info: unknown) => {
+    if (signal.aborted) return;
+    const error: KitError = { kind: "device-lost", message: (info as GPUDeviceLostInfo)?.message ?? "device lost", cause: info };
+    report(error);
+    close();
+    if (retries++ >= maxRetries) return void fallback(error);
+    set("lost", error);
+    setTimeout(() => start().catch(failBoot), 250 * retries);
+  };
+
+  const start = async () => {
+    if (signal.aborted) return;
+    if (!navigator.gpu) return fallback();
+    const s = open();
+    const own = (fn: () => void) => void s.cleanup.push(fn);
+    const live = s.abort.signal;
+    const lease = await acquire(lost);
+    if (!lease) return fallback();
+    if (live.aborted) return lease.release();
     own(lease.release);
     const { device } = lease;
-    listen(device, "uncapturederror", (e) => onStatus?.(status, (e as GPUUncapturedErrorEvent).error));
+    listen(device, "uncapturederror", (e) => {
+      const cause = (e as GPUUncapturedErrorEvent).error;
+      report({ kind: "uncaptured", message: cause.message, cause });
+    }, live);
 
-    const canvas = owned ? element : document.createElement("canvas");
-    if (!owned) {
-      canvas.style.cssText = "display:block;width:100%;height:100%";
-      element.replaceChildren(canvas);
-    }
-    const context = canvas.getContext("webgpu")!;
+    tier = "A";
+    canvas = makeCanvas();
+    const c = canvas;
+    const context = c.getContext("webgpu")!;
     const format = navigator.gpu.getPreferredCanvasFormat();
     context.configure({ device, format, alphaMode: "opaque" });
     if (!owned) own(() => context.unconfigure());
 
-    const s = await scene({ device, context, canvas, format, signal, own });
-    if (signal.aborted) return;
+    const shader = (code: string, label?: string) => {
+      const module = device.createShaderModule({ code, label });
+      checkShader(module, label).then((errs) => {
+        if (errs.length) report({ kind: "shader", message: errs[0], context: errs.join("\n") });
+      });
+      return module;
+    };
+    const sc = await scene({ device, context, canvas: c, format, signal: live, own, shader, setGraph: (g) => void (graph = g) });
+    if (live.aborted) return;
 
     const coarse = matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
     const budget = coarse ? coarsePixels : finePixels;
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = element;
-      const r = pixelRatio(w, h, devicePixelRatio, budget);
-      canvas.width = Math.max(1, Math.round(w * r));
-      canvas.height = Math.max(1, Math.round(h * r));
-      s.resize?.(canvas.width, canvas.height);
+      const r = pixelRatio(w, h, devicePixelRatio, budget) * (quality?.state.scale ?? 1);
+      c.width = Math.max(1, Math.round(w * r));
+      c.height = Math.max(1, Math.round(h * r));
+      sc.resize?.(c.width, c.height);
     };
     const ro = new ResizeObserver(resize);
     ro.observe(element);
@@ -117,7 +228,7 @@ export function mount(
     resize();
 
     const step = (dt: number) => {
-      s.draw(dt, time);
+      sc.draw(dt, time);
       time += dt;
     };
     const stepFixed = () => {
@@ -125,8 +236,8 @@ export function mount(
       time = ++frames * STEP;
     };
 
-    set("running");
-    if (opts.capture ?? location.search.includes("capture")) {
+    if (captureMode) {
+      set("running");
       capture = {
         async frame() {
           stepFixed();
@@ -138,31 +249,54 @@ export function mount(
       return;
     }
 
+    quality ??= opts.adaptive === false ? undefined : createQuality({ degrade: graph?.degrade });
+    const apply = (q: QualityState) => {
+      for (const name of graph?.degrade ?? []) graph!.setEnabled(name, !q.disabledSteps.includes(name));
+      resize();
+      set(q.degraded ? "degraded" : "running");
+    };
+    if (quality?.state.degraded) apply(quality.state);
+    else set("running");
+
     let raf = 0;
     let last = 0;
     let pending = 0;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      const dt = clampDelta((now - last) / 1000, maxDelta);
+      frameMs = now - last;
+      const dt = clampDelta(frameMs / 1000, maxDelta);
       last = now;
+      const q = quality?.sample(frameMs);
+      if (q) apply(q);
       if (pending >= maxPending) return;
       step(dt);
       pending++;
       device.queue.onSubmittedWorkDone().then(() => pending--);
     };
-    const start = () => {
+    const run = () => {
       last = performance.now();
       raf = requestAnimationFrame(tick);
     };
     listen(document, "visibilitychange", () => {
       cancelAnimationFrame(raf);
-      if (!document.hidden) start();
-    });
+      if (!document.hidden) run();
+    }, live);
     own(() => cancelAnimationFrame(raf));
-    if (!document.hidden) start();
+    if (!document.hidden) run();
+  };
+
+  const failBoot = (cause: unknown) => {
+    const error: KitError = { kind: "boot", message: String((cause as Error)?.message ?? cause), cause };
+    report(error);
+    return fallback(error);
   };
 
   listen(window, "pagehide", destroy);
-  boot().catch((e) => fail("fallback", e));
+  set("loading");
+  const booted = start().catch(failBoot);
+  // after boot so the panel sees the graph set by the scene
+  if (opts.debug && location.search.includes("debug")) {
+    booted.then(opts.debug).then((m) => signal.aborted || m.attach(handle, signal), (cause) => report({ kind: "boot", message: "debug panel failed", cause }));
+  }
   return handle;
 }
