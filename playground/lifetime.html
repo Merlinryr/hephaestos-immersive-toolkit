@@ -5,7 +5,7 @@
 <pre id="out"></pre>
 <div id="host" style="width:320px;height:240px"></div>
 <script type="module">
-import { mount } from "../dist/shell/index.js";
+import { mount } from "@hephaestos/kit/shell";
 const out = (s) => (document.getElementById("out").textContent += s + "\n");
 const scene = ({ device, context }) => ({
   draw(_dt, t) {

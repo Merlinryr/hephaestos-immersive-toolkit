@@ -27,3 +27,4 @@
 ## Log
 - 2026-12-21: Record created.
 - 2026-12-21: R1–R6 and V1–V3 done. V2: 7.1 KB gzipped JS. V3: 240-frame capture, first vs wrap frame max diff 1/255. Fixed transposed AgX matrices in `kit/wgsl`. R7 open: CLI works locally (`node packages/create-hephaestos/index.mjs <name> --kit link:<path>`), `pnpm create hephaestos` needs the packages published. VA1 open (author).
+- 2026-12-21: `playground/` (workspace package made by the CLI) replaces the out-of-repo test project and `tools/serve.mjs`. `pnpm play`, `pnpm play:build`, `pnpm play:capture`; `lifetime.html` holds the M01 V4 and VA1 page.

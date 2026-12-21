@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hephaestos</title>
+  <style>
+    html, body, #app { margin: 0; width: 100%; height: 100%; background: #08080a; color: #ccc; font: 16px system-ui }
+    #fallback { display: none; position: fixed; inset: 0; place-content: center; justify-items: center; gap: 1rem }
+    #fallback video { max-width: 100%; max-height: 80vh }
+    body[data-status=fallback] #fallback { display: grid }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="fallback">
+    <video src="/capture.mp4" poster="/poster.png" autoplay muted loop playsinline></video>
+    <p>WebGPU is not available in this browser.</p>
+  </div>
+  <script type="module" src="/main.ts"></script>
+</body>
+</html>

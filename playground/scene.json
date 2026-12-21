@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "nodes": [
+    { "name": "time", "type": "Clock", "timeScale": 1 },
+    {
+      "name": "main",
+      "type": "Renderer",
+      "clock": "time",
+      "stages": {
+        "update": [{ "name": "WriteUniforms" }],
+        "draw": [{ "name": "Shade" }, { "name": "Tonemap" }]
+      }
+    }
+  ],
+  "output": "main",
+  "settings": { "exposure": 1, "rotationSpeed": 0.8, "loopFrames": 240, "tonemap": "agx" }
+}
