@@ -2,7 +2,7 @@ import { build } from "esbuild";
 import { gzipSync } from "node:zlib";
 import { readFileSync } from "node:fs";
 
-const BUDGET = { shell: 3, graph: 1.5, utils: 1, wgsl: 2, input: 1.5, dom: 1, debug: 1.5, preload: 1 };
+const BUDGET = { shell: 3, graph: 1.5, utils: 1, wgsl: 2, input: 1.5, dom: 1, debug: 1.5, preload: 1, assets: 7, "assets/mesh": 1.25, "assets/texture": 1.5, "assets/ktx2": 1.5, "assets/gltf": 2, "assets/hdr": 1.25, "assets/section": 0.5 };
 const { exports } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url)));
 let fail = false;
 for (const [key, { default: file }] of Object.entries(exports)) {
@@ -15,6 +15,6 @@ for (const [key, { default: file }] of Object.entries(exports)) {
   const max = BUDGET[name];
   const ok = max !== undefined && kb <= max;
   fail ||= !ok;
-  console.log(`${ok ? "ok  " : "FAIL"} ${name.padEnd(8)} ${kb.toFixed(2).padStart(6)} KB / ${max ?? "?"} KB`);
+  console.log(`${ok ? "ok  " : "FAIL"} ${name.padEnd(15)} ${kb.toFixed(2).padStart(6)} KB / ${max ?? "?"} KB`);
 }
 process.exit(fail ? 1 : 0);

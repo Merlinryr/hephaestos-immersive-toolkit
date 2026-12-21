@@ -38,7 +38,38 @@
     "./preload": {
       "types": "./dist/preload/index.d.ts",
       "default": "./dist/preload/index.js"
+    },
+    "./assets": {
+      "types": "./dist/assets/index.d.ts",
+      "default": "./dist/assets/index.js"
+    },
+    "./assets/mesh": {
+      "types": "./dist/assets/mesh.d.ts",
+      "default": "./dist/assets/mesh.js"
+    },
+    "./assets/texture": {
+      "types": "./dist/assets/texture.d.ts",
+      "default": "./dist/assets/texture.js"
+    },
+    "./assets/ktx2": {
+      "types": "./dist/assets/ktx2.d.ts",
+      "default": "./dist/assets/ktx2.js"
+    },
+    "./assets/gltf": {
+      "types": "./dist/assets/gltf.d.ts",
+      "default": "./dist/assets/gltf.js"
+    },
+    "./assets/hdr": {
+      "types": "./dist/assets/hdr.d.ts",
+      "default": "./dist/assets/hdr.js"
+    },
+    "./assets/section": {
+      "types": "./dist/assets/section.d.ts",
+      "default": "./dist/assets/section.js"
     }
+  },
+  "bin": {
+    "hephaestos-mesh": "./dist/assets/cli.js"
   },
   "scripts": {
     "build": "tsc -p .",
