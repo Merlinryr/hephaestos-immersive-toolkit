@@ -3,12 +3,34 @@
   "version": "0.0.0",
   "type": "module",
   "sideEffects": false,
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
-    "./shell": { "types": "./dist/shell/index.d.ts", "default": "./dist/shell/index.js" },
-    "./graph": { "types": "./dist/graph/index.d.ts", "default": "./dist/graph/index.js" },
-    "./utils": { "types": "./dist/utils/index.d.ts", "default": "./dist/utils/index.js" },
-    "./wgsl": { "types": "./dist/wgsl/index.d.ts", "default": "./dist/wgsl/index.js" }
+    "./shell": {
+      "types": "./dist/shell/index.d.ts",
+      "default": "./dist/shell/index.js"
+    },
+    "./graph": {
+      "types": "./dist/graph/index.d.ts",
+      "default": "./dist/graph/index.js"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "default": "./dist/utils/index.js"
+    },
+    "./wgsl": {
+      "types": "./dist/wgsl/index.d.ts",
+      "default": "./dist/wgsl/index.js"
+    },
+    "./input": {
+      "types": "./dist/input/index.d.ts",
+      "default": "./dist/input/index.js"
+    },
+    "./dom": {
+      "types": "./dist/dom/index.d.ts",
+      "default": "./dist/dom/index.js"
+    }
   },
   "scripts": {
     "build": "tsc -p .",

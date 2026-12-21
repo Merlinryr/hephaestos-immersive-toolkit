@@ -1,3 +1,4 @@
+import { createDevicePool } from "./device.ts";
 import { clampDelta, pixelRatio } from "../utils/index.ts";
 
 export type Status = "loading" | "running" | "lost" | "fallback";
@@ -25,6 +26,11 @@ export interface MountOptions {
   onStatus?: (status: Status, error?: unknown) => void;
 }
 
+const acquire = createDevicePool(async () => {
+  const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
+  return adapter && adapter.requestDevice();
+});
+
 const STEP = 1 / 60;
 const messages = {
   fallback: "WebGPU not supported",
@@ -37,6 +43,7 @@ export function mount(
   opts: MountOptions = {},
 ) {
   const { coarsePixels = 0.95e6, finePixels = 1.85e6, maxDelta = 0.1, maxPending = 2, onStatus } = opts;
+  const owned = element instanceof HTMLCanvasElement;
   const abort = new AbortController();
   const { signal } = abort;
   const cleanup: (() => void)[] = [];
@@ -57,13 +64,13 @@ export function mount(
     if (signal.aborted) return;
     abort.abort();
     while (cleanup.length) cleanup.pop()!();
-    element.replaceChildren();
+    if (!owned) element.replaceChildren();
   };
   const fail = (next: "lost" | "fallback", error?: unknown) => {
     if (signal.aborted) return;
     set(next, error);
     destroy();
-    element.textContent = messages[next];
+    if (!owned) element.textContent = messages[next];
   };
 
   const handle = {
@@ -75,21 +82,22 @@ export function mount(
 
   const boot = async () => {
     if (!navigator.gpu) return fail("fallback");
-    const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
-    if (!adapter) return fail("fallback");
-    const device = await adapter.requestDevice();
-    if (signal.aborted) return device.destroy();
-    own(() => device.destroy());
-    device.lost.then((info) => info.reason !== "destroyed" && fail("lost", info));
+    const lease = await acquire((info) => fail("lost", info));
+    if (!lease) return fail("fallback");
+    if (signal.aborted) return lease.release();
+    own(lease.release);
+    const { device } = lease;
     listen(device, "uncapturederror", (e) => onStatus?.(status, (e as GPUUncapturedErrorEvent).error));
 
-    const canvas = document.createElement("canvas");
-    canvas.style.cssText = "display:block;width:100%;height:100%";
-    element.replaceChildren(canvas);
+    const canvas = owned ? element : document.createElement("canvas");
+    if (!owned) {
+      canvas.style.cssText = "display:block;width:100%;height:100%";
+      element.replaceChildren(canvas);
+    }
     const context = canvas.getContext("webgpu")!;
     const format = navigator.gpu.getPreferredCanvasFormat();
     context.configure({ device, format, alphaMode: "opaque" });
-    own(() => context.unconfigure());
+    if (!owned) own(() => context.unconfigure());
 
     const s = await scene({ device, context, canvas, format, signal, own });
     if (signal.aborted) return;
