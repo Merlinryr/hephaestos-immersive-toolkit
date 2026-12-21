@@ -83,4 +83,4 @@ The toolkit follows the same split. The package holds stable infrastructure and 
 - The split follows Bizarro's practice: import infrastructure and small helpers, and copy and tune anything that defines a scene's look.
 - Production readiness comes from the production layer (fallback tiers, adaptive quality, framework-ready mount, DOM sync, compressed textures, debug panel, error handling, installation watchdog), not from more rendering features.
 - Scope: vanilla TypeScript and WebGPU only. Vue/Nuxt wrappers come later.
-- Next step: set the roadmap goal and cut the first milestones. Order: shell and graph, then the production layer, then passes. No milestone records exist yet.
+- Next step: the [roadmap](../ROADMAP.md) records the decisions (D1–D14) and the milestones, starting with [M01](../milestones/M01_SHELL_AND_GRAPH.md).
