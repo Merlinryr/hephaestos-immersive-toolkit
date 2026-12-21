@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { build, preview } from "vite";
 
-const root = fileURLToPath(new URL(".", import.meta.url));
+const root = fileURLToPath(new URL("..", import.meta.url));
 const goldens = new URL("goldens/", import.meta.url);
 const PASSES = ["mipchain", "bloom", "grade", "taa", "shadow", "fog", "fog-volumetric", "fluid", "particles", "light-chain"];
 const FRAMES = 24, SIZE = 512, TOLERANCE = 2;
@@ -22,7 +22,7 @@ const render = async (page, pass, frames, query = "") => {
   const errors = [];
   page.removeAllListeners("console");
   page.on("console", (m) => m.type() === "error" && !m.text().includes("favicon") && !m.text().startsWith("Failed to load resource") && errors.push(m.text()));
-  await page.goto(`${base}passes.html?pass=${pass}&capture${query}`);
+  await page.goto(`${base}experiments/passes/?pass=${pass}&capture${query}`);
   await page.waitForFunction(() => globalThis.capture, null, { timeout: 30000 });
   for (let i = 0; i < frames; i++) await page.evaluate(() => globalThis.capture.frame());
   await page.evaluate(() => new Promise((r) => setTimeout(r, 50)));
@@ -82,7 +82,7 @@ try {
   // V2 debug panel DOM check
   if (info.supported) {
     await page.setViewportSize({ width: 1280, height: 720 });
-    await page.goto(`${base}passes.html?pass=light-chain&debug`);
+    await page.goto(`${base}experiments/passes/?pass=light-chain&debug`);
     await page.waitForFunction(() => {
       const txt = [...document.querySelectorAll("pre")].map((p) => p.textContent ?? "").join("\n");
       return /bloom\s+\d+\.\d+\s*ms/.test(txt) && /grade\s+\d+\.\d+\s*ms/.test(txt);

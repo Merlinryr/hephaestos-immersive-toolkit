@@ -30,15 +30,15 @@ Open the URL that Vite prints (usually http://localhost:5173). The home page is 
 
 | Page | What it shows | Useful queries |
 |---|---|---|
-| `studio.html` | Template scene (graph, shaders, `scene.json`) | `?debug` debug panel |
-| `scroll.html` | Scroll-linked and inline canvases, input | |
-| `passes.html` | Post passes and simulations | `?pass=mipchain\|bloom\|grade\|taa\|shadow\|fog\|fog-volumetric\|fluid\|particles\|light-chain`, `?debug` timings |
-| `production.html` | Adaptive quality, fallbacks, device loss | `?debug`, `?lose`, `?nogpu`, `?nogpu&nogl`, `?load=N`; press `L` for GPU load |
-| `assets.html` | Asset loader checks | `?run` runs the checks and prints results |
-| `handover.html` | Canvas hand-over on one shared device | |
-| `lifetime.html` | Mount/destroy leak check | |
+| `experiments/studio/` | Template scene (graph, shaders, `scene.json`) | `?debug` debug panel |
+| `experiments/scroll/` | Scroll-linked and inline canvases, input | |
+| `experiments/passes/` | Post passes and simulations | `?pass=mipchain\|bloom\|grade\|taa\|shadow\|fog\|fog-volumetric\|fluid\|particles\|light-chain`, `?debug` timings |
+| `experiments/production/` | Adaptive quality, fallbacks, device loss | `?debug`, `?lose`, `?nogpu`, `?nogpu&nogl`, `?load=N`; press `L` for GPU load |
+| `experiments/assets/` | Asset loader checks | `?run` runs the checks and prints results |
+| `experiments/handover/` | Canvas hand-over on one shared device | |
+| `experiments/lifetime/` | Mount/destroy leak check | |
 
-To add an experiment: create `playground/<name>.html` and `<name>.ts`, add the HTML file to `input` in `playground/vite.config.ts`, and add a card to `playground/index.html`.
+To add an experiment: create `playground/experiments/<name>/index.html` and `<name>.ts` next to it, add `<name>` to `pages` in `playground/vite.config.ts`, and add a card to `playground/index.html`. Shaders shared by pages stay in `playground/shaders/`. Test scripts, `capture.mjs` and goldens live in `playground/test/`.
 
 ## 4. Automated checks
 

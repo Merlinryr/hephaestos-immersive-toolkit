@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { build, preview } from "vite";
 
-const root = fileURLToPath(new URL(".", import.meta.url));
+const root = fileURLToPath(new URL("..", import.meta.url));
 await build({ root, logLevel: "warn" });
 const server = await preview({ root, preview: { port: 0, open: false } });
 const base = server.resolvedUrls.local[0];
@@ -26,7 +26,7 @@ try {
   // V1a: no WebGPU, no WebGL2 -> tier C
   {
     const page = await browser.newPage();
-    await page.goto(`${base}production.html?nogpu&nogl`);
+    await page.goto(`${base}experiments/production/?nogpu&nogl`);
     await page.waitForFunction(() => document.getElementById("app")?.dataset.status === "fallback", null, { timeout: 10000 });
     const res = await page.evaluate(() => {
       const app = document.getElementById("app");
@@ -40,7 +40,7 @@ try {
   // V1b: no WebGPU, WebGL2 hook -> tier B
   {
     const page = await browser.newPage({ viewport: { width: 320, height: 240 } });
-    await page.goto(`${base}production.html?nogpu`);
+    await page.goto(`${base}experiments/production/?nogpu`);
     await page.waitForFunction(() => document.getElementById("app")?.dataset.status === "fallback", null, { timeout: 10000 });
     const res = await page.evaluate(() => {
       const app = document.getElementById("app");
@@ -58,7 +58,7 @@ try {
   ]) {
     const page = await browser.newPage({ viewport: { width: 320, height: 240 } });
     await trackStatus(page);
-    await page.goto(`${base}production.html?${query}`);
+    await page.goto(`${base}experiments/production/?${query}`);
     await page.waitForFunction(() => document.getElementById("app")?.dataset.status === "fallback", null, { timeout: 15000 });
     const seq = await page.evaluate(() => globalThis.__statuses.map((s) => `${s.status}:${s.tier}`));
     const lostCount = seq.filter((s) => s.startsWith("lost:")).length;
@@ -73,7 +73,7 @@ try {
   {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await trackStatus(page);
-    await page.goto(`${base}production.html?load=12000`);
+    await page.goto(`${base}experiments/production/?load=12000`);
     await page.waitForFunction(() => document.getElementById("app")?.dataset.status === "running", null, { timeout: 15000 });
     await page.waitForTimeout(300);
 
@@ -111,7 +111,7 @@ try {
     const page = await browser.newPage({ viewport: { width: 640, height: 480 } });
     const debugReqs = [];
     page.on("request", (r) => { if (/\/debug-[^/]+\.js/.test(r.url())) debugReqs.push(r.url()); });
-    await page.goto(`${base}studio.html`);
+    await page.goto(`${base}experiments/studio/`);
     await page.waitForFunction(() => document.body.dataset.status === "running", null, { timeout: 15000 });
     await page.waitForTimeout(300);
     if (debugReqs.length) throw new Error(`V3 debug chunk loaded without ?debug: ${debugReqs.join(", ")}`);
@@ -125,7 +125,7 @@ try {
     const errors = [];
     page.on("console", (m) => m.type() === "error" && !m.text().includes("favicon") && !m.text().startsWith("Failed to load resource") && errors.push(m.text()));
     page.on("pageerror", (e) => errors.push(String(e)));
-    await page.goto(`${base}production.html?debug`);
+    await page.goto(`${base}experiments/production/?debug`);
     await page.waitForFunction(() => document.body.textContent?.includes("export scene.json"), null, { timeout: 15000 });
     await page.waitForTimeout(400);
     const panelText = await page.evaluate(() => {

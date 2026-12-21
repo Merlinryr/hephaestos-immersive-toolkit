@@ -8,8 +8,8 @@ import { chromium } from "playwright-core";
 import { build, preview } from "vite";
 import { parseBinMesh } from "@hephaestos/kit/assets/mesh";
 
-const root = fileURLToPath(new URL(".", import.meta.url));
-const cli = fileURLToPath(new URL("../packages/kit/dist/assets/cli.js", import.meta.url));
+const root = fileURLToPath(new URL("..", import.meta.url));
+const cli = fileURLToPath(new URL("../../packages/kit/dist/assets/cli.js", import.meta.url));
 
 // R2 CLI end-to-end check on temp .glb -> .bin
 const tmp = mkdtempSync(join(tmpdir(), "hephaestos-m05-"));
@@ -75,7 +75,7 @@ try {
   const errors = [];
   page.on("console", (m) => m.type() === "error" && !m.text().includes("favicon") && !m.text().startsWith("Failed to load resource") && errors.push(m.text()));
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(`${base}assets.html`);
+  await page.goto(`${base}experiments/assets/`);
   await page.waitForFunction(() => typeof globalThis.runAssetTests === "function", null, { timeout: 15000 });
   const res = await page.evaluate(() => globalThis.runAssetTests());
   if (errors.length) throw new Error(`Console/GPU errors: ${errors.join("; ")}`);

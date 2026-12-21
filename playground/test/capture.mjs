@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { preview } from "vite";
 
-const settings = JSON.parse(readFileSync("scene.json", "utf8")).settings;
+const settings = JSON.parse(readFileSync("experiments/studio/scene.json", "utf8")).settings;
 const frames = +(process.argv[2] ?? settings.loopFrames);
 const size = +(process.argv[3] ?? 1080);
 const out = process.env.OUT ?? "public";
@@ -24,7 +24,7 @@ const done = new Promise((resolve, reject) => ffmpeg.on("exit", (c) => (c ? reje
 try {
   const page = await browser.newPage({ viewport: { width: size, height: size } });
   page.on("console", (m) => m.type() === "error" && console.error(m.text()));
-  await page.goto(`${server.resolvedUrls.local[0]}studio.html?capture`);
+  await page.goto(`${server.resolvedUrls.local[0]}experiments/studio/?capture`);
   await page.waitForFunction(() => globalThis.capture, null, { timeout: 30000 });
   const canvas = page.locator("canvas");
   for (let i = 0; i < frames; i++) {

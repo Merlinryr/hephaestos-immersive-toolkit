@@ -3,11 +3,11 @@ import { drift, orbit, parallax, pointer, type Control, type PointerState } from
 import { mount, type Scene, type SceneContext, type Status } from "@hephaestos/kit/shell";
 import { bindGroup, fullscreenPass, fullscreenVS, uniformBlock } from "@hephaestos/kit/utils";
 import { agx, hash, pbrNeutral, srgb } from "@hephaestos/kit/wgsl";
-import ggx from "./shaders/ggx.wgsl?raw";
-import material from "./shaders/material.wgsl?raw";
-import scroll from "./shaders/scroll.wgsl?raw";
-import studio from "./shaders/studio.wgsl?raw";
-import tonemap from "./shaders/tonemap.wgsl?raw";
+import ggx from "../../shaders/ggx.wgsl?raw";
+import material from "../../shaders/material.wgsl?raw";
+import scroll from "../../shaders/scroll.wgsl?raw";
+import studio from "../../shaders/studio.wgsl?raw";
+import tonemap from "../../shaders/tonemap.wgsl?raw";
 
 const NAMES = ["time", "angle", "exposure", "w", "h", "ex", "ey", "ez", "tx", "ty", "tz", "cx", "cy", "size", "zoom"];
 const HDR: GPUTextureFormat = "rgba16float";

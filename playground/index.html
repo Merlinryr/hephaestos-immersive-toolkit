@@ -26,38 +26,38 @@
 
   <h2>Scenes</h2>
   <ul>
-    <li><a class="card" href="studio.html"><span class="thumb">studio</span><span class="body"><b>Studio</b><small>Template scene: graph, shaders, scene.json. M01–M02.</small></span></a></li>
-    <li><a class="card" href="studio.html?debug"><span class="thumb">studio ?debug</span><span class="body"><b>Studio + debug panel</b><small>Live settings edit and scene.json export. M04.</small></span></a></li>
-    <li><a class="card" href="scroll.html"><span class="thumb">scroll</span><span class="body"><b>Scroll</b><small>Scroll-linked hero, inline canvases, pointer and orbit input. M03.</small></span></a></li>
+    <li><a class="card" href="experiments/studio/"><span class="thumb">studio</span><span class="body"><b>Studio</b><small>Template scene: graph, shaders, scene.json. M01–M02.</small></span></a></li>
+    <li><a class="card" href="experiments/studio/?debug"><span class="thumb">studio ?debug</span><span class="body"><b>Studio + debug panel</b><small>Live settings edit and scene.json export. M04.</small></span></a></li>
+    <li><a class="card" href="experiments/scroll/"><span class="thumb">scroll</span><span class="body"><b>Scroll</b><small>Scroll-linked hero, inline canvases, pointer and orbit input. M03.</small></span></a></li>
   </ul>
 
   <h2>Post passes and simulations (M06)</h2>
   <ul>
-    <li><a class="card" href="passes.html?pass=light-chain&debug"><img class="thumb" src="/goldens/light-chain.png" alt=""><span class="body"><b>Light chain</b><small>Shadow, scene, bloom, grade, with pass timings.</small></span></a></li>
-    <li><a class="card" href="passes.html?pass=bloom"><img class="thumb" src="/goldens/bloom.png" alt=""><span class="body"><b>Bloom</b><small>Mip-chain bloom.</small></span></a></li>
-    <li><a class="card" href="passes.html?pass=grade"><img class="thumb" src="/goldens/grade.png" alt=""><span class="body"><b>Grade</b><small>Tonemap, saturation, contrast, vignette.</small></span></a></li>
-    <li><a class="card" href="passes.html?pass=mipchain"><img class="thumb" src="/goldens/mipchain.png" alt=""><span class="body"><b>Mip chain</b><small>Downsample chain.</small></span></a></li>
-    <li><a class="card" href="passes.html?pass=taa"><img class="thumb" src="/goldens/taa.png" alt=""><span class="body"><b>TAA</b><small>Temporal anti-aliasing with Halton jitter.</small></span></a></li>
-    <li><a class="card" href="passes.html?pass=shadow"><img class="thumb" src="/goldens/shadow.png" alt=""><span class="body"><b>Shadow</b><small>Shadow map with PCSS.</small></span></a></li>
-    <li><a class="card" href="passes.html?pass=fog"><img class="thumb" src="/goldens/fog.png" alt=""><span class="body"><b>Fog</b><small>Height fog.</small></span></a></li>
-    <li><a class="card" href="passes.html?pass=fog-volumetric"><img class="thumb" src="/goldens/fog-volumetric.png" alt=""><span class="body"><b>Volumetric fog</b><small>Shadowed, half resolution.</small></span></a></li>
-    <li><a class="card" href="passes.html?pass=fluid"><img class="thumb" src="/goldens/fluid.png" alt=""><span class="body"><b>Fluid</b><small>2D fluid simulation.</small></span></a></li>
-    <li><a class="card" href="passes.html?pass=particles"><img class="thumb" src="/goldens/particles.png" alt=""><span class="body"><b>Particles</b><small>32k particles advected by the fluid.</small></span></a></li>
+    <li><a class="card" href="experiments/passes/?pass=light-chain&debug"><img class="thumb" src="/test/goldens/light-chain.png" alt=""><span class="body"><b>Light chain</b><small>Shadow, scene, bloom, grade, with pass timings.</small></span></a></li>
+    <li><a class="card" href="experiments/passes/?pass=bloom"><img class="thumb" src="/test/goldens/bloom.png" alt=""><span class="body"><b>Bloom</b><small>Mip-chain bloom.</small></span></a></li>
+    <li><a class="card" href="experiments/passes/?pass=grade"><img class="thumb" src="/test/goldens/grade.png" alt=""><span class="body"><b>Grade</b><small>Tonemap, saturation, contrast, vignette.</small></span></a></li>
+    <li><a class="card" href="experiments/passes/?pass=mipchain"><img class="thumb" src="/test/goldens/mipchain.png" alt=""><span class="body"><b>Mip chain</b><small>Downsample chain.</small></span></a></li>
+    <li><a class="card" href="experiments/passes/?pass=taa"><img class="thumb" src="/test/goldens/taa.png" alt=""><span class="body"><b>TAA</b><small>Temporal anti-aliasing with Halton jitter.</small></span></a></li>
+    <li><a class="card" href="experiments/passes/?pass=shadow"><img class="thumb" src="/test/goldens/shadow.png" alt=""><span class="body"><b>Shadow</b><small>Shadow map with PCSS.</small></span></a></li>
+    <li><a class="card" href="experiments/passes/?pass=fog"><img class="thumb" src="/test/goldens/fog.png" alt=""><span class="body"><b>Fog</b><small>Height fog.</small></span></a></li>
+    <li><a class="card" href="experiments/passes/?pass=fog-volumetric"><img class="thumb" src="/test/goldens/fog-volumetric.png" alt=""><span class="body"><b>Volumetric fog</b><small>Shadowed, half resolution.</small></span></a></li>
+    <li><a class="card" href="experiments/passes/?pass=fluid"><img class="thumb" src="/test/goldens/fluid.png" alt=""><span class="body"><b>Fluid</b><small>2D fluid simulation.</small></span></a></li>
+    <li><a class="card" href="experiments/passes/?pass=particles"><img class="thumb" src="/test/goldens/particles.png" alt=""><span class="body"><b>Particles</b><small>32k particles advected by the fluid.</small></span></a></li>
   </ul>
 
   <h2>Production layer (M04)</h2>
   <ul>
-    <li><a class="card" href="production.html?debug"><span class="thumb">production</span><span class="body"><b>Adaptive quality</b><small>Press <code>L</code> to toggle synthetic GPU load. Debug panel on.</small></span></a></li>
-    <li><a class="card" href="production.html?lose"><span class="thumb">?lose</span><span class="body"><b>Device loss</b><small>Loses the device every 3 s. Recovers, then falls back.</small></span></a></li>
-    <li><a class="card" href="production.html?nogpu"><span class="thumb">?nogpu</span><span class="body"><b>Tier B fallback</b><small>WebGPU hidden. WebGL2 hook runs.</small></span></a></li>
-    <li><a class="card" href="production.html?nogpu&nogl"><span class="thumb">?nogpu&amp;nogl</span><span class="body"><b>Tier C fallback</b><small>No GPU. Static fallback.</small></span></a></li>
+    <li><a class="card" href="experiments/production/?debug"><span class="thumb">production</span><span class="body"><b>Adaptive quality</b><small>Press <code>L</code> to toggle synthetic GPU load. Debug panel on.</small></span></a></li>
+    <li><a class="card" href="experiments/production/?lose"><span class="thumb">?lose</span><span class="body"><b>Device loss</b><small>Loses the device every 3 s. Recovers, then falls back.</small></span></a></li>
+    <li><a class="card" href="experiments/production/?nogpu"><span class="thumb">?nogpu</span><span class="body"><b>Tier B fallback</b><small>WebGPU hidden. WebGL2 hook runs.</small></span></a></li>
+    <li><a class="card" href="experiments/production/?nogpu&nogl"><span class="thumb">?nogpu&amp;nogl</span><span class="body"><b>Tier C fallback</b><small>No GPU. Static fallback.</small></span></a></li>
   </ul>
 
   <h2>Checks</h2>
   <ul>
-    <li><a class="card" href="assets.html?run"><span class="thumb">assets</span><span class="body"><b>Assets</b><small>Mesh, texture, KTX2, HDR, section loader checks. Runs on open, prints results. M05.</small></span></a></li>
-    <li><a class="card" href="handover.html"><span class="thumb">handover</span><span class="body"><b>Hand-over</b><small>50 canvas hand-overs on one shared device. M03.</small></span></a></li>
-    <li><a class="card" href="lifetime.html"><span class="thumb">lifetime</span><span class="body"><b>Lifetime</b><small>Mount/destroy cycles leak check. M01.</small></span></a></li>
+    <li><a class="card" href="experiments/assets/?run"><span class="thumb">assets</span><span class="body"><b>Assets</b><small>Mesh, texture, KTX2, HDR, section loader checks. Runs on open, prints results. M05.</small></span></a></li>
+    <li><a class="card" href="experiments/handover/"><span class="thumb">handover</span><span class="body"><b>Hand-over</b><small>50 canvas hand-overs on one shared device. M03.</small></span></a></li>
+    <li><a class="card" href="experiments/lifetime/"><span class="thumb">lifetime</span><span class="body"><b>Lifetime</b><small>Mount/destroy cycles leak check. M01.</small></span></a></li>
   </ul>
 </body>
 </html>

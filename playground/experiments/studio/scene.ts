@@ -2,11 +2,11 @@ import { parseGraph, type Graph } from "@hephaestos/kit/graph";
 import type { SceneContext, Scene } from "@hephaestos/kit/shell";
 import { bindGroup, fullscreenPass, fullscreenVS, snapRate, uniformBlock } from "@hephaestos/kit/utils";
 import { agx, hash, pbrNeutral, srgb } from "@hephaestos/kit/wgsl";
-import ggx from "./shaders/ggx.wgsl?raw";
-import material from "./shaders/material.wgsl?raw";
-import sceneSrc from "./shaders/scene.wgsl?raw";
-import studio from "./shaders/studio.wgsl?raw";
-import tonemap from "./shaders/tonemap.wgsl?raw";
+import ggx from "../../shaders/ggx.wgsl?raw";
+import material from "../../shaders/material.wgsl?raw";
+import sceneSrc from "../../shaders/scene.wgsl?raw";
+import studio from "../../shaders/studio.wgsl?raw";
+import tonemap from "../../shaders/tonemap.wgsl?raw";
 
 const STEPS = ["WriteUniforms", "Shade", "Tonemap"];
 const NAMES = ["time", "angle", "exposure", "w", "h"];

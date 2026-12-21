@@ -1,5 +1,7 @@
 import { defineConfig } from "vite";
 
+const pages = ["studio", "scroll", "passes", "production", "assets", "handover", "lifetime"];
+
 export default defineConfig({
-  build: { target: "es2022", rollupOptions: { input: ["index.html", "studio.html", "scroll.html", "handover.html", "lifetime.html", "production.html", "assets.html", "passes.html"] } },
+  build: { target: "es2022", rollupOptions: { input: ["index.html", ...pages.map((p) => `experiments/${p}/index.html`)] } },
 });
