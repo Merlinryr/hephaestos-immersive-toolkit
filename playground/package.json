@@ -8,7 +8,8 @@
     "test:production": "node test-production.mjs",
     "test:assets": "node test-assets.mjs",
     "preview": "vite preview",
-    "capture": "vite build && node capture.mjs"
+    "capture": "vite build && node capture.mjs",
+    "test:passes": "node test-passes.mjs"
   },
   "dependencies": {
     "@hephaestos/kit": "workspace:*"

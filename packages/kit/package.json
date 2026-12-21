@@ -66,6 +66,46 @@
     "./assets/section": {
       "types": "./dist/assets/section.d.ts",
       "default": "./dist/assets/section.js"
+    },
+    "./passes": {
+      "types": "./dist/passes/index.d.ts",
+      "default": "./dist/passes/index.js"
+    },
+    "./passes/mipchain": {
+      "types": "./dist/passes/mipchain.d.ts",
+      "default": "./dist/passes/mipchain.js"
+    },
+    "./passes/bloom": {
+      "types": "./dist/passes/bloom.d.ts",
+      "default": "./dist/passes/bloom.js"
+    },
+    "./passes/grade": {
+      "types": "./dist/passes/grade.d.ts",
+      "default": "./dist/passes/grade.js"
+    },
+    "./passes/timing": {
+      "types": "./dist/passes/timing.d.ts",
+      "default": "./dist/passes/timing.js"
+    },
+    "./passes/taa": {
+      "types": "./dist/passes/taa.d.ts",
+      "default": "./dist/passes/taa.js"
+    },
+    "./passes/shadow": {
+      "types": "./dist/passes/shadow.d.ts",
+      "default": "./dist/passes/shadow.js"
+    },
+    "./passes/fog": {
+      "types": "./dist/passes/fog.d.ts",
+      "default": "./dist/passes/fog.js"
+    },
+    "./sim/fluid": {
+      "types": "./dist/sim/fluid.d.ts",
+      "default": "./dist/sim/fluid.js"
+    },
+    "./sim/particles": {
+      "types": "./dist/sim/particles.d.ts",
+      "default": "./dist/sim/particles.js"
     }
   },
   "bin": {

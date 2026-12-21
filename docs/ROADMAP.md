@@ -44,7 +44,7 @@ Status: `Planned` · `In progress` · `Done` · `Dropped`. Each milestone has a 
 | M03 | Input and DOM sync | Done | [M03](milestones/M03_INPUT_AND_DOM.md) |
 | M04 | Production layer | Done | [M04](milestones/M04_PRODUCTION_LAYER.md) |
 | M05 | Assets | Done | [M05](milestones/M05_ASSETS.md) |
-| M06 | Passes and simulations | Planned | [M06](milestones/M06_PASSES_AND_SIM.md) |
+| M06 | Passes and simulations | In progress | [M06](milestones/M06_PASSES_AND_SIM.md) |
 | M07 | Reference project and 1.0 | Planned | [M07](milestones/M07_REFERENCE_AND_RELEASE.md) |
 
 ## Out of scope for v1
