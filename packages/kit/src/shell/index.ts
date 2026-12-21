@@ -20,6 +20,7 @@ export interface SceneContext {
   own: (fn: () => void) => void;
   shader: (code: string, label?: string) => GPUShaderModule;
   setGraph: (graph: Graph) => void;
+  setPassTimings: (timings: Record<string, number>) => void;
 }
 
 export interface WebGL2Context {
@@ -42,6 +43,7 @@ export interface MountHandle {
   readonly frameMs: number;
   readonly quality: QualityState | undefined;
   readonly graph: Graph | undefined;
+  readonly passTimings: Record<string, number>;
   readonly canvas: HTMLCanvasElement | undefined;
   readonly capture: { frame(): Promise<void> } | undefined;
 }
@@ -94,6 +96,7 @@ export function mount(
   let frameMs = 0;
   let retries = 0;
   let graph = opts.graph;
+  let passTimings: Record<string, number> = {};
   let quality: ReturnType<typeof createQuality> | undefined;
   let canvas: HTMLCanvasElement | undefined;
   let capture: { frame(): Promise<void> } | undefined;
@@ -141,6 +144,7 @@ export function mount(
     get frameMs() { return frameMs; },
     get quality() { return quality?.state; },
     get graph() { return graph; },
+    get passTimings() { return passTimings; },
     get canvas() { return canvas; },
     get capture() { return capture; },
   };
@@ -210,7 +214,7 @@ export function mount(
       });
       return module;
     };
-    const sc = await scene({ device, context, canvas: c, format, signal: live, own, shader, setGraph: (g) => void (graph = g) });
+    const sc = await scene({ device, context, canvas: c, format, signal: live, own, shader, setGraph: (g) => void (graph = g), setPassTimings: (t) => void (passTimings = t) });
     if (live.aborted) return;
 
     const coarse = matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;

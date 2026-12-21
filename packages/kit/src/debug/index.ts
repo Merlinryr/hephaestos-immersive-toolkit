@@ -65,7 +65,7 @@ export function attach(handle: MountHandle, signal: AbortSignal) {
       `quality ${q?.level ?? "off"}  scale ${q?.scale ?? 1}`,
       `res ${c ? `${c.width}x${c.height}` : "-"}`,
     ].join("\n");
-    passes.textContent = Object.entries(timings).map(([k, v]) => `${k.padEnd(14)} ${v.toFixed(2)} ms`).join("\n");
+    passes.textContent = Object.entries(Object.keys(timings).length ? timings : handle.passTimings).map(([k, v]) => `${k.padEnd(14)} ${v.toFixed(2)} ms`).join("\n");
   };
   const timer = setInterval(update, 250);
   update();
