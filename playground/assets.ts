@@ -334,3 +334,7 @@ struct B { bmin: vec4f, bmax: vec4f }
   if (errors.length) throw new Error(`GPU errors: ${errors.join("; ")}`);
   return results;
 };
+if (location.search.includes("run")) {
+  const out = document.getElementById("out")!;
+  (globalThis as any).runAssetTests().then((r: unknown) => (out.textContent = JSON.stringify(r, null, 2)), (e: Error) => (out.textContent = `FAILED ${e.message}`));
+}

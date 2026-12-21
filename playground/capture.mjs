@@ -24,7 +24,7 @@ const done = new Promise((resolve, reject) => ffmpeg.on("exit", (c) => (c ? reje
 try {
   const page = await browser.newPage({ viewport: { width: size, height: size } });
   page.on("console", (m) => m.type() === "error" && console.error(m.text()));
-  await page.goto(`${server.resolvedUrls.local[0]}?capture`);
+  await page.goto(`${server.resolvedUrls.local[0]}studio.html?capture`);
   await page.waitForFunction(() => globalThis.capture, null, { timeout: 30000 });
   const canvas = page.locator("canvas");
   for (let i = 0; i < frames; i++) {

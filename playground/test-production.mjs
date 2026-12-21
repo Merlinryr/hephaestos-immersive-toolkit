@@ -111,7 +111,7 @@ try {
     const page = await browser.newPage({ viewport: { width: 640, height: 480 } });
     const debugReqs = [];
     page.on("request", (r) => { if (/\/debug-[^/]+\.js/.test(r.url())) debugReqs.push(r.url()); });
-    await page.goto(`${base}index.html`);
+    await page.goto(`${base}studio.html`);
     await page.waitForFunction(() => document.body.dataset.status === "running", null, { timeout: 15000 });
     await page.waitForTimeout(300);
     if (debugReqs.length) throw new Error(`V3 debug chunk loaded without ?debug: ${debugReqs.join(", ")}`);
