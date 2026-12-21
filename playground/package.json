@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node verify.mjs",
+    "test:production": "node test-production.mjs",
     "preview": "vite preview",
     "capture": "vite build && node capture.mjs"
   },

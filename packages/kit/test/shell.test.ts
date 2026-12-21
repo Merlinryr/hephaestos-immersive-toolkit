@@ -133,7 +133,7 @@ test("sustained slow frames emit degraded", async () => {
   const h = mount(el as any, scene, {});
   await tick(5);
   const t0 = performance.now();
-  for (let t = 40; t <= 2000; t += 40) frame!(t0 + t);
+  for (let t = 40; t <= 2000; t += 40) { frame!(t0 + t); await tick(); }
   assert.equal(h.status, "degraded");
   assert.ok(h.quality!.scale < 1);
   assert.ok(seen.includes("degraded:A"));

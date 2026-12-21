@@ -267,12 +267,12 @@ export function mount(
     let pending = 0;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
+      if (pending >= maxPending) return;
       frameMs = now - last;
       const dt = clampDelta(frameMs / 1000, maxDelta);
       last = now;
       const q = quality?.sample(frameMs);
       if (q) apply(q);
-      if (pending >= maxPending) return;
       step(dt);
       pending++;
       device.queue.onSubmittedWorkDone().then(() => pending--);

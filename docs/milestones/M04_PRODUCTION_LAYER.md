@@ -1,6 +1,6 @@
 # M04: Production layer
 
-**State:** In progress
+**State:** Done
 **Goal:** Every project gets fallback tiers, adaptive quality, error handling and a debug panel for free.
 
 ## Relations
@@ -27,3 +27,4 @@
 ## Log
 - 2026-12-21: Record created.
 - 2026-12-21: R1–R7 and V1–V3 done. Tiers A/B/C, device-loss retry (`maxRetries`, default 2), `onError` with `KitError`, `hephaestos:status` event, adaptive quality (`shell/quality.ts`) with graph `degrade`, lazy `@hephaestos/kit/debug` panel, `@hephaestos/kit/preload`, size budgets (`pnpm size`) and CI. V1/V2 covered by unit tests with fakes and by `playground/production.html` (`?nogpu`, `?nogl`, `?lose`, key L for load, `?debug`). V3 checked by `test/bundle.test.ts` and `playground/verify.mjs`. VA1 open for the author.
+- 2026-12-21: Real-Chrome WebGPU verification (`playground/test-production.mjs`) caught and fixed two bugs: `quality.ts` default `low` lowered from 13 ms to 18 ms with EMA `avg` reset on level change (enables 60 Hz recovery), and `shell/index.ts` moved `pending >= maxPending` before `frameMs` sampling so GPU-bound skipped rAF ticks do not mask slow frames. Verified: V1a tier C, V1b tier B, V1c device-loss retry x2 -> tier C/B, V2 step down to level 1 in 1278 ms and recovery in 3121 ms, V3 no debug chunk requested without `?debug`, R5 live edit + export. Physical iOS Safari / Android Chrome matrix (VA1) stays open for the author.

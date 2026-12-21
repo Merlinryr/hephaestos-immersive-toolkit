@@ -3,13 +3,16 @@ import { mount } from "@hephaestos/kit/shell";
 import { parseGraph } from "@hephaestos/kit/graph";
 import { fullscreenPass, fullscreenVS } from "@hephaestos/kit/utils";
 
+const params = new URLSearchParams(location.search);
 const q = location.search;
+const loadCount = Number(params.get("load")) || 4000;
+const loseMs = Number(params.get("lose")) || 3000;
 if (q.includes("nogpu")) Object.defineProperty(navigator, "gpu", { value: undefined });
-if (q.includes("lose")) {
+if (params.has("lose")) {
   const request = GPUAdapter.prototype.requestDevice;
   GPUAdapter.prototype.requestDevice = async function (d) {
     const device = await request.call(this, d);
-    const lost = new Promise<GPUDeviceLostInfo>((r) => setTimeout(() => r({ reason: "unknown", message: "simulated loss" } as GPUDeviceLostInfo), 3000));
+    const lost = new Promise<GPUDeviceLostInfo>((r) => setTimeout(() => r({ reason: "unknown", message: "simulated loss" } as GPUDeviceLostInfo), loseMs));
     Object.defineProperty(device, "lost", { value: lost });
     return device;
   };
@@ -23,7 +26,7 @@ const graph = parseGraph({
   degrade: ["Load"],
 }, ["Load", "Show"]);
 addEventListener("keydown", (e) => {
-  if (e.key === "l") graph.settings.iterations = graph.settings.iterations ? 0 : 4000;
+  if (e.key === "l") graph.settings.iterations = graph.settings.iterations ? 0 : loadCount;
 });
 
 const app = document.getElementById("app")!;
@@ -33,7 +36,7 @@ app.addEventListener("hephaestos:status", (e) => {
   hud.textContent = `status ${status}  tier ${tier}  level ${level}${error ? `\n${error.kind}: ${error.message}` : ""}`;
 });
 
-mount(app, ({ device, context, format, shader, setGraph }) => {
+mount(app, ({ device, context, format, shader, setGraph, own }) => {
   setGraph(graph);
   const module = shader(`${fullscreenVS}
 @group(0) @binding(0) var<uniform> n: u32;
@@ -44,6 +47,7 @@ mount(app, ({ device, context, format, shader, setGraph }) => {
 }`, "production");
   const pipeline = device.createRenderPipeline({ layout: "auto", vertex: { module }, fragment: { module, targets: [{ format }] } });
   const buffer = device.createBuffer({ size: 4, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+  own(() => buffer.destroy());
   const group = device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer } }] });
   return {
     draw() {

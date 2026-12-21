@@ -8,15 +8,15 @@ const run = (q: ReturnType<typeof createQuality>, ms: number, seconds: number) =
   return changed;
 };
 
-test("steps down within 2 s under load, back up after load stops", () => {
+test("steps down within 2 s under load, back up at 60 Hz after load stops", () => {
   const q = createQuality({ degrade: ["Bloom"] });
-  assert.equal(run(q, 16, 1), undefined);
+  assert.equal(run(q, 16.7, 2), undefined);
   const down = run(q, 40, 1.5);
   assert.ok(down !== undefined && down <= 2000, `down at ${down}`);
   assert.equal(q.state.degraded, true);
   assert.equal(q.state.scale, 0.85);
-  assert.equal(run(q, 16, 2), undefined);
-  assert.ok(run(q, 8, 4)! <= 4000);
+  assert.equal(run(q, 20, 4), undefined);
+  assert.ok(run(q, 16.7, 4)! <= 4000);
   assert.equal(q.state.level, 0);
 });
 
@@ -30,6 +30,6 @@ test("no oscillation between thresholds", () => {
   const q = createQuality();
   run(q, 40, 2);
   const level = q.state.level;
-  assert.equal(run(q, 18, 10), undefined);
+  assert.equal(run(q, 20, 10), undefined);
   assert.equal(q.state.level, level);
 });

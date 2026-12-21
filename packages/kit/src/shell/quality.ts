@@ -19,7 +19,7 @@ export function createQuality({
   scales = [1, 0.85, 0.7, 0.55],
   degrade = [],
   high = 22,
-  low = 13,
+  low = 18,
   downAfter = 1000,
   upAfter = 3000,
 }: QualityOptions = {}) {
@@ -45,6 +45,7 @@ export function createQuality({
       if (over >= downAfter || under >= upAfter) over = under = 0;
       if (next === level) return;
       level = next;
+      avg = 0;
       return state();
     },
   };
