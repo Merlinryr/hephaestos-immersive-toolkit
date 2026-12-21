@@ -1,0 +1,8 @@
+{
+  "name": "create-hephaestos",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Scaffold a Hephaestos WebGPU project",
+  "bin": { "create-hephaestos": "index.mjs" },
+  "files": ["index.mjs", "template"]
+}

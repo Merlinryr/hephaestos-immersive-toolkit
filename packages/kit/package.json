@@ -1,0 +1,22 @@
+{
+  "name": "@hephaestos/kit",
+  "version": "0.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist"],
+  "exports": {
+    "./shell": { "types": "./dist/shell/index.d.ts", "default": "./dist/shell/index.js" },
+    "./graph": { "types": "./dist/graph/index.d.ts", "default": "./dist/graph/index.js" },
+    "./utils": { "types": "./dist/utils/index.d.ts", "default": "./dist/utils/index.js" },
+    "./wgsl": { "types": "./dist/wgsl/index.d.ts", "default": "./dist/wgsl/index.js" }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node --test \"src/**/*.test.ts\" \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@webgpu/types": "^0.1.60",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

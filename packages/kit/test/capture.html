@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<body style="margin:0">
+<button id="cycles">100 mount/destroy cycles</button>
+<pre id="out"></pre>
+<div id="host" style="width:320px;height:240px"></div>
+<script type="module">
+import { mount } from "../dist/shell/index.js";
+const out = (s) => (document.getElementById("out").textContent += s + "\n");
+const scene = ({ device, context }) => ({
+  draw(_dt, t) {
+    const e = device.createCommandEncoder();
+    e.beginRenderPass({ colorAttachments: [{ view: context.getCurrentTexture().createView(), clearValue: [Math.abs(Math.sin(t)), 0.2, 0.5, 1], loadOp: "clear", storeOp: "store" }] }).end();
+    device.queue.submit([e.finish()]);
+  },
+});
+const until = async (fn) => { while (!fn()) await new Promise((r) => setTimeout(r, 10)); };
+const host = document.getElementById("host");
+const h = mount(host, scene, { capture: true, onStatus: (s, e) => out(`status ${s} ${e ?? ""}`) });
+await until(() => h.status !== "loading");
+if (h.capture) {
+  for (let i = 0; i < 60; i++) await h.capture.frame();
+  out(`V4 time=${h.time} ${h.time === 1 ? "PASS" : "FAIL"}`);
+}
+h.destroy();
+document.getElementById("cycles").onclick = async () => {
+  for (let i = 0; i < 100; i++) {
+    const el = document.createElement("div");
+    document.body.append(el);
+    const m = mount(el, scene, { capture: true });
+    await until(() => m.status !== "loading");
+    m.destroy();
+    el.remove();
+  }
+  out(`VA1 100 cycles done, canvases left: ${document.querySelectorAll("canvas").length}`);
+};
+</script>

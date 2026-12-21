@@ -1,6 +1,6 @@
 # M02: Template and first scene
 
-**State:** Planned
+**State:** In progress
 **Goal:** `create-hephaestos` produces a vanilla Vite + TypeScript project that renders a lit, tonemapped scene driven by `scene.json`, and records a video with the capture script.
 
 ## Relations
@@ -8,21 +8,22 @@
 - Enables: [M03](M03_INPUT_AND_DOM.md)
 
 ## Requirements
-- [ ] R1: Template layout: `main.ts`, `scene.json`, `scene.ts` (one class: uniforms, pipelines, `switch` over graph steps), `shaders/`, Vite config, fallback HTML (D2).
-- [ ] R2: `@hephaestos/kit/wgsl`: hash and noise, sRGB, luminance, AgX, Khronos PBR Neutral, YCoCg as string modules (D7).
-- [ ] R3: Template `shaders/` starting points: studio softbox environment, GGX surface model, default material (D3).
-- [ ] R4: Pipelines compile in parallel with `createRenderPipelineAsync`; variants use WGSL `override` constants.
-- [ ] R5: Capture script (headless browser) renders N frames through `capture.frame()` into an MP4 and a poster image (D9).
-- [ ] R6: Seamless loop helper: animation rates snap to whole cycles for a given loop length.
+- [x] R1: Template layout: `main.ts`, `scene.json`, `scene.ts` (one class: uniforms, pipelines, `switch` over graph steps), `shaders/`, Vite config, fallback HTML (D2).
+- [x] R2: `@hephaestos/kit/wgsl`: hash and noise, sRGB, luminance, AgX, Khronos PBR Neutral, YCoCg as string modules (D7).
+- [x] R3: Template `shaders/` starting points: studio softbox environment, GGX surface model, default material (D3).
+- [x] R4: Pipelines compile in parallel with `createRenderPipelineAsync`; variants use WGSL `override` constants.
+- [x] R5: Capture script (headless browser) renders N frames through `capture.frame()` into an MP4 and a poster image (D9).
+- [x] R6: Seamless loop helper: animation rates snap to whole cycles for a given loop length.
 - [ ] R7: One command creates a project: `pnpm create hephaestos <name>`.
 
 ## Verification (built right)
-- [ ] V1: A new project builds and runs with no edits; first frame shows the studio-lit default object.
-- [ ] V2: Minimal scene bundle is under 60 KB gzipped JS.
-- [ ] V3: Capture of a 240-frame loop gives an MP4 whose first and last frames match (seamless).
+- [x] V1: A new project builds and runs with no edits; first frame shows the studio-lit default object.
+- [x] V2: Minimal scene bundle is under 60 KB gzipped JS.
+- [x] V3: Capture of a 240-frame loop gives an MP4 whose first and last frames match (seamless).
 
 ## Validation (built the right thing)
 - [ ] VA1: The author starts a new piece from the template and reaches a lit, captured scene in under one hour.
 
 ## Log
 - 2026-12-21: Record created.
+- 2026-12-21: R1–R6 and V1–V3 done. V2: 7.1 KB gzipped JS. V3: 240-frame capture, first vs wrap frame max diff 1/255. Fixed transposed AgX matrices in `kit/wgsl`. R7 open: CLI works locally (`node packages/create-hephaestos/index.mjs <name> --kit link:<path>`), `pnpm create hephaestos` needs the packages published. VA1 open (author).

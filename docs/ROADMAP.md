@@ -39,8 +39,8 @@ Status: `Planned` · `In progress` · `Done` · `Dropped`. Each milestone has a 
 
 | # | Milestone | State | Record |
 |---|---|---|---|
-| M01 | Shell and graph | Planned | [M01](milestones/M01_SHELL_AND_GRAPH.md) |
-| M02 | Template and first scene | Planned | [M02](milestones/M02_TEMPLATE.md) |
+| M01 | Shell and graph | In progress | [M01](milestones/M01_SHELL_AND_GRAPH.md) |
+| M02 | Template and first scene | In progress | [M02](milestones/M02_TEMPLATE.md) |
 | M03 | Input and DOM sync | Planned | [M03](milestones/M03_INPUT_AND_DOM.md) |
 | M04 | Production layer | Planned | [M04](milestones/M04_PRODUCTION_LAYER.md) |
 | M05 | Assets | Planned | [M05](milestones/M05_ASSETS.md) |
