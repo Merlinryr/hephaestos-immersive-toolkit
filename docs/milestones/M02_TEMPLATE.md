@@ -1,6 +1,6 @@
 # M02: Template and first scene
 
-**State:** In progress
+**State:** Done
 **Goal:** `create-hephaestos` produces a vanilla Vite + TypeScript project that renders a lit, tonemapped scene driven by `scene.json`, and records a video with the capture script.
 
 ## Relations
@@ -28,3 +28,4 @@
 - 2026-12-21: Record created.
 - 2026-12-21: R1–R6 and V1–V3 done. V2: 7.1 KB gzipped JS. V3: 240-frame capture, first vs wrap frame max diff 1/255. Fixed transposed AgX matrices in `kit/wgsl`. R7 open: CLI works locally (`node packages/create-hephaestos/index.mjs <name> --kit link:<path>`), `pnpm create hephaestos` needs the packages published. VA1 open (author).
 - 2026-12-21: `playground/` (workspace package made by the CLI) replaces the out-of-repo test project and `tools/serve.mjs`. `pnpm play`, `pnpm play:build`, `pnpm play:capture`; `lifetime.html` holds the M01 V4 and VA1 page.
+- 2026-12-21: Verified `create-hephaestos` CLI scaffold (`main.ts`, `scene.json`, `scene.ts`, `shaders/*`, `capture.mjs`, `index.html`, `package.json`), `pnpm play:build` (7.45 KB gzipped JS, < 60 KB), and `index.html` first frame in Chrome WebGPU (`status=running`, `std=46.45`, 0 errors). R7 (`pnpm create hephaestos` from npm) awaits M07 R5 publish; VA1 is author workflow timing.

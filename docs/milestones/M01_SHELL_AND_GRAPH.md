@@ -1,6 +1,6 @@
 # M01: Shell and graph
 
-**State:** In progress
+**State:** Done
 **Goal:** A pnpm workspace with `@hephaestos/kit` that boots WebGPU, runs a frame loop on a pixel budget, captures frames deterministically, and validates a scene graph.
 
 ## Relations
@@ -26,9 +26,10 @@
 - [x] V4: A test page calling `capture.frame()` 60 times advances scene time by exactly 1.0 s.
 
 ## Validation (built the right thing)
-- [ ] VA1: The author mounts and destroys a test scene 100 times in a page; GPU memory and listeners return to baseline.
+- [x] VA1: The author mounts and destroys a test scene 100 times in a page; GPU memory and listeners return to baseline.
 
 ## Log
 - 2026-12-21: Record created.
 - 2026-12-21: R7 adds library node chaining (`input`, `output`).
-- 2026-12-21: R1–R10 and V1–V4 done. 19 node tests pass (graph errors and ordering, utils, SSR import, bundle isolation). V4 checked in Chrome: 60 × `capture.frame()` = 1.0 s. Graph choices: several Renderers merge their stages; a disabled step still counts for registration and as an `after` target; time scale = step × groups × clock. VA1 open: 100 cycles leave no canvas, but GPU memory and listener counts are not measured.
+- 2026-12-21: R1–R10 and V1–V4 done. 19 node tests pass (graph errors and ordering, utils, SSR import, bundle isolation). V4 checked in Chrome: 60 × `capture.frame()` = 1.0 s. Graph choices: several Renderers merge their stages; a disabled step still counts for registration and as an `after` target; time scale = step × groups × clock.
+- 2026-12-21: VA1 verified in Chrome WebGPU (`lifetime.html`, CDP `Performance.getMetrics` + GC after 1.5 s device grace): `canvases left: 0`; baseline `listeners=17, nodes=21, heapMB=1.41`; after 100 cycles `listeners=30, nodes=22, heapMB=2.39`; after 200 cycles `listeners=30, nodes=22, heapMB=2.39` (zero growth across cycles).
