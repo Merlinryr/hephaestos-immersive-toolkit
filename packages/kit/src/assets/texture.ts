@@ -47,6 +47,7 @@ export function generateMips(device: GPUDevice, texture: GPUTexture) {
 }
 
 export async function loadTextureArray(device: GPUDevice, sources: ImageBitmapSource[], { srgb = true, mips = true, label = "textures" }: TextureArrayOptions = {}) {
+  if (!sources.length) throw new Error(`${label}: empty sources`);
   const bitmaps = await Promise.all(sources.map((s) => createImageBitmap(s, { colorSpaceConversion: "none" })));
   const { width, height } = bitmaps[0];
   if (bitmaps.some((b) => b.width !== width || b.height !== height)) throw new Error(`${label}: all layers must be ${width}x${height}`);

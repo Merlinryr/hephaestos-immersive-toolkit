@@ -16,21 +16,15 @@ export function createSectionLoader<T>(preloader: Pick<ReturnType<typeof createP
     const s = sections[id];
     const entry: Entry<T> = { status: "loading" };
     entries.set(id, entry);
-    entry.promise = preloader.track(id, s.load, s.weight).then(
-      (value) => {
-        if (entries.get(id) !== entry) {
-          s.dispose?.(value);
-          return value;
-        }
-        entry.status = "ready";
-        entry.value = value;
-        return value;
-      },
-      (error) => {
-        if (entries.get(id) === entry) entries.set(id, { status: "error", error });
-        throw error;
-      },
-    );
+    entry.promise = preloader.track(id, async (report) => {
+      const value = await s.load(report);
+      if (entries.get(id) !== entry) s.dispose?.(value);
+      else { entry.status = "ready"; entry.value = value; }
+      return value;
+    }, s.weight).catch((error) => {
+      if (entries.get(id) === entry) entries.set(id, { status: "error", error });
+      throw error;
+    });
     return entry.promise;
   };
   return {
