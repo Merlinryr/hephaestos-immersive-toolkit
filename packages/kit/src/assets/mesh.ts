@@ -50,7 +50,7 @@ export function uploadBinMesh(device: GPUDevice, buffer: ArrayBuffer | Uint8Arra
   };
 }
 
-export function encodeBinMesh({ positions, normals, uvs, indices }: MeshInput): Uint8Array {
+export function encodeBinMesh({ positions, normals, uvs, indices }: MeshInput): Uint8Array<ArrayBuffer> {
   const n = positions.length / 3;
   const min = [Infinity, Infinity, Infinity];
   const max = [-Infinity, -Infinity, -Infinity];

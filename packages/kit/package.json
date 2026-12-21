@@ -112,7 +112,8 @@
     "hephaestos-mesh": "./dist/assets/cli.js"
   },
   "scripts": {
-    "build": "tsc -p .",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test \"src/**/*.test.ts\" \"test/**/*.test.ts\"",
     "size": "node scripts/size.mjs"
   },
