@@ -6,6 +6,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node test/verify.mjs",
     "test:production": "node test/production.mjs",
+    "test:veil": "node test/veil.mjs",
     "test:assets": "node test/assets.mjs",
     "preview": "vite preview",
     "capture": "vite build && node test/capture.mjs",

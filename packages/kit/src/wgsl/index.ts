@@ -1,21 +1,28 @@
+// dither8: add to sRGB-encoded colour before an 8-bit target; p in pixels
 export const hash = /* wgsl */ `
 fn hashPcg(v: u32) -> u32 {
   let s = v * 747796405u + 2891336453u;
   let w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u;
   return (w >> 22u) ^ w;
 }
+fn hashFloat(h: u32) -> f32 {
+  return f32(h) / 4294967295.0;
+}
 fn hash12(p: vec2f) -> f32 {
   let q = bitcast<vec2u>(vec2i(floor(p)));
-  return f32(hashPcg(q.x + hashPcg(q.y))) * (1.0 / 4294967295.0);
+  return hashFloat(hashPcg(q.x + hashPcg(q.y)));
 }
 fn hash22(p: vec2f) -> vec2f {
   let q = bitcast<vec2u>(vec2i(floor(p)));
   let h = hashPcg(q.x + hashPcg(q.y));
-  return vec2f(f32(h), f32(hashPcg(h))) * (1.0 / 4294967295.0);
+  return vec2f(hashFloat(h), hashFloat(hashPcg(h)));
 }
 fn hash13(p: vec3f) -> f32 {
   let q = bitcast<vec3u>(vec3i(floor(p)));
-  return f32(hashPcg(q.x + hashPcg(q.y + hashPcg(q.z)))) * (1.0 / 4294967295.0);
+  return hashFloat(hashPcg(q.x + hashPcg(q.y + hashPcg(q.z))));
+}
+fn dither8(p: vec2f) -> f32 {
+  return (hash12(p) - 0.5) / 255.0;
 }
 `;
 
@@ -128,5 +135,24 @@ fn rgbToYcocg(c: vec3f) -> vec3f {
 fn ycocgToRgb(c: vec3f) -> vec3f {
   let t = c.x - c.z;
   return vec3f(t + c.y, c.x + c.z, t - c.y);
+}
+`;
+
+// cocRadius: thin-lens blur radius in image-plane units. diopter: 1 / distance; distances and lens in metres;
+// focal: projection focal length in image-plane units.
+// discBlur: 10-tap golden-angle disc. radius: in uv; center: color of src at uv.
+// shortcut: taps ignore depth, so sharp foreground bleeds into blur; weight taps by their own coc if it shows
+export const lens = /* wgsl */ `
+fn cocRadius(diopter: f32, focus: f32, fstop: f32, lens: f32, focal: f32) -> f32 {
+  return 0.5 * lens * focal * abs(diopter - 1.0 / focus) / (fstop * (1.0 - lens / focus));
+}
+fn discBlur(src: texture_2d<f32>, lin: sampler, uv: vec2f, radius: vec2f, center: vec3f) -> vec3f {
+  var dir = vec2f(0.26, 0.0);
+  var sum = center * 0.5;
+  for (var i = 0; i < 10; i++) {
+    sum += textureSampleLevel(src, lin, uv + dir * sqrt(f32(i) + 0.55) * radius, 0.0).rgb;
+    dir = -0.737369 * dir + 0.67549 * vec2f(-dir.y, dir.x);
+  }
+  return sum / 10.5;
 }
 `;

@@ -68,7 +68,7 @@ export interface MountOptions {
   onError?: (error: KitError) => void;
 }
 
-const OPTIONAL_FEATURES: GPUFeatureName[] = ["timestamp-query", "texture-compression-bc", "texture-compression-astc", "texture-compression-etc2"];
+const OPTIONAL_FEATURES: GPUFeatureName[] = ["timestamp-query", "rg11b10ufloat-renderable", "texture-compression-bc", "texture-compression-astc", "texture-compression-etc2"];
 const acquire = createDevicePool(async () => {
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
   const requiredFeatures = adapter ? OPTIONAL_FEATURES.filter((f) => adapter.features.has(f)) : [];

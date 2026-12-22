@@ -45,9 +45,14 @@ export function pointer(target: HTMLElement, signal: AbortSignal): PointerState 
     t.addEventListener(type, fn as EventListener, { signal });
 
   target.style.touchAction = "pan-y"; // vertical swipes still scroll the page; horizontal drags go to the scene
-  on<PointerEvent>(target, "pointerdown", (e) => {
+  // entering is a jump, not a motion
+  const place = (e: PointerEvent) => {
     move(e);
     ax = ay = 0;
+  };
+  on<PointerEvent>(target, "pointerenter", place);
+  on<PointerEvent>(target, "pointerdown", (e) => {
+    place(e);
     s.press = "down";
     target.setPointerCapture(e.pointerId);
   });

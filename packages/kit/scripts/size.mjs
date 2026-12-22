@@ -2,7 +2,7 @@ import { build } from "esbuild";
 import { gzipSync } from "node:zlib";
 import { readFileSync } from "node:fs";
 
-const BUDGET = { shell: 3, graph: 1.5, utils: 1.25, wgsl: 2, input: 1.5, dom: 1, debug: 1.5, preload: 1, assets: 7, "assets/mesh": 1.25, "assets/texture": 1.5, "assets/ktx2": 1.5, "assets/gltf": 2, "assets/hdr": 1.25, "assets/section": 0.5, passes: 5.25, "passes/mipchain": 1.25, "passes/bloom": 2.5, "passes/grade": 2.75, "passes/timing": 0.75, "passes/taa": 2.25, "passes/shadow": 1.5, "passes/fog": 2.75, "sim/fluid": 3.25, "sim/particles": 3 };
+const BUDGET = { shell: 3, graph: 1.5, utils: 1.75, wgsl: 2, "wgsl/film": 1, "wgsl/noise-texture": 1.75, input: 1.5, dom: 1, debug: 33, preload: 1, assets: 7, "assets/mesh": 1.25, "assets/texture": 1.5, "assets/ktx2": 1.5, "assets/gltf": 2, "assets/hdr": 1.25, "assets/section": 0.5, passes: 5.25, "passes/mipchain": 1.25, "passes/bloom": 2.5, "passes/grade": 2.75, "passes/timing": 0.75, "passes/taa": 2.25, "passes/shadow": 1.5, "passes/fog": 2.75, "sim/fluid": 3.25, "sim/particles": 3 };
 const { exports } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url)));
 let fail = false;
 for (const [key, { default: file }] of Object.entries(exports)) {

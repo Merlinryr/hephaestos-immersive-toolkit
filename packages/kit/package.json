@@ -23,6 +23,14 @@
       "types": "./dist/wgsl/index.d.ts",
       "default": "./dist/wgsl/index.js"
     },
+    "./wgsl/film": {
+      "types": "./dist/wgsl/film.d.ts",
+      "default": "./dist/wgsl/film.js"
+    },
+    "./wgsl/noise-texture": {
+      "types": "./dist/wgsl/noise-texture.d.ts",
+      "default": "./dist/wgsl/noise-texture.js"
+    },
     "./input": {
       "types": "./dist/input/index.d.ts",
       "default": "./dist/input/index.js"

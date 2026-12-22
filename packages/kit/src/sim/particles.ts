@@ -13,7 +13,7 @@ export const particlesUpdateShader = /* wgsl */ `${hash}${noise}${COMMON}
 @group(0) @binding(2) var lin: sampler;
 @group(0) @binding(3) var<uniform> u: PU;
 
-fn rand(s: ptr<function, u32>) -> f32 { *s = hashPcg(*s); return f32(*s) * (1.0 / 4294967295.0); }
+fn rand(s: ptr<function, u32>) -> f32 { *s = hashPcg(*s); return hashFloat(*s); }
 fn curlNoise(p: vec2f) -> vec2f {
   let e = 0.01;
   let q = p * 4.0 + vec2f(0.0, u.time * 0.1);

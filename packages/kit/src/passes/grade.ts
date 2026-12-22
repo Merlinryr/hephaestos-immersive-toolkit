@@ -18,11 +18,9 @@ struct GradeU { exposure: f32, saturation: f32, contrast: f32, vignette: f32, gr
   c *= mix(1.0, smoothstep(0.85, 0.2, length(d * vec2f(1.0, 0.85))), u.vignette);
   let seed = floor(fract(u.time * 0.618034) * 4096.0);
   let g = hash12(in.pos.xy + vec2f(seed, seed * 1.37)) - 0.5;
-  c = max(c + g * u.grain * (1.0 - luminance709(min(c, vec3f(1.0)))), vec3f(0.0));
-  var s = clamp((linearToSrgb(min(c, vec3f(1.0))) - 0.5) * u.contrast + 0.5, vec3f(0.0), vec3f(1.0));
-  let t = hash12(in.pos.xy + 131.0 + seed) + hash12(in.pos.xy + 977.0 - seed) - 1.0;
-  s += t * u.dither / 255.0;
-  return vec4f(s, 1.0);
+  c = max(c + g * u.grain * (1.0 - luminance709(saturate(c))), vec3f(0.0));
+  let s = saturate((linearToSrgb(saturate(c)) - 0.5) * u.contrast + 0.5);
+  return vec4f(s + (dither8(in.pos.xy + 131.0 + seed) + dither8(in.pos.xy + 977.0 - seed)) * u.dither, 1.0);
 }`;
 
 export type Tonemap = "agx" | "neutral";
