@@ -1,6 +1,5 @@
 node_modules
 dist
 *.mp4
-!examples/*/public/capture.mp4
 playground/public/
 /.claude/

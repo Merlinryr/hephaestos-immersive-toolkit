@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hephaestos</title>
+  <meta name="description" content="A small WebGPU kit and project template for immersive websites and installations. TypeScript and WGSL, no engine.">
+  <meta name="theme-color" content="#0b0908">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="stage" aria-hidden="true"></div>
+  <main>
+    <div class="ring">
+      <div id="slot"><img src="/logo.svg" alt="" width="512" height="512" loading="lazy" draggable="false"></div>
+      <button id="quench" type="button">Quench it</button>
+    </div>
+    <div class="copy">
+      <h1>Hephaestos</h1>
+      <p class="lead">A small WebGPU kit for immersive websites and installations. TypeScript and WGSL, no engine.</p>
+      <p>It runs the frame loop, adapts quality to the device, recovers a lost GPU and falls back when there is none. Import bloom, particles, fluids, meshes or a live debug panel only when you want them.</p>
+      <p class="more">The template is yours to change: the scene, the shaders and one JSON file with every setting.</p>
+      <div class="install">
+        <pre><code id="commands"><span>npm create hephaestos my-scene</span>
+<span>cd my-scene</span>
+<span>npm install</span>
+<span>npm run dev</span></code></pre>
+        <button id="copy" type="button" aria-live="polite">Copy</button>
+      </div>
+      <p class="links"><span>Kit only: <code>npm install hephaestos-core</code></span> <a href="https://github.com/Merlinryr/hephaestos-immersive-toolkit">GitHub</a></p>
+    </div>
+  </main>
+  <script type="module" src="/main.ts"></script>
+</body>
+</html>

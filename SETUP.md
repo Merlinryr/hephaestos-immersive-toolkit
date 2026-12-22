@@ -55,23 +55,17 @@ Measure live playback with `--bench`. The kit's `?capture` mode steps at a fixed
 
 For long 4K captures in Playwright, stream each frame to the encoder as a binary `Blob`. Each raw frame takes about 32 MiB. Close each `VideoFrame` after copying and use `page.requestGC()` every 20 frames to avoid exhausting Chrome's blob storage.
 
-## 5. Reference project
+## 5. Showcase site
 
-`examples/reference` is a full website and an installation, made from the template. Both pages use one scene.
+`site` is the one-screen page that presents Hephaestos. Its 3D ring is the logo.
 
 ```sh
-pnpm reference                               # builds the kit, then starts Vite
-pnpm --filter reference capture              # fallback film and poster, needs ffmpeg
-pnpm --filter reference test:browser         # tiers, layout, sensor, device loss, watchdog
-pnpm --filter reference soak 72 3840x2160    # hours and size. Writes soak.csv
+pnpm site                                    # builds the kit, then starts Vite
+pnpm --filter site logo                      # writes public/logo.svg
+pnpm --filter site test:browser              # WebGPU, SVG fallback, copy button, no scroll
 ```
 
-| Page | Queries |
-|---|---|
-| `/` | `?debug` settings panel, `?capture` fixed steps |
-| `/installation.html` | `?size=3840x2160`, `?idle=60` seconds, `?ws=ws://localhost:8080` |
-
-The sensor sends `{"x": 0.2, "y": -0.5}` as JSON, from -1 to 1. Start the installation browser with `chrome --kiosk <url>` from a service that restarts it.
+`ring.ts` holds the shape for the 3D ring and for the SVG. After you change it, run `logo` again. Add `?debug` to the URL for the settings panel.
 
 ## 6. Start a new project
 

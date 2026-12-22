@@ -173,28 +173,6 @@ importers:
         specifier: ^5.8.0
         version: 5.9.3
 
-  examples/reference:
-    dependencies:
-      '@fontsource-variable/archivo':
-        specifier: ^5.3.1
-        version: 5.3.1
-      hephaestos-core:
-        specifier: workspace:*
-        version: link:../../packages/kit
-    devDependencies:
-      '@webgpu/types':
-        specifier: ^0.1.60
-        version: 0.1.74
-      playwright-core:
-        specifier: ^1.66.0
-        version: 1.66.1
-      typescript:
-        specifier: ^5.8.0
-        version: 5.9.3
-      vite:
-        specifier: ^8.0.0
-        version: 8.4.4
-
   packages/create-hephaestos:
     devDependencies:
       '@webgpu/types':
@@ -224,6 +202,28 @@ importers:
 
   playground:
     dependencies:
+      hephaestos-core:
+        specifier: workspace:*
+        version: link:../packages/kit
+    devDependencies:
+      '@webgpu/types':
+        specifier: ^0.1.60
+        version: 0.1.74
+      playwright-core:
+        specifier: ^1.66.0
+        version: 1.66.1
+      typescript:
+        specifier: ^5.8.0
+        version: 5.9.3
+      vite:
+        specifier: ^8.0.0
+        version: 8.4.4
+
+  site:
+    dependencies:
+      '@fontsource-variable/archivo':
+        specifier: ^5.3.1
+        version: 5.3.1
       hephaestos-core:
         specifier: workspace:*
         version: link:../packages/kit

@@ -1,6 +1,6 @@
 # Hephaestos
 
-[![The Veil: an iridescent film over an oak and a flower meadow](playground/thumbs/veil.jpg)](playground/experiments/veil)
+[![A twisted steel ring, cold at the top and glowing orange below, with embers on a dark background](site/banner.jpg)](site)
 
 A WebGPU kit and project template for immersive websites and installations. TypeScript and WGSL, no engine.
 
@@ -12,7 +12,7 @@ npm create hephaestos my-scene
 |---|---|
 | [packages/kit](packages/kit) | `hephaestos-core`: the modules and their documentation |
 | [packages/create-hephaestos](packages/create-hephaestos) | The project template |
-| [examples/reference](examples/reference) | A complete website and installation |
+| [site](site) | The showcase page and the [logo](site/public/logo.svg) |
 | [playground](playground) | Experiments |
 
 To work on the kit itself, read [SETUP.md](SETUP.md).

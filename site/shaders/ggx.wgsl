@@ -1,5 +1,5 @@
 const PI = 3.14159265;
-const SAMPLES = 24u;
+const SAMPLES = 48u;
 
 fn fresnel(f0: vec3f, voh: f32) -> vec3f {
   return f0 + (1.0 - f0) * pow(1.0 - voh, 5.0);

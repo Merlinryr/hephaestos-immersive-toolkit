@@ -1,0 +1,73 @@
+@import "@fontsource-variable/archivo/wdth.css";
+
+:root {
+  --ground: #0b0908;
+  --ink: #f1eeeb;
+  --quiet: #b5aeaa;
+  --ember: #ff8a33;
+  --line: #f1eeeb2e;
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+  background: var(--ground);
+}
+
+* { box-sizing: border-box }
+body { margin: 0; height: 100dvh; overflow: hidden; color: var(--ink); font: 400 1.0625rem/1.55 "Archivo Variable", system-ui, sans-serif }
+h1, p, pre { margin: 0 }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover { color: var(--ember) }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px }
+
+#stage { position: fixed; inset: 0 }
+main { position: relative; height: 100%; padding: 1.5rem var(--pad); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 34rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 6rem) }
+
+/* scrolls only when the text cannot fit, for example at high zoom */
+.copy { order: -1; align-self: center; max-height: 100%; overflow: auto; padding: 4px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem }
+h1 { font-stretch: 125%; font-weight: 640; font-size: clamp(2.25rem, 5.2vw, 4.75rem); letter-spacing: -.035em; line-height: 1 }
+p { max-width: 46ch; color: var(--quiet); text-wrap: pretty }
+.lead { font-size: 1.3125rem; line-height: 1.4; color: var(--ink) }
+
+.ring { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 1rem }
+#slot { width: 100%; height: 100%; display: grid; place-items: center; container-type: size; cursor: pointer; -webkit-tap-highlight-color: transparent }
+/* lazy and hidden: the image loads only on the last tier */
+#slot img { display: none; width: min(100cqw, 100cqh); height: auto }
+body[data-tier=C] #slot img { display: block }
+body[data-tier=C] #slot { cursor: auto }
+body[data-tier=C] #quench { visibility: hidden }
+
+button { font: inherit; font-size: .9375rem; font-weight: 560; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 6px; padding: .5rem 1rem; min-height: 2.75rem; cursor: pointer }
+button:hover { border-color: var(--ember); color: var(--ember) }
+button:active { transform: translateY(1px) }
+
+.install { position: relative; margin-top: .4rem; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: #0b0908b3 }
+#copy { position: absolute; right: .75rem; bottom: .75rem; background: var(--ground) }
+pre { overflow-x: auto; font: 400 .9375rem/1.75 var(--mono) }
+code { font-family: var(--mono) }
+pre span::before { content: "$ "; color: var(--ember) }
+.links { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; font-size: .9375rem }
+.links code { color: var(--ink) }
+
+@media (max-width: 1023px) and (orientation: portrait) {
+  main { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 1rem; padding-block: 1rem }
+  .copy { order: 0; gap: .75rem }
+  .lead { font-size: 1.125rem }
+  .more { display: none }
+  .ring { position: relative; gap: 0; grid-template-rows: minmax(0, 1fr) }
+  #quench { position: absolute; right: 0; bottom: 0 }
+  .install { padding: .6rem .75rem }
+  pre { font-size: .8125rem }
+}
+@media (max-height: 640px) {
+  main { padding-block: .75rem }
+  body { font-size: .9375rem; line-height: 1.4 }
+  .copy { gap: .6rem }
+  h1 { font-size: 2.25rem }
+  .lead { font-size: 1rem }
+  .more { display: none }
+  .install { margin: 0; padding: .5rem .75rem }
+  pre { line-height: 1.5; font-size: .8125rem }
+}
+@media (max-height: 440px), (max-width: 400px) and (max-height: 700px) {
+  .lead + p { display: none }
+}

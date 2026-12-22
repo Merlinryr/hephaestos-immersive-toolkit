@@ -1,16 +1,14 @@
 {
-  "name": "reference",
+  "name": "site",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "mesh": "node scripts/bar.mjs",
-    "capture": "vite build && node capture.mjs",
+    "logo": "node scripts/logo.mjs",
     "test": "node --test \"*.test.ts\"",
-    "test:browser": "pnpm run build && node test/reference.mjs",
-    "soak": "pnpm run build && node test/soak.mjs"
+    "test:browser": "pnpm run build && node test/site.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

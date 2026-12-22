@@ -1,4 +1,5 @@
-import { BIN_VERTEX_LAYOUT, unpackBinPosition, uploadBinMesh } from "hephaestos-core/assets/mesh";
+import { BIN_VERTEX_LAYOUT, encodeBinMesh, unpackBinPosition, uploadBinMesh } from "hephaestos-core/assets/mesh";
+import type { View } from "hephaestos-core/dom";
 import { parseGraph, type Graph } from "hephaestos-core/graph";
 import { createBloom } from "hephaestos-core/passes/bloom";
 import { createGrade } from "hephaestos-core/passes/grade";
@@ -6,22 +7,31 @@ import type { Scene, SceneContext } from "hephaestos-core/shell";
 import { createParticles } from "hephaestos-core/sim/particles";
 import { bindGroup, uniformBlock } from "hephaestos-core/utils";
 import { hash, noise } from "hephaestos-core/wgsl";
+import { ringMesh, VIEW } from "./ring.ts";
 import json from "./scene.json";
-import bar from "./shaders/bar.wgsl?raw";
 import ggx from "./shaders/ggx.wgsl?raw";
+import ring from "./shaders/ring.wgsl?raw";
 import studio from "./shaders/studio.wgsl?raw";
-import { NAMES, values, type Drive, type Values } from "./uniforms.ts";
+
+// place is the slot in clip space; front is the height of the quench on the ring
+export type Pose = { place: Pick<View, "cx" | "cy" | "w" | "h">; yaw: number; pitch: number; front: number; embers: number };
+export type Drive = (dt: number, time: number) => Pose;
+
+const NAMES = [
+  "cx", "cy", "size", "aspect", "cyaw", "syaw", "cpitch", "spitch",
+  "front", "emission", "minx", "miny", "minz", "maxx", "maxy", "maxz",
+] as const;
 
 const STEPS = ["WriteUniforms", "Shade", "Embers", "Bloom", "Grade"];
 const HDR: GPUTextureFormat = "rgba16float";
 const DEPTH: GPUTextureFormat = "depth24plus";
 const SAMPLES = 4;
 const CODE = `struct U { ${NAMES.map((n) => `${n}: f32`).join(", ")} }
-${[hash, noise, unpackBinPosition, studio, ggx, bar].join("\n")}`;
+${[hash, noise, unpackBinPosition, studio, ggx, ring].join("\n")}`;
 
-export type Settings = typeof json.settings;
+type Settings = typeof json.settings;
 
-export class Forge implements Scene {
+export class Ring implements Scene {
   private u = uniformBlock([...NAMES]);
   private buffer: GPUBuffer;
   private groups: GPUBindGroup[];
@@ -31,7 +41,6 @@ export class Forge implements Scene {
   private targets: GPUTexture[] = [];
   private views: GPUTextureView[] = [];
   private aspect = 1;
-  private now!: Values;
 
   private constructor(
     private ctx: SceneContext,
@@ -54,11 +63,11 @@ export class Forge implements Scene {
     this.configure(s);
   }
 
-  static async create(ctx: SceneContext, bin: ArrayBuffer, drive: Drive) {
+  static async create(ctx: SceneContext, drive: Drive) {
     const { device } = ctx;
     const graph = parseGraph(json, STEPS);
     ctx.setGraph(graph);
-    const module = ctx.shader(CODE, "bar");
+    const module = ctx.shader(CODE, "ring");
     const pipeline = (vertex: GPUVertexState, entryPoint: string, depth: Partial<GPUDepthStencilState>) =>
       device.createRenderPipelineAsync({
         layout: "auto",
@@ -68,10 +77,10 @@ export class Forge implements Scene {
         multisample: { count: SAMPLES },
       });
     const pipelines = await Promise.all([
-      pipeline({ module, entryPoint: "bar", buffers: [BIN_VERTEX_LAYOUT] }, "shade", {}),
+      pipeline({ module, entryPoint: "ring", buffers: [BIN_VERTEX_LAYOUT] }, "shade", {}),
       pipeline({ module, entryPoint: "backVs" }, "back", { depthWriteEnabled: false, depthCompare: "less-equal" }),
     ]);
-    return new Forge(ctx, graph, uploadBinMesh(device, bin, "bar"), pipelines, drive);
+    return new Ring(ctx, graph, uploadBinMesh(device, encodeBinMesh(ringMesh()), "ring"), pipelines, drive);
   }
 
   private configure({ bloom, threshold, exposure, vignette, grain }: Settings) {
@@ -99,18 +108,24 @@ export class Forge implements Scene {
     const { device, context } = this.ctx;
     const s = this.graph.settings as Settings;
     this.configure(s);
+    const { views, aspect, mesh: { min, max } } = this;
+    const { place, yaw, pitch, front, embers } = this.drive(dt, time);
+    const size = Math.min(place.w * aspect, place.h) / VIEW;
     for (const { name } of this.graph.stages.update) {
       switch (name) {
         case "WriteUniforms": {
-          this.now = values(this.drive(dt, time), this.aspect, this.mesh, s);
-          for (const n of NAMES) this.u.set(n, this.now[n]);
+          const values: Record<(typeof NAMES)[number], number> = {
+            cx: place.cx, cy: place.cy, size, aspect,
+            cyaw: Math.cos(yaw), syaw: Math.sin(yaw), cpitch: Math.cos(pitch), spitch: Math.sin(pitch),
+            front, emission: s.emission,
+            minx: min[0], miny: min[1], minz: min[2], maxx: max[0], maxy: max[1], maxz: max[2],
+          };
+          for (const n of NAMES) this.u.set(n, values[n]);
           device.queue.writeBuffer(this.buffer, 0, this.u.data);
           break;
         }
       }
     }
-    const { views, now } = this;
-    const heat = Math.max(0, now.celsius - 700) / 500;
     let [src, dst] = views;
     const encoder = device.createCommandEncoder();
     for (const { name, timeScale } of this.graph.stages.draw) {
@@ -132,8 +147,8 @@ export class Forge implements Scene {
           break;
         }
         case "Embers":
-          if (heat <= 0 || s.embers <= 0) break;
-          Object.assign(this.embers.settings, { emitter: [now.cx / 2 + 0.5, 0.5 - now.cy / 2], spread: now.size * 0.16, intensity: s.embers * heat });
+          if (embers * s.embers < 0.01) break;
+          Object.assign(this.embers.settings, { emitter: [place.cx / 2 + 0.5, 0.5 - place.cy / 2 + size * 0.12], spread: size * 0.16, intensity: s.embers * embers });
           this.embers.encode(encoder, src, dst, { dt, time, timeScale });
           [src, dst] = [dst, src];
           break;

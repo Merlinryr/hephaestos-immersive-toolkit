@@ -14,4 +14,4 @@ jobs:
       - run: pnpm test
       - run: pnpm size
       - run: pnpm play:build
-      - run: pnpm reference:build
+      - run: pnpm site:build

@@ -32,3 +32,4 @@
 - Open for the author: V1 on real iOS Safari, Android Chrome and a low-end laptop; V2 with `pnpm --filter reference soak 72`; VA1.
 - 2026-12-22: 15-minute headless soak at 1920x1080 passes (0.25 h: heap +0.02 MB, frame time x1.00, 1 page load(s)). This does not replace the 72 h run (V2).
 - 2026-12-22: Package renamed from `@hephaestos/kit` to `hephaestos-core`, so no npm organization is needed. The folder stays `packages/kit`.
+- 2026-12-22: `examples/reference` removed and replaced by `site`, the showcase page. R1 and R2 stay done, their code is in commit `2aca607`. The soak test and the installation page went with it, so V1, V2 and VA1 need a new subject.
