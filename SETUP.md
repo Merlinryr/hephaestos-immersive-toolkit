@@ -101,6 +101,7 @@ The new project contains:
 - `scene.ts`: step implementations.
 - `shaders/`: WGSL files.
 - `main.ts`: mounts the scene. Add `?debug` to the URL for the debug panel.
+- `AGENTS.md` and `.claude/skills/`: project brief, rules and the `gpu-gems` and `shader-craft` skills for coding agents.
 - `pnpm capture`: renders `public/capture.mp4` and `public/poster.png` (the WebGPU fallback). Needs `ffmpeg`.
 
 ## 7. Release

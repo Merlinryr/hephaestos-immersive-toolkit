@@ -67,10 +67,11 @@ Tags `[GG<book>-<chapter>]` resolve via the index. "Modern:" bullets are later a
 ### Volumes & raymarching
 31. **Volume rendering:** front-to-back compositing with early ray termination, half-voxel steps clipped by scene depth, and jittered starts or pre-integration against slice banding. [GG1-39][GG3-30]
 
-## This repo (Three.js WebGPU + TSL)
+## This project (WebGPU + WGSL, `@hephaestos/kit`)
 
-- The books' render-to-texture "GPGPU" passes map to TSL `compute()` with storage buffers or textures: scatter and atomics are allowed, so prefer the modern bullet whenever a chapter works around a 2004 limitation.
-- For shader-level details (tonemapping curves, noise, AA, NaN guards, TSL equivalents, render-target formats), follow `shader-craft`. This skill decides which technique and pass layout to use; `shader-craft` decides how to write the shader.
+- The books' render-to-texture "GPGPU" passes map to compute shaders with storage buffers or textures: scatter and atomics are allowed, so prefer the modern bullet whenever a chapter works around a 2004 limitation.
+- Check the kit before building a technique: `@hephaestos/kit/passes/*` has bloom, grade, mip chain, TAA, shadow maps, fog and GPU timing; `@hephaestos/kit/sim/*` has fluid and particles. Docs: `node_modules/@hephaestos/kit/docs/`.
+- For shader-level details (tonemapping curves, noise, AA, NaN guards, WGSL equivalents, render-target formats), follow `shader-craft`. This skill decides which technique and pass layout to use; `shader-craft` decides how to write the shader.
 - Reuse before adding: a new technique helper (scan, SH projection, blur chain, cascades) goes into shared utils once, not inline per scene.
 
 ## Coverage notes

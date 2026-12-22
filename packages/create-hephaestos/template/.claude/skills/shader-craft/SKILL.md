@@ -1,6 +1,6 @@
 ---
 name: shader-craft
-description: Shading best practices distilled from all 80 GM Shaders Mini articles (XorDev). Use when writing, reviewing or debugging any shader, TSL node graph or post effect in this repo — tonemapping/HDR, gamma & color, noise (hashing, cheap alternatives, fractal), anti-aliasing, derivatives, mipmaps/LOD, blur/bloom/dither, SDF & raymarching, lighting, shadows, volumetrics, GI, performance and portability.
+description: Shading best practices distilled from all 80 GM Shaders Mini articles (XorDev). Use when writing, reviewing or debugging any WGSL shader or post effect in this repo — tonemapping/HDR, gamma & color, noise (hashing, cheap alternatives, fractal), anti-aliasing, derivatives, mipmaps/LOD, blur/bloom/dither, SDF & raymarching, lighting, shadows, volumetrics, GI, performance and portability.
 ---
 
 # Shader craft
@@ -14,7 +14,7 @@ Core rules first; details, formulas and snippets live in `references/`. Load onl
 | GPU performance, golfed identities, GLSL/HLSL/WGSL porting, spaces & matrices, vertex work, rotation, dot product, ping-pong | [references/perf-math.md](references/perf-math.md) |
 | SDF ops, raymarching, soft shadows/AO, volumetrics, shadow maps, lights, shading, env maps, JFA, radiance cascades, voxels | [references/sdf-light-gi.md](references/sdf-light-gi.md) |
 
-Snippets are GLSL as in the source; translate to TSL (see "This repo" below). Rules tagged `[slug]` → `https://mini.gmshaders.com/p/<slug>`.
+Snippets are GLSL as in the source; translate to WGSL (see "This project" below). Rules tagged `[slug]` → `https://mini.gmshaders.com/p/<slug>`.
 
 ## Golden rules
 
@@ -71,14 +71,13 @@ Snippets are GLSL as in the source; translate to TSL (see "This repo" below). Ru
 ### Art direction
 37. **Use the full value range** (check histogram), 2–3 colour palettes, large-scale hue gradient for character, detail at multiple scales, motion slower than you think (test ±50%). [design-choices][visdev]
 
-## This repo (Three.js WebGPU + TSL)
+## This project (WebGPU + WGSL, `@hephaestos/kit`)
 
-- **Tonemapping/output:** `src/render/pipeline.ts` builds a `RenderPipeline` whose `outputColorTransform` (default `true`) applies the renderer's `toneMapping` + output colour space once, after all effects. `src/main.ts` sets `ACESFilmicToneMapping` (alternatives: `AgXToneMapping`, `NeutralToneMapping`). For a custom curve, apply a TSL `Fn` as the last effect and set `toneMapping = NoToneMapping` so it isn't applied twice. Effects receive the scene `pass()` output (linear, pre-tonemap), so bloom thresholds are linear values.
-- **Render targets / storage textures holding HDR or accumulated data:** `type = HalfFloatType` (see `prism-flow.ts`). Colour textures: `colorSpace = SRGBColorSpace`; data textures (normals, noise, LUTs): leave linear.
-- **TSL equivalents:** `dFdx`, `dFdy`, `fwidth`, `mix`, `smoothstep`, `fract`, `select(cond, a, b)` for ternaries; texture node `.level(n)`, `.bias(n)`, `.grad(dx, dy)` for LOD control.
-- **Heavy, static fields** (noise, height, gradients): bake once in compute into a storage texture, sample in fragment — the existing `prism-flow.ts` pattern is rule 9 in practice.
-- **Post-AA:** `fxaa()` exists in effects; it is the fallback, not a substitute for analytic AA (rule 15).
-- **Reuse:** before writing a new hash/noise/rotation/tonemap helper, grep `src/utils/` — add new shared TSL helpers there, not inline in scenes.
+- **Reuse:** before writing a hash, noise, colour or tone map function, check `@hephaestos/kit/wgsl` (`node_modules/@hephaestos/kit/docs/wgsl.md`), then `shaders/`.
+- **Tonemapping/output:** `shaders/tonemap.wgsl` runs once, as the last step. Everything before it is linear HDR, so bloom thresholds are linear values. `createGrade` from `@hephaestos/kit/passes/grade` tone maps, encodes and dithers too: use it in place of the `Tonemap` step, not after it.
+- **Render targets holding HDR or accumulated data:** `rgba16float`. Colour textures: an `-srgb` format; data textures (normals, noise, LUTs): a linear format.
+- **WGSL equivalents:** `dpdx`, `dpdy`, `fwidth`, `mix`, `smoothstep`, `fract`; `select(b, a, cond)` for ternaries (false value first, both sides evaluated); `textureSampleLevel`, `textureSampleBias`, `textureSampleGrad` for LOD control. Derivatives and `textureSample` need uniform control flow. GLSL `mod(x, y)` is `x - y * floor(x / y)`; WGSL `%` keeps the sign of `x`.
+- **Heavy, static fields** (noise, height, gradients): bake once into a texture, sample in fragment (rule 9). `@hephaestos/kit/wgsl/noise-texture` does this for noise.
 
 ## Coverage notes
 All 80 sitemap articles fetched and read, but only the free portion of paid posts: `10-math` and `voxels` (intro only, DDA missing), `volumetric` (ends after blending), `func-tanh` (alternatives + performance gated). Ending at a figure/link (content likely in images): `chaos`, `blur2`, `readingmath`. Index/announcement only: `tutorial-overview`, `new-gm-shaders-tutorial-792868`, `video-interview-with-outsider-supply`, `gm-shaders-extended-color-effects-1049378`, `modeling-the-world` (body on Codrops). Source code bugs are flagged inline in the references.
