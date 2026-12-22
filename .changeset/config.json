@@ -3,5 +3,6 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "access": "public",
+  "fixed": [["@hephaestos/kit", "create-hephaestos"]],
   "baseBranch": "main"
 }

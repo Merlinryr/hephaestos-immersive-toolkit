@@ -1,10 +1,20 @@
 {
   "name": "create-hephaestos",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Scaffold a Hephaestos WebGPU project",
-  "bin": { "create-hephaestos": "index.mjs" },
-  "files": ["index.mjs", "template"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Merlinryr/hephaestos-immersive-toolkit.git",
+    "directory": "packages/create-hephaestos"
+  },
+  "bin": {
+    "create-hephaestos": "index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "template"
+  ],
   "scripts": {
     "typecheck": "tsc -p template/tsconfig.json --noEmit"
   },

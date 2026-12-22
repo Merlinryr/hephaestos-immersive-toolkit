@@ -1,6 +1,6 @@
 {
   "name": "@hephaestos/kit",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "WebGPU building blocks for immersive websites and installations",
   "keywords": [
