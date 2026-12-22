@@ -173,6 +173,28 @@ importers:
         specifier: ^5.8.0
         version: 5.9.3
 
+  examples/reference:
+    dependencies:
+      '@fontsource-variable/archivo':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@hephaestos/kit':
+        specifier: workspace:*
+        version: link:../../packages/kit
+    devDependencies:
+      '@webgpu/types':
+        specifier: ^0.1.60
+        version: 0.1.74
+      playwright-core:
+        specifier: ^1.66.0
+        version: 1.66.1
+      typescript:
+        specifier: ^5.8.0
+        version: 5.9.3
+      vite:
+        specifier: ^8.0.0
+        version: 8.4.4
+
   packages/create-hephaestos:
     devDependencies:
       '@hephaestos/kit':
@@ -435,6 +457,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/archivo@5.3.1':
+    resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
 
   '@inquirer/external-editor@1.0.3':
     resolution: {integrity: sha512-RWbSrDiYmO4LbejWY7ttpxczuwQyZLBUyygsA9Nsv95hpzUWwnNTVQmAq3xuh7vNwCp07UTmE5i11XAEExx4RA==}
@@ -1264,6 +1289,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.25.12':
     optional: true
+
+  '@fontsource-variable/archivo@5.3.1': {}
 
   '@inquirer/external-editor@1.0.3':
     dependencies:

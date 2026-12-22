@@ -1,0 +1,91 @@
+@import "@fontsource-variable/archivo/wdth.css";
+
+:root {
+  --day: #d2d6d8;
+  --night: #040506;
+  --ink: #15181a;
+  --quiet: #33393d;
+  --line: #15181a55;
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  color-scheme: light;
+  background: var(--day);
+}
+:root[data-light=night] {
+  --ink: #eceeef;
+  --quiet: #b9bec1;
+  --line: #eceeef55;
+  color-scheme: dark;
+  background: var(--night);
+}
+@media (prefers-reduced-motion: no-preference) { :root { scroll-behavior: smooth } }
+
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); font: 400 1.0625rem/1.55 "Archivo Variable", system-ui, sans-serif; transition: color .3s }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+:focus-visible { outline: 2px solid; outline-offset: 4px }
+h1, h2 { margin: 0; font-stretch: 125%; font-weight: 640; letter-spacing: -.03em; line-height: 1; text-wrap: balance }
+h1 { font-size: clamp(2.6rem, 8.6vw, 8.5rem); line-height: .92 }
+h2 { font-size: clamp(2rem, 4.4vw, 4rem) }
+p { margin: 0; max-width: 34ch; color: var(--quiet); text-wrap: pretty; transition: color .3s }
+
+#stage { position: fixed; inset: 0; height: 100lvh; z-index: 0 }
+#fallback { display: none; width: min(100vw, 100vh); position: fixed; top: 0; left: 0; z-index: 0; will-change: transform; mask: radial-gradient(closest-side, #000 82%, transparent) }
+body[data-tier=C] #fallback { display: block }
+body[data-tier=C] fieldset { display: none }
+body[data-tier=C] #stage { visibility: hidden }
+
+.skip { position: fixed; top: 0; left: 0; z-index: 3; padding: .75rem 1rem; background: var(--ink); color: var(--day); transform: translateY(-110%) }
+.skip:focus { transform: none }
+header { position: fixed; inset: 0 0 auto; z-index: 2; display: flex; justify-content: space-between; align-items: center; height: 4rem; padding: 0 var(--pad); font-size: .9375rem; pointer-events: none }
+header a { pointer-events: auto; padding: .75rem 0; text-decoration: none }
+header a:hover { text-decoration: underline }
+header > a { font-weight: 640; font-stretch: 112% }
+nav { display: flex; gap: 1.5rem }
+
+#readout { position: fixed; right: var(--pad); bottom: calc(1.5rem + env(safe-area-inset-bottom)); z-index: 2; display: grid; justify-items: end; color: var(--ink); font-size: .9375rem; line-height: 1.3 }
+#readout b { font-stretch: 125%; font-weight: 640; font-size: clamp(1.5rem, 2.6vw, 2.25rem); letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1 }
+
+main, footer { position: relative; z-index: 1 }
+section { height: 200lvh }
+.cold { height: 130lvh }
+.temper { height: 230lvh }
+.pin { position: sticky; top: 0; height: 100svh; padding: 5rem var(--pad) 2rem; display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem) }
+.text { display: grid; gap: 1.25rem; align-content: center; justify-items: start }
+
+.cold .pin { grid-template-rows: 1fr auto }
+.cold .text { grid-template-columns: 1fr auto; align-items: end; padding-right: 13rem }
+.cold h1 { grid-column: 1 / -1 }
+.heat .pin { grid-template-columns: 1fr 2fr }
+.heat .slot { order: 1 }
+.twist .pin { grid-template-rows: 1fr auto }
+.twist .text { padding-right: 13rem }
+.bend .pin { grid-template-columns: 1.4fr 1fr }
+.quench .pin { grid-template-rows: 1fr auto }
+.quench .text { justify-items: center; text-align: center }
+.temper .pin { grid-template-columns: 1fr 1.2fr }
+.temper .slot { order: 1; margin-bottom: 4rem }
+
+.button { padding: .85rem 1.4rem; background: var(--ink); color: var(--day); font-weight: 560; text-decoration: none; white-space: nowrap }
+.button:hover { background: var(--quiet) }
+.button:active { transform: translateY(1px) }
+
+fieldset { display: grid; margin: .5rem 0 0; padding: 0; border: 0; width: min(100%, 26rem) }
+legend { position: absolute; clip-path: inset(50%) }
+label { display: grid; grid-template-columns: 1.75rem 1fr auto; align-items: center; padding: .7rem 0; cursor: pointer; border-top: 1px solid transparent }
+label + label { border-color: var(--line) }
+label b { font-weight: 640; font-stretch: 112%; font-size: 1.125rem }
+label span { font-variant-numeric: tabular-nums }
+label small { grid-column: 2 / -1; font-size: .9375rem; color: var(--quiet) }
+input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--ink) }
+
+footer { padding: 3rem var(--pad) 7rem }
+
+@media (max-width: 767px) {
+  .pin, .heat .pin, .bend .pin, .temper .pin { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); padding-bottom: 7rem }
+  .text, .cold .text, .twist .text, .quench .text { grid-template-columns: 1fr; justify-items: start; text-align: left; padding: 0; gap: .9rem }
+  .heat .slot, .temper .slot { order: 0; margin: 0 }
+  label { padding: .45rem 0 }
+  label small { display: none }
+}
+
+[data-capture] :is(header, main, footer, #readout) { display: none }

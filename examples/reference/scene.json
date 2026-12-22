@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "nodes": [
+    { "name": "time", "type": "Clock", "timeScale": 1 },
+    {
+      "name": "main",
+      "type": "Renderer",
+      "clock": "time",
+      "stages": {
+        "update": [{ "name": "WriteUniforms" }],
+        "draw": [
+          { "name": "Shade" },
+          { "name": "Embers", "after": ["Shade"] },
+          { "name": "Bloom", "after": ["Embers"] },
+          { "name": "Grade", "after": ["Bloom"] }
+        ]
+      }
+    }
+  ],
+  "output": "main",
+  "degrade": ["Embers", "Bloom"],
+  "settings": {
+    "turns": 3,
+    "emission": 2.6,
+    "embers": 4,
+    "bloom": 0.3,
+    "threshold": 0.7,
+    "exposure": 1,
+    "vignette": 0.25,
+    "grain": 0.008,
+    "loopFrames": 480
+  }
+}

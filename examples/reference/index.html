@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read the colour</title>
+  <meta name="description" content="A steel bar goes from cold to yellow heat, then becomes a ring. A scroll essay built with the Hephaestos kit.">
+  <meta name="theme-color" content="#d2d6d8">
+  <link rel="preload" href="/bar.bin" as="fetch" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <noscript><style>#fallback { display: block !important }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the text</a>
+  <div id="stage" aria-hidden="true"></div>
+  <video id="fallback" muted playsinline preload="none" poster="/poster.png" aria-hidden="true"></video>
+
+  <header>
+    <a href="#content">Read the colour</a>
+    <nav><a href="/installation.html">Installation</a><a href="https://github.com/Merlinryr/hephaestos-immersive-toolkit">Source</a></nav>
+  </header>
+
+  <p id="readout" aria-hidden="true"><b>20 °C</b><span>Grey</span></p>
+
+  <main id="content">
+    <section class="cold"><div class="pin">
+      <div class="slot"></div>
+      <div class="text">
+        <h1>Read the colour</h1>
+        <p>Hot steel shows its temperature as light. A smith learns to work by that colour alone.</p>
+        <a class="button" href="#temper">Choose a temper</a>
+      </div>
+    </div></section>
+
+    <section class="heat"><div class="pin">
+      <div class="slot"></div>
+      <div class="text">
+        <h2>Heat it in the dark</h2>
+        <p>The first dull red appears near 500 °C. Daylight hides it, so a forge stays dim. At yellow the bar is soft enough to shape.</p>
+      </div>
+    </div></section>
+
+    <section class="twist"><div class="pin">
+      <div class="slot"></div>
+      <div class="text">
+        <h2>Twist it while it glows</h2>
+        <p>Hold one end and turn the other three times. The four square edges wind into a rope.</p>
+      </div>
+    </div></section>
+
+    <section class="bend"><div class="pin">
+      <div class="slot"></div>
+      <div class="text">
+        <h2>Close the ring</h2>
+        <p>Bend the bar around a form until its ends meet. It is already falling to orange, and every second makes it stiffer.</p>
+      </div>
+    </div></section>
+
+    <section class="quench"><div class="pin">
+      <div class="slot"></div>
+      <div class="text">
+        <h2>Quench</h2>
+        <p>Oil takes the heat out in seconds. The steel comes out hard, brittle and dull with scale. Polish it back to bright metal.</p>
+      </div>
+    </div></section>
+
+    <section class="temper" id="temper"><div class="pin">
+      <div class="slot"></div>
+      <div class="text">
+        <h2>Choose the last colour</h2>
+        <p>Warm the polished ring gently and a thin oxide film grows. Its thickness sets the colour, and the colour tells you when to stop.</p>
+        <fieldset>
+          <legend>Temper</legend>
+          <label><input type="radio" name="temper" value="220"><b>Straw</b><span>220 °C</span><small>Hard. For razors.</small></label>
+          <label><input type="radio" name="temper" value="280"><b>Purple</b><span>280 °C</span><small>Tough. For axes.</small></label>
+          <label><input type="radio" name="temper" value="300" checked><b>Blue</b><span>300 °C</span><small>Springy. For springs.</small></label>
+        </fieldset>
+      </div>
+    </div></section>
+  </main>
+
+  <footer>
+    <p>One mesh, one scene file, three rendering tiers. Built with the Hephaestos kit.</p>
+  </footer>
+  <script type="module" src="/main.ts"></script>
+</body>
+</html>

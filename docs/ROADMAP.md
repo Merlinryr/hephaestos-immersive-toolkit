@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Updated** | 2026-12-21 |
+| **Updated** | 2026-12-22 |
 | **Goal** | An installable WebGPU kit plus a project template for fast, production-grade immersive websites and installations. |
 | **References** | [Toolkit architecture](research/2026-12-21_TOOLKIT_ARCHITECTURE.md) · [WebGPU Toys teardown](research/2026-12-21_WEBGPU_TOYS_TEARDOWN.md) |
 
@@ -45,7 +45,7 @@ Status: `Planned` · `In progress` · `Done` · `Dropped`. Each milestone has a 
 | M04 | Production layer | Done | [M04](milestones/M04_PRODUCTION_LAYER.md) |
 | M05 | Assets | Done | [M05](milestones/M05_ASSETS.md) |
 | M06 | Passes and simulations | Done | [M06](milestones/M06_PASSES_AND_SIM.md) |
-| M07 | Reference project and 1.0 | Planned | [M07](milestones/M07_REFERENCE_AND_RELEASE.md) |
+| M07 | Reference project and 1.0 | In progress | [M07](milestones/M07_REFERENCE_AND_RELEASE.md) |
 
 ## Out of scope for v1
 
