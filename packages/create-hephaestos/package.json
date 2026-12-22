@@ -2,6 +2,7 @@
   "name": "create-hephaestos",
   "version": "1.0.0",
   "type": "module",
+  "license": "MIT",
   "description": "Scaffold a Hephaestos WebGPU project",
   "repository": {
     "type": "git",

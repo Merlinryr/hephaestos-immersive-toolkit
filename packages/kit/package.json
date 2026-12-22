@@ -2,6 +2,7 @@
   "name": "@hephaestos/kit",
   "version": "1.0.0",
   "type": "module",
+  "license": "MIT",
   "description": "WebGPU building blocks for immersive websites and installations",
   "keywords": [
     "webgpu",
@@ -17,7 +18,8 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "docs"
+    "docs",
+    "THIRD_PARTY.md"
   ],
   "exports": {
     "./shell": {
