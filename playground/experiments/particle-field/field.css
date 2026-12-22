@@ -1,0 +1,55 @@
+:root {
+  color-scheme: dark;
+  background: #020606;
+  color: #f5f4ee;
+  font: 14px/1.4 system-ui, sans-serif;
+  --line: #ffffff21;
+}
+[hidden] { display: none !important }
+body { margin: 0 }
+#stage, #status { position: fixed; inset: 0; display: grid; place-items: center }
+#stage { grid-template: 100% / 100%; text-align: center }
+#stage canvas { min-width: 0; min-height: 0 }
+#status { pointer-events: none; color: #cfdbdb; margin: 1.5rem; text-align: center }
+#controls {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  user-select: none;
+}
+nav {
+  background: #101215eb;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 32px #0006;
+  border-radius: 17px;
+  display: flex;
+  padding: 5px;
+  gap: 2px;
+  align-items: center;
+}
+button {
+  background: none;
+  color: #bcc1c3;
+  cursor: pointer;
+  font: 500 13px/1 system-ui;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 10px;
+  height: 39px;
+  border-radius: 12px;
+  transition: background .2s, color .2s;
+}
+button:hover { color: white; background: #ffffff0f }
+[aria-pressed] { padding: 0 16px }
+[aria-pressed=true] { color: #111314; background: #eaeae5 }
+i { width: 1px; height: 20px; margin: 0 5px; background: var(--line) }
+svg { width: 19px; height: 19px; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6 }
+svg:not([fill]) { fill: none; stroke: currentColor }
+@media (max-width: 375px) {
+  button { padding: 0 7px }
+  [aria-pressed] { padding: 0 9px; gap: 5px }
+}
