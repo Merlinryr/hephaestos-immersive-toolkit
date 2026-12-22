@@ -1,13 +1,13 @@
-# @hephaestos/kit
+# hephaestos-core
 
 Small WebGPU modules for immersive websites and installations. TypeScript and WGSL, with no dependencies and no engine.
 
 ```sh
 npm create hephaestos my-scene    # a complete project
-npm install @hephaestos/kit       # the kit alone
+npm install hephaestos-core       # the kit alone
 ```
 
-There is no main entry. Import each module by its path, for example `@hephaestos/kit/shell`.
+There is no main entry. Import each module by its path, for example `hephaestos-core/shell`.
 
 | Module | Use |
 |---|---|

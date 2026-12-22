@@ -1,6 +1,6 @@
 // Writes public/bar.bin: a square steel bar with rounded edges, along x in [-1, 1].
 import { writeFileSync } from "node:fs";
-import { encodeBinMesh } from "@hephaestos/kit/assets/mesh";
+import { encodeBinMesh } from "hephaestos-core/assets/mesh";
 
 const LENGTH = 288, CORNER = 4, HALF = 0.058, ROUND = 0.012;
 const ring = [];

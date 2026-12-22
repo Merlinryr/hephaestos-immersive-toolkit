@@ -11,13 +11,13 @@
 
 ```sh
 pnpm install
-pnpm build          # builds @hephaestos/kit into packages/kit/dist
+pnpm build          # builds hephaestos-core into packages/kit/dist
 ```
 
 The playground and new projects import the kit from `dist`. After you change kit source, run `pnpm build` again, or keep a watcher open:
 
 ```sh
-pnpm --filter @hephaestos/kit exec tsc -p . --watch
+pnpm --filter hephaestos-core exec tsc -p . --watch
 ```
 
 ## 3. Test experiments in the playground
@@ -107,7 +107,7 @@ The new project contains:
 ## 7. Release
 
 1. Add a change note with `pnpm changeset`, then run `pnpm changeset version`. Both packages always get the same version.
-2. Commit, then sign in with `npm login`. The account must own the `@hephaestos` scope.
+2. Commit, then sign in with `npm login`.
 3. Run `pnpm release`. It builds, tests and publishes.
 
 Module documentation is in `packages/kit/docs/`. `pnpm test` compiles each example.

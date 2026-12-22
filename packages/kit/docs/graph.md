@@ -1,9 +1,9 @@
 # graph
 
-`@hephaestos/kit/graph` reads `scene.json`. The file holds the step order, the switches, the time scales and all settings. A step name that does not match the code throws an error.
+`hephaestos-core/graph` reads `scene.json`. The file holds the step order, the switches, the time scales and all settings. A step name that does not match the code throws an error.
 
 ```ts
-import { parseGraph } from "@hephaestos/kit/graph";
+import { parseGraph } from "hephaestos-core/graph";
 
 const graph = parseGraph({
   version: 1,

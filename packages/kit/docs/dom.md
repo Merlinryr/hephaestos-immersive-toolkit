@@ -1,10 +1,10 @@
 # dom
 
-`@hephaestos/kit/dom` gives the position of page elements in canvas space, so 3D content can follow the layout.
+`hephaestos-core/dom` gives the position of page elements in canvas space, so 3D content can follow the layout.
 
 ```ts
-import { track } from "@hephaestos/kit/dom";
-import type { SceneContext } from "@hephaestos/kit/shell";
+import { track } from "hephaestos-core/dom";
+import type { SceneContext } from "hephaestos-core/shell";
 
 export function scene({ canvas, signal }: SceneContext) {
   const slots = track([...document.querySelectorAll(".slot")], canvas, signal);

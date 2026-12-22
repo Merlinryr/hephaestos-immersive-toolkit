@@ -20,7 +20,7 @@
     "typecheck": "tsc -p template/tsconfig.json --noEmit"
   },
   "devDependencies": {
-    "@hephaestos/kit": "workspace:*",
+    "hephaestos-core": "workspace:*",
     "@webgpu/types": "^0.1.60",
     "typescript": "^5.8.0",
     "vite": "^8.0.0"

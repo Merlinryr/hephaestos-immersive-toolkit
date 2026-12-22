@@ -1,7 +1,7 @@
-import { parseGraph, type Graph } from "@hephaestos/kit/graph";
-import type { SceneContext, Scene } from "@hephaestos/kit/shell";
-import { bindGroup, fullscreenPass, fullscreenVS, snapRate, uniformBlock } from "@hephaestos/kit/utils";
-import { agx, hash, pbrNeutral, srgb } from "@hephaestos/kit/wgsl";
+import { parseGraph, type Graph } from "hephaestos-core/graph";
+import type { SceneContext, Scene } from "hephaestos-core/shell";
+import { bindGroup, fullscreenPass, fullscreenVS, snapRate, uniformBlock } from "hephaestos-core/utils";
+import { agx, hash, pbrNeutral, srgb } from "hephaestos-core/wgsl";
 import ggx from "../../shaders/ggx.wgsl?raw";
 import material from "../../shaders/material.wgsl?raw";
 import sceneSrc from "../../shaders/scene.wgsl?raw";

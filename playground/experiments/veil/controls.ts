@@ -1,4 +1,4 @@
-import type { Uniform } from "@hephaestos/kit/utils";
+import type { Uniform } from "hephaestos-core/utils";
 
 export const search = new URLSearchParams(location.search);
 export const settings = {

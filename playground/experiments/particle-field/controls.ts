@@ -1,4 +1,4 @@
-import { hexToRgba, uniformBlock } from "@hephaestos/kit/utils";
+import { hexToRgba, uniformBlock } from "hephaestos-core/utils";
 
 const el = (id: string) => document.getElementById(id)!;
 const controls = el("controls");

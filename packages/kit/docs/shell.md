@@ -1,9 +1,9 @@
 # shell
 
-`@hephaestos/kit/shell` starts WebGPU on an element, runs the frame loop and cleans up. It also chooses the fallback tier.
+`hephaestos-core/shell` starts WebGPU on an element, runs the frame loop and cleans up. It also chooses the fallback tier.
 
 ```ts
-import { mount } from "@hephaestos/kit/shell";
+import { mount } from "hephaestos-core/shell";
 
 const handle = mount(document.querySelector<HTMLElement>("#app")!, ({ device, context }) => ({
   draw(_dt, time) {
@@ -59,7 +59,7 @@ The element sends a `hephaestos:status` event for each change. `data-status` and
 - Tier: `A` is WebGPU, `B` is WebGL2, `C` is the video or poster of the page.
 
 ```ts
-import type { StatusDetail } from "@hephaestos/kit/shell";
+import type { StatusDetail } from "hephaestos-core/shell";
 
 document.addEventListener("hephaestos:status", (e) => {
   const { status, tier, error } = (e as CustomEvent<StatusDetail>).detail;

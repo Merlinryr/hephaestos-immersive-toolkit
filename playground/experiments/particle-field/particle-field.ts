@@ -1,8 +1,8 @@
-import { mount } from "@hephaestos/kit/shell";
-import { clamp, damp, orbitAngles, pointer } from "@hephaestos/kit/input";
-import { createBloom, createGpuTimer } from "@hephaestos/kit/passes";
-import { additive, bindGroup, fullscreenPass, fullscreenPipeline, groupLayout } from "@hephaestos/kit/utils";
-import { hash, srgb } from "@hephaestos/kit/wgsl";
+import { mount } from "hephaestos-core/shell";
+import { clamp, damp, orbitAngles, pointer } from "hephaestos-core/input";
+import { createBloom, createGpuTimer } from "hephaestos-core/passes";
+import { additive, bindGroup, fullscreenPass, fullscreenPipeline, groupLayout } from "hephaestos-core/utils";
+import { hash, srgb } from "hephaestos-core/wgsl";
 import { applySettings, curve, settings, state, status, still, uniforms } from "./controls";
 import { count, createSimulation, latticeSize, params } from "./simulation";
 import grain from "./grain.wgsl?raw";

@@ -71,13 +71,13 @@ Snippets are GLSL as in the source; translate to WGSL (see "This project" below)
 ### Art direction
 37. **Use the full value range** (check histogram), 2–3 colour palettes, large-scale hue gradient for character, detail at multiple scales, motion slower than you think (test ±50%). [design-choices][visdev]
 
-## This project (WebGPU + WGSL, `@hephaestos/kit`)
+## This project (WebGPU + WGSL, `hephaestos-core`)
 
-- **Reuse:** before writing a hash, noise, colour or tone map function, check `@hephaestos/kit/wgsl` (`node_modules/@hephaestos/kit/docs/wgsl.md`), then `shaders/`.
-- **Tonemapping/output:** `shaders/tonemap.wgsl` runs once, as the last step. Everything before it is linear HDR, so bloom thresholds are linear values. `createGrade` from `@hephaestos/kit/passes/grade` tone maps, encodes and dithers too: use it in place of the `Tonemap` step, not after it.
+- **Reuse:** before writing a hash, noise, colour or tone map function, check `hephaestos-core/wgsl` (`node_modules/hephaestos-core/docs/wgsl.md`), then `shaders/`.
+- **Tonemapping/output:** `shaders/tonemap.wgsl` runs once, as the last step. Everything before it is linear HDR, so bloom thresholds are linear values. `createGrade` from `hephaestos-core/passes/grade` tone maps, encodes and dithers too: use it in place of the `Tonemap` step, not after it.
 - **Render targets holding HDR or accumulated data:** `rgba16float`. Colour textures: an `-srgb` format; data textures (normals, noise, LUTs): a linear format.
 - **WGSL equivalents:** `dpdx`, `dpdy`, `fwidth`, `mix`, `smoothstep`, `fract`; `select(b, a, cond)` for ternaries (false value first, both sides evaluated); `textureSampleLevel`, `textureSampleBias`, `textureSampleGrad` for LOD control. Derivatives and `textureSample` need uniform control flow. GLSL `mod(x, y)` is `x - y * floor(x / y)`; WGSL `%` keeps the sign of `x`.
-- **Heavy, static fields** (noise, height, gradients): bake once into a texture, sample in fragment (rule 9). `@hephaestos/kit/wgsl/noise-texture` does this for noise.
+- **Heavy, static fields** (noise, height, gradients): bake once into a texture, sample in fragment (rule 9). `hephaestos-core/wgsl/noise-texture` does this for noise.
 
 ## Coverage notes
 All 80 sitemap articles fetched and read, but only the free portion of paid posts: `10-math` and `voxels` (intro only, DDA missing), `volumetric` (ends after blending), `func-tanh` (alternatives + performance gated). Ending at a figure/link (content likely in images): `chaos`, `blur2`, `readingmath`. Index/announcement only: `tutorial-overview`, `new-gm-shaders-tutorial-792868`, `video-interview-with-outsider-supply`, `gm-shaders-extended-color-effects-1049378`, `modeling-the-world` (body on Codrops). Source code bugs are flagged inline in the references.

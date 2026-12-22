@@ -1,4 +1,4 @@
-import { configure, type ControlSchema } from "@hephaestos/kit/debug";
+import { configure, type ControlSchema } from "hephaestos-core/debug";
 import { exportConfig, save, settings, state, togglePlayback, toggleVeil } from "./controls";
 
 type Controls = Partial<Record<keyof typeof settings, ControlSchema>>;

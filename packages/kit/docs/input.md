@@ -1,10 +1,10 @@
 # input
 
-`@hephaestos/kit/input` reads the pointer and the keyboard, and moves a camera.
+`hephaestos-core/input` reads the pointer and the keyboard, and moves a camera.
 
 ```ts
-import { keyboard, orbit, pointer } from "@hephaestos/kit/input";
-import type { SceneContext } from "@hephaestos/kit/shell";
+import { keyboard, orbit, pointer } from "hephaestos-core/input";
+import type { SceneContext } from "hephaestos-core/shell";
 
 export function scene({ canvas, signal }: SceneContext) {
   const mouse = pointer(canvas, signal);

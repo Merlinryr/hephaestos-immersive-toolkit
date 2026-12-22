@@ -1,8 +1,8 @@
-import { track } from "@hephaestos/kit/dom";
-import { drift, orbit, parallax, pointer, type Control, type PointerState } from "@hephaestos/kit/input";
-import { mount, type Scene, type SceneContext, type Status } from "@hephaestos/kit/shell";
-import { bindGroup, fullscreenPass, fullscreenVS, uniformBlock } from "@hephaestos/kit/utils";
-import { agx, hash, pbrNeutral, srgb } from "@hephaestos/kit/wgsl";
+import { track } from "hephaestos-core/dom";
+import { drift, orbit, parallax, pointer, type Control, type PointerState } from "hephaestos-core/input";
+import { mount, type Scene, type SceneContext, type Status } from "hephaestos-core/shell";
+import { bindGroup, fullscreenPass, fullscreenVS, uniformBlock } from "hephaestos-core/utils";
+import { agx, hash, pbrNeutral, srgb } from "hephaestos-core/wgsl";
 import ggx from "../../shaders/ggx.wgsl?raw";
 import material from "../../shaders/material.wgsl?raw";
 import scroll from "../../shaders/scroll.wgsl?raw";

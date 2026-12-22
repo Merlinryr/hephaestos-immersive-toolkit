@@ -1,9 +1,9 @@
 # wgsl
 
-`@hephaestos/kit/wgsl` holds WGSL text with no bindings. Join the parts that you need.
+`hephaestos-core/wgsl` holds WGSL text with no bindings. Join the parts that you need.
 
 ```ts
-import { agx, hash, noise, srgb } from "@hephaestos/kit/wgsl";
+import { agx, hash, noise, srgb } from "hephaestos-core/wgsl";
 
 export const code = /* wgsl */ `${hash}${noise}${srgb}${agx}
 @fragment fn fs(@builtin(position) p: vec4f) -> @location(0) vec4f {

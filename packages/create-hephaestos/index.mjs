@@ -25,6 +25,6 @@ renameSync(`${dir}/_gitignore`, `${dir}/.gitignore`);
 const file = `${dir}/package.json`;
 const pkg = JSON.parse(readFileSync(file, "utf8"));
 pkg.name = basename(dir);
-pkg.dependencies["@hephaestos/kit"] = kit ?? `^${version}`;
+pkg.dependencies["hephaestos-core"] = kit ?? `^${version}`;
 writeFileSync(file, JSON.stringify(pkg, null, 2) + "\n");
 console.log(`Created ${name}\n  cd ${name}\n  pnpm install\n  pnpm dev`);

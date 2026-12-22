@@ -1,6 +1,6 @@
 # create-hephaestos
 
-Makes a WebGPU project with [`@hephaestos/kit`](https://www.npmjs.com/package/@hephaestos/kit), Vite and TypeScript.
+Makes a WebGPU project with [`hephaestos-core`](https://www.npmjs.com/package/hephaestos-core), Vite and TypeScript.
 
 ```sh
 pnpm create hephaestos my-scene

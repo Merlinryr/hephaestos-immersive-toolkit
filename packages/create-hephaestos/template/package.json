@@ -9,7 +9,7 @@
     "capture": "vite build && node capture.mjs"
   },
   "dependencies": {
-    "@hephaestos/kit": "latest"
+    "hephaestos-core": "latest"
   },
   "devDependencies": {
     "@webgpu/types": "^0.1.60",

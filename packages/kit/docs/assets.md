@@ -1,6 +1,6 @@
 # assets
 
-`@hephaestos/kit/assets` loads meshes and textures. Import one loader by its own path to keep the bundle small.
+`hephaestos-core/assets` loads meshes and textures. Import one loader by its own path to keep the bundle small.
 
 Convert a glTF file one time, then load the result:
 
@@ -9,8 +9,8 @@ npx hephaestos-mesh model.glb public/model.bin
 ```
 
 ```ts
-import { BIN_VERTEX_LAYOUT, unpackBinPosition, uploadBinMesh } from "@hephaestos/kit/assets/mesh";
-import type { SceneContext } from "@hephaestos/kit/shell";
+import { BIN_VERTEX_LAYOUT, unpackBinPosition, uploadBinMesh } from "hephaestos-core/assets/mesh";
+import type { SceneContext } from "hephaestos-core/shell";
 
 export async function load({ device, own }: SceneContext) {
   const bin = await fetch("/model.bin").then((r) => r.arrayBuffer());
@@ -32,8 +32,8 @@ Draw with `setVertexBuffer(0, vertexBuffer)`, `setIndexBuffer(indexBuffer, "uint
 | `assets/section` | `createSectionLoader`: loads a page section when it comes near |
 
 ```ts
-import { createSectionLoader } from "@hephaestos/kit/assets/section";
-import { createPreloader, fetchWithProgress } from "@hephaestos/kit/preload";
+import { createSectionLoader } from "hephaestos-core/assets/section";
+import { createPreloader, fetchWithProgress } from "hephaestos-core/preload";
 
 const sections = createSectionLoader(createPreloader(), {
   gallery: { load: (report) => fetchWithProgress("/gallery.bin", report) },

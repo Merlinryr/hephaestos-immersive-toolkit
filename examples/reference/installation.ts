@@ -1,7 +1,7 @@
-import { clamp, damp, pointer } from "@hephaestos/kit/input";
-import { presence, socket, watchdog } from "@hephaestos/kit/installation";
-import { fetchWithProgress } from "@hephaestos/kit/preload";
-import { mount } from "@hephaestos/kit/shell";
+import { clamp, damp, pointer } from "hephaestos-core/input";
+import { presence, socket, watchdog } from "hephaestos-core/installation";
+import { fetchWithProgress } from "hephaestos-core/preload";
+import { mount } from "hephaestos-core/shell";
 import { colorName, END, forge, START } from "./process.ts";
 import { Forge } from "./scene.ts";
 import type { Drive } from "./uniforms.ts";
@@ -60,7 +60,7 @@ const handle = mount(stage, async (ctx) => Forge.create(ctx, await bin, drive), 
   maxRetries: Infinity,
   fallback: "",
   onError: (error) => console.error(error.kind, error.message),
-  debug: () => import("@hephaestos/kit/debug"),
+  debug: () => import("hephaestos-core/debug"),
 });
 watchdog(handle, signal);
 addEventListener("contextmenu", (e) => e.preventDefault(), { signal });

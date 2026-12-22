@@ -21,7 +21,7 @@ Status: `Planned` · `In progress` · `Done` · `Dropped`. Each milestone has a 
 | # | Decision | Why |
 |---|---|---|
 | D1 | **A kit, not an engine.** No central scheduler, scene graph or resource manager. | Each immersive piece has one visual idea. Coupling slows every new feature. |
-| D2 | **Two deliverables:** `@hephaestos/kit` (installed) and `create-hephaestos` (copied template). | Fixes spread through the package. Projects stay free to drift where they need to. |
+| D2 | **Two deliverables:** `hephaestos-core` (installed) and `create-hephaestos` (copied template). | Fixes spread through the package. Projects stay free to drift where they need to. |
 | D3 | **Import infrastructure, copy the look.** Shell, graph, helpers, passes and loaders are imported. Lighting and material functions are template starting points that projects copy and tune. | This is what Bizarro does in practice (shared `hash12` in 59/59 toys, 18 versions of `studio()` in 20 toys). |
 | D4 | **Vanilla TypeScript, WGSL and WebGPU.** No UI framework, no Rust/WASM on the web. | Least glue, smallest bundles. Vue/Nuxt wrappers come later as a thin layer. |
 | D5 | **One JSON graph per scene** (`scene.json`) holds step order (`after`), switches (`enabled`), per-step time (`timeScale`) and all tuning `settings`. The code registers exact step names; any mismatch throws. | One source of truth for order, quality steps and tuning. The debug panel edits it live. |

@@ -1,4 +1,4 @@
-import { seededRandom } from "@hephaestos/kit/utils";
+import { seededRandom } from "hephaestos-core/utils";
 
 type Point = [number, number, number];
 type Knot = [number, number, number, number];

@@ -6,10 +6,10 @@ A thin-film veil over a windy meadow. This file records the techniques that stay
 
 | Technique | Import |
 |---|---|
-| Thin-film reflectance table and lookup | `@hephaestos/kit/wgsl/film` |
-| Texture-based value noise | `@hephaestos/kit/wgsl/noise-texture` |
-| Thin-lens blur radius and disc blur | `lens` in `@hephaestos/kit/wgsl` |
-| Uniform struct and data from one object, seeded random, buffer from data | `@hephaestos/kit/utils` |
+| Thin-film reflectance table and lookup | `hephaestos-core/wgsl/film` |
+| Texture-based value noise | `hephaestos-core/wgsl/noise-texture` |
+| Thin-lens blur radius and disc blur | `lens` in `hephaestos-core/wgsl` |
+| Uniform struct and data from one object, seeded random, buffer from data | `hephaestos-core/utils` |
 
 `noise.wgsl`, `flow()` and `coc()` only bind these functions to the scene resources.
 

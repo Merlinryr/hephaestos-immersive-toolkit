@@ -1,8 +1,8 @@
-import type { SceneContext } from "@hephaestos/kit/shell";
-import { createShadowMap, shadowPcf, snapOrthoLightMatrix } from "@hephaestos/kit/passes/shadow";
-import { bindGroup, bufferFrom, fullscreenPass, fullscreenPipeline, groupLayout } from "@hephaestos/kit/utils";
-import { hash, noise } from "@hephaestos/kit/wgsl";
-import { createNoiseTexture, noiseTexture } from "@hephaestos/kit/wgsl/noise-texture";
+import type { SceneContext } from "hephaestos-core/shell";
+import { createShadowMap, shadowPcf, snapOrthoLightMatrix } from "hephaestos-core/passes/shadow";
+import { bindGroup, bufferFrom, fullscreenPass, fullscreenPipeline, groupLayout } from "hephaestos-core/utils";
+import { hash, noise } from "hephaestos-core/wgsl";
+import { createNoiseTexture, noiseTexture } from "hephaestos-core/wgsl/noise-texture";
 import { growOak } from "./utils/oak";
 import space from "./space.wgsl?raw";
 import field from "./noise.wgsl?raw";

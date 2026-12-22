@@ -1,11 +1,11 @@
 # passes
 
-`@hephaestos/kit/passes` holds screen passes. All have the same form: `create(device, options)` returns `{ resize, encode, destroy }`. A pass owns its textures and nothing else.
+`hephaestos-core/passes` holds screen passes. All have the same form: `create(device, options)` returns `{ resize, encode, destroy }`. A pass owns its textures and nothing else.
 
 ```ts
-import { createBloom } from "@hephaestos/kit/passes/bloom";
-import { createGrade } from "@hephaestos/kit/passes/grade";
-import type { SceneContext } from "@hephaestos/kit/shell";
+import { createBloom } from "hephaestos-core/passes/bloom";
+import { createGrade } from "hephaestos-core/passes/grade";
+import type { SceneContext } from "hephaestos-core/shell";
 
 export function post({ device, format, own }: SceneContext) {
   const bloom = createBloom(device, { intensity: 0.2 });
@@ -33,4 +33,4 @@ export function post({ device, format, own }: SceneContext) {
 | `passes/shadow` | `createShadowMap` | `shadowPcf` and `shadowPcss` are the WGSL filters |
 | `passes/fog` | `createFog` | `analytic` or `volumetric`. Needs the depth texture |
 
-`@hephaestos/kit/passes` exports the first four. Import the others by path.
+`hephaestos-core/passes` exports the first four. Import the others by path.

@@ -1,7 +1,7 @@
-import { track, type Tracked } from "@hephaestos/kit/dom";
-import { clamp, damp } from "@hephaestos/kit/input";
-import { createPreloader, fetchWithProgress } from "@hephaestos/kit/preload";
-import { mount, type StatusDetail } from "@hephaestos/kit/shell";
+import { track, type Tracked } from "hephaestos-core/dom";
+import { clamp, damp } from "hephaestos-core/input";
+import { createPreloader, fetchWithProgress } from "hephaestos-core/preload";
+import { mount, type StatusDetail } from "hephaestos-core/shell";
 import { CHAPTERS, colorName, END, forge, START, type Placement } from "./process.ts";
 import json from "./scene.json";
 import { Forge } from "./scene.ts";
@@ -114,7 +114,7 @@ mount(stage, async (ctx) => Forge.create(ctx, await bin, drive), {
   fallback: "",
   webgl2: async (ctx) => (await import("./webgl2.ts")).forgeGL(ctx, await bin, drive),
   onError: (error) => console.error(error.kind, error.message),
-  debug: () => import("@hephaestos/kit/debug"),
+  debug: () => import("hephaestos-core/debug"),
 });
 // the shell ends on pagehide, so a page restored from the back-forward cache needs a new start
 addEventListener("pagehide", () => page.abort(), { once: true });

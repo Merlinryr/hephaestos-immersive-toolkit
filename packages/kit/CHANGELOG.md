@@ -1,4 +1,4 @@
-# @hephaestos/kit
+# hephaestos-core
 
 ## 1.0.0
 

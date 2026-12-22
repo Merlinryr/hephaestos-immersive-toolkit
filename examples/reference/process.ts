@@ -1,5 +1,5 @@
-import { clamp } from "@hephaestos/kit/input";
-import type { View } from "@hephaestos/kit/dom";
+import { clamp } from "hephaestos-core/input";
+import type { View } from "hephaestos-core/dom";
 
 export const CHAPTERS = 6;
 export const START = 0.5;

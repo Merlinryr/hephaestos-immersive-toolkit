@@ -1,4 +1,4 @@
-import { configure, sampleCurve, type ControlSchema, type FolderHandle } from "@hephaestos/kit/debug";
+import { configure, sampleCurve, type ControlSchema, type FolderHandle } from "hephaestos-core/debug";
 import { applyLook, curve, download, looks, settings, state, togglePlayback, type Look } from "./controls";
 
 type Key = keyof typeof settings & string;

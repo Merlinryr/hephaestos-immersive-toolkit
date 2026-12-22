@@ -3,10 +3,10 @@
 The simulations have the same form as the [passes](passes.md). Import each one by its path.
 
 ```ts
-import { pointer } from "@hephaestos/kit/input";
-import type { SceneContext } from "@hephaestos/kit/shell";
-import { createFluid } from "@hephaestos/kit/sim/fluid";
-import { createParticles } from "@hephaestos/kit/sim/particles";
+import { pointer } from "hephaestos-core/input";
+import type { SceneContext } from "hephaestos-core/shell";
+import { createFluid } from "hephaestos-core/sim/fluid";
+import { createParticles } from "hephaestos-core/sim/particles";
 
 export function smoke({ device, canvas, signal, own }: SceneContext) {
   const mouse = pointer(canvas, signal);

@@ -1,6 +1,6 @@
-import { parseBinMesh } from "@hephaestos/kit/assets/mesh";
-import type { WebGL2Context } from "@hephaestos/kit/shell";
-import { clampDelta, pixelRatio } from "@hephaestos/kit/utils";
+import { parseBinMesh } from "hephaestos-core/assets/mesh";
+import type { WebGL2Context } from "hephaestos-core/shell";
+import { clampDelta, pixelRatio } from "hephaestos-core/utils";
 import json from "./scene.json";
 import { NAMES, values, type Drive } from "./uniforms.ts";
 

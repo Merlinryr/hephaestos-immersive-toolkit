@@ -10,7 +10,7 @@ npm create hephaestos my-scene
 
 | Folder | Content |
 |---|---|
-| [packages/kit](packages/kit) | `@hephaestos/kit`: the modules and their documentation |
+| [packages/kit](packages/kit) | `hephaestos-core`: the modules and their documentation |
 | [packages/create-hephaestos](packages/create-hephaestos) | The project template |
 | [examples/reference](examples/reference) | A complete website and installation |
 | [playground](playground) | Experiments |

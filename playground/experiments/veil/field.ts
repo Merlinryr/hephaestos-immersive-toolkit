@@ -1,7 +1,7 @@
-import type { SceneContext } from "@hephaestos/kit/shell";
-import { BIN_VERTEX_LAYOUT, unpackBinPosition, uploadBinMesh } from "@hephaestos/kit/assets/mesh";
-import { additive, bufferFrom, fullscreenUvVS } from "@hephaestos/kit/utils";
-import { hash, srgb } from "@hephaestos/kit/wgsl";
+import type { SceneContext } from "hephaestos-core/shell";
+import { BIN_VERTEX_LAYOUT, unpackBinPosition, uploadBinMesh } from "hephaestos-core/assets/mesh";
+import { additive, bufferFrom, fullscreenUvVS } from "hephaestos-core/utils";
+import { hash, srgb } from "hephaestos-core/wgsl";
 import { settings } from "./controls";
 import { pigments, wildflowers } from "./utils/flowers";
 import meadow from "./meadow.wgsl?raw";

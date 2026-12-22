@@ -1,10 +1,10 @@
 # utils
 
-`@hephaestos/kit/utils` holds small WebGPU helpers.
+`hephaestos-core/utils` holds small WebGPU helpers.
 
 ```ts
-import type { SceneContext } from "@hephaestos/kit/shell";
-import { bindGroup, fullscreenPass, fullscreenPipeline, groupLayout, uniformBlock } from "@hephaestos/kit/utils";
+import type { SceneContext } from "hephaestos-core/shell";
+import { bindGroup, fullscreenPass, fullscreenPipeline, groupLayout, uniformBlock } from "hephaestos-core/utils";
 
 export function gradient({ device, context, format, own }: SceneContext) {
   const u = uniformBlock(["time"]);

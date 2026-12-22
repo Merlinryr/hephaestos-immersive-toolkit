@@ -5,8 +5,8 @@
   "license": "MIT",
   "packageManager": "pnpm@12.14.0",
   "scripts": {
-    "build": "pnpm --filter @hephaestos/kit build",
-    "typecheck": "pnpm --filter @hephaestos/kit typecheck && pnpm --filter create-hephaestos typecheck && pnpm --filter playground exec tsc --noEmit",
+    "build": "pnpm --filter hephaestos-core build",
+    "typecheck": "pnpm --filter hephaestos-core typecheck && pnpm --filter create-hephaestos typecheck && pnpm --filter playground exec tsc --noEmit",
     "test": "pnpm -r test",
     "changeset": "changeset",
     "release": "pnpm build && pnpm typecheck && pnpm test && pnpm size && changeset publish",
@@ -15,7 +15,7 @@
     "play": "pnpm build && pnpm --filter playground dev",
     "play:build": "pnpm build && pnpm --filter playground build",
     "play:capture": "pnpm build && pnpm --filter playground capture",
-    "size": "pnpm --filter @hephaestos/kit size"
+    "size": "pnpm --filter hephaestos-core size"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.0",

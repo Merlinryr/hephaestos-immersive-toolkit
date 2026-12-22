@@ -1,11 +1,11 @@
 # installation
 
-`@hephaestos/kit/installation` holds what an unattended screen needs: idle detection, a watchdog and a socket for sensors.
+`hephaestos-core/installation` holds what an unattended screen needs: idle detection, a watchdog and a socket for sensors.
 
 ```ts
-import { pointer } from "@hephaestos/kit/input";
-import { presence, socket, watchdog } from "@hephaestos/kit/installation";
-import { mount, type Scene, type SceneContext } from "@hephaestos/kit/shell";
+import { pointer } from "hephaestos-core/input";
+import { presence, socket, watchdog } from "hephaestos-core/installation";
+import { mount, type Scene, type SceneContext } from "hephaestos-core/shell";
 
 declare const create: (ctx: SceneContext, input: { x: number; y: number }) => Promise<Scene>;
 

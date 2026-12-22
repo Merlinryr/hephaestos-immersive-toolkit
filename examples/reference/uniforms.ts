@@ -1,4 +1,4 @@
-import type { BinMesh } from "@hephaestos/kit/assets/mesh";
+import type { BinMesh } from "hephaestos-core/assets/mesh";
 import { fit, forge, type Placement } from "./process.ts";
 
 export type Pose = { t: number; place: Placement; yaw: number; pitch: number; temper?: number };

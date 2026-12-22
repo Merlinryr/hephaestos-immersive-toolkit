@@ -12,7 +12,7 @@ Fill this in before the first feature. If a line is empty and the task depends o
 
 ## Context
 
-A WebGPU scene in vanilla TypeScript and WGSL, built with Vite on `@hephaestos/kit`. The kit is a set of small modules, not an engine: there is no scene graph and no Three.js. The kit supplies the infrastructure. This project owns the look: edit `shaders/` freely.
+A WebGPU scene in vanilla TypeScript and WGSL, built with Vite on `hephaestos-core`. The kit is a set of small modules, not an engine: there is no scene graph and no Three.js. The kit supplies the infrastructure. This project owns the look: edit `shaders/` freely.
 
 | File | Role |
 |---|---|
@@ -23,7 +23,7 @@ A WebGPU scene in vanilla TypeScript and WGSL, built with Vite on `@hephaestos/k
 | `index.html` | The page and its fallback video for browsers without WebGPU |
 | `capture.mjs` | Renders the fallback video and poster |
 
-Read `node_modules/@hephaestos/kit/docs/<module>.md` before you use a kit module or write a helper: `shell`, `graph`, `utils`, `wgsl`, `input`, `dom`, `preload`, `assets`, `passes`, `sim`, `debug`, `installation`. Import by path, for example `@hephaestos/kit/passes/bloom`. There is no root export.
+Read `node_modules/hephaestos-core/docs/<module>.md` before you use a kit module or write a helper: `shell`, `graph`, `utils`, `wgsl`, `input`, `dom`, `preload`, `assets`, `passes`, `sim`, `debug`, `installation`. Import by path, for example `hephaestos-core/passes/bloom`. There is no root export.
 
 ## Skills
 

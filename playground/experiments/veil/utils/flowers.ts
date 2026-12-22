@@ -1,5 +1,5 @@
-import { encodeBinMesh, smoothNormals } from "@hephaestos/kit/assets";
-import { hexToRgba, seededRandom } from "@hephaestos/kit/utils";
+import { encodeBinMesh, smoothNormals } from "hephaestos-core/assets";
+import { hexToRgba, seededRandom } from "hephaestos-core/utils";
 
 type Point = [number, number, number];
 type Species = [name: string, color: string, rays: number, radius: number, width: number, cup: number, heart: number];

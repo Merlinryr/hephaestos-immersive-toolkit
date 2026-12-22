@@ -1,6 +1,6 @@
-import type { SceneContext } from "@hephaestos/kit/shell";
-import { bindGroup, groupLayout, workgroups, type Resource } from "@hephaestos/kit/utils";
-import { hash, noise, srgb } from "@hephaestos/kit/wgsl";
+import type { SceneContext } from "hephaestos-core/shell";
+import { bindGroup, groupLayout, workgroups, type Resource } from "hephaestos-core/utils";
+import { hash, noise, srgb } from "hephaestos-core/wgsl";
 import studio from "../../shaders/studio.wgsl?raw";
 import { coasts } from "./coasts";
 import common from "./params.wgsl?raw";

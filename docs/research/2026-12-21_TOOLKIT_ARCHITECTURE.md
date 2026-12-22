@@ -29,7 +29,7 @@ Copying lets each project drift freely, but a fix in one project never reaches t
 
 The toolkit follows the same split. The package holds stable infrastructure and small helpers. The template holds starting points that each project copies and edits.
 
-**`@hephaestos/kit`: the installed package (stable, versioned, tree-shakable)**
+**`hephaestos-core`: the installed package (stable, versioned, tree-shakable)**
 - `shell`: page lifetime (AbortController plus a reverse-order cleanup list), GPU boot, pixel-budget loop, `?capture` frame stepping, device-loss fallback, and a lazy-loaded debug panel hook.
 - `graph`: the validated JSON contract with steps, `after`, `enabled`, `timeScale` and `settings`. The code registers the exact operation names, and any mismatch throws an error.
 - `wgsl/*`: small pure helpers with no bindings that projects import unchanged: hash and noise, sRGB and colour space, AgX and Khronos PBR Neutral, YCoCg, luminance. They ship as plain string modules and are assembled by concatenation. There is no shader preprocessor.

@@ -178,7 +178,7 @@ importers:
       '@fontsource-variable/archivo':
         specifier: ^5.3.1
         version: 5.3.1
-      '@hephaestos/kit':
+      hephaestos-core:
         specifier: workspace:*
         version: link:../../packages/kit
     devDependencies:
@@ -197,12 +197,12 @@ importers:
 
   packages/create-hephaestos:
     devDependencies:
-      '@hephaestos/kit':
-        specifier: workspace:*
-        version: link:../kit
       '@webgpu/types':
         specifier: ^0.1.60
         version: 0.1.74
+      hephaestos-core:
+        specifier: workspace:*
+        version: link:../kit
       typescript:
         specifier: ^5.8.0
         version: 5.9.3
@@ -224,7 +224,7 @@ importers:
 
   playground:
     dependencies:
-      '@hephaestos/kit':
+      hephaestos-core:
         specifier: workspace:*
         version: link:../packages/kit
     devDependencies:

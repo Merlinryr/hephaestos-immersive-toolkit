@@ -1,4 +1,4 @@
-import { mount } from "@hephaestos/kit/shell";
+import { mount } from "hephaestos-core/shell";
 import graph from "./scene.json";
 import { Studio } from "./scene.ts";
 
@@ -10,5 +10,5 @@ app.addEventListener("hephaestos:status", (e) => {
 });
 mount(app, (ctx) => Studio.create(ctx, graph), {
   onError: (error) => console.error(error),
-  debug: () => import("@hephaestos/kit/debug"),
+  debug: () => import("hephaestos-core/debug"),
 });

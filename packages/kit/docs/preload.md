@@ -1,9 +1,9 @@
 # preload
 
-`@hephaestos/kit/preload` adds the progress of many loads into one value.
+`hephaestos-core/preload` adds the progress of many loads into one value.
 
 ```ts
-import { createPreloader, fetchWithProgress } from "@hephaestos/kit/preload";
+import { createPreloader, fetchWithProgress } from "hephaestos-core/preload";
 
 const preloader = createPreloader();
 const stop = preloader.onProgress(({ ratio }) => {
