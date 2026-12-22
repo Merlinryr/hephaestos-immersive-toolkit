@@ -30,3 +30,4 @@
 - 2026-12-22: R4 done: 12 module pages in `packages/kit/docs`, plus a README for each package. `pnpm test` compiles each example.
 - 2026-12-22: R5 prepared, not published: both packages are at 1.0.0 with a fixed version group and `pnpm release`. V3 was rehearsed with packed tarballs: a new project outside the workspace installs and builds. Tick V3 after the same check from npm. Open: npm sign-in, `@hephaestos` scope, license.
 - Open for the author: V1 on real iOS Safari, Android Chrome and a low-end laptop; V2 with `pnpm --filter reference soak 72`; VA1.
+- 2026-12-22: 15-minute headless soak at 1920x1080 passes (0.25 h: heap +0.02 MB, frame time x1.00, 1 page load(s)). This does not replace the 72 h run (V2).

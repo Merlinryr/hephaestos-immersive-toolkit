@@ -4,4 +4,3 @@ dist
 !examples/*/public/capture.mp4
 playground/public/
 .claude/
-.changeset/
