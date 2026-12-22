@@ -139,3 +139,13 @@ test("sustained slow frames emit degraded", async () => {
   assert.ok(seen.includes("degraded:A"));
   h.destroy();
 });
+
+test("fixed size ignores the element and the pixel budget", async () => {
+  setGpu(fakeGpu);
+  const h = mount(element() as any, scene, { size: [3840, 2160], adaptive: false });
+  await tick(5);
+  assert.equal(h.canvas!.width, 3840);
+  assert.equal(h.canvas!.height, 2160);
+  assert.equal(h.quality, undefined);
+  h.destroy();
+});

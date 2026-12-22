@@ -2,9 +2,22 @@
   "name": "@hephaestos/kit",
   "version": "0.0.0",
   "type": "module",
+  "description": "WebGPU building blocks for immersive websites and installations",
+  "keywords": [
+    "webgpu",
+    "wgsl",
+    "creative-coding",
+    "installation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Merlinryr/hephaestos-immersive-toolkit.git",
+    "directory": "packages/kit"
+  },
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "docs"
   ],
   "exports": {
     "./shell": {
@@ -42,6 +55,10 @@
     "./debug": {
       "types": "./dist/debug/index.d.ts",
       "default": "./dist/debug/index.js"
+    },
+    "./installation": {
+      "types": "./dist/installation/index.d.ts",
+      "default": "./dist/installation/index.js"
     },
     "./preload": {
       "types": "./dist/preload/index.d.ts",
@@ -122,7 +139,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --test \"src/**/*.test.ts\" \"test/**/*.test.ts\"",
+    "test": "node --test \"src/**/*.test.ts\" \"test/**/*.test.ts\" && node scripts/docs.mjs",
     "size": "node scripts/size.mjs"
   },
   "devDependencies": {

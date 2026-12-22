@@ -17,7 +17,7 @@ export const viewVisible = (v: View) => v.right > -1 && v.left < 1 && v.top > -1
 export const scrollProgress = (r: Rect, viewportHeight: number) =>
   Math.min(1, Math.max(0, (viewportHeight - r.top) / (viewportHeight + r.height)));
 
-export const track = (elements: Element[], canvas: HTMLCanvasElement, signal: AbortSignal) => ({
+export const track = (elements: Element[], canvas: Element, signal: AbortSignal) => ({
   update: (): Tracked[] => {
     if (signal.aborted) return [];
     const c = canvas.getBoundingClientRect();

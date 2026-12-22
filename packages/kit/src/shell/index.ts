@@ -60,6 +60,7 @@ export interface MountOptions {
   maxRetries?: number;
   capture?: boolean;
   adaptive?: boolean;
+  size?: readonly [number, number];
   graph?: Graph;
   fallback?: string;
   webgl2?: (ctx: WebGL2Context) => void | Promise<void>;
@@ -181,7 +182,7 @@ export function mount(
     close();
     if (retries++ >= maxRetries) return void fallback(error);
     set("lost", error);
-    setTimeout(() => start().catch(failBoot), 250 * retries);
+    setTimeout(() => start().catch(failBoot), Math.min(250 * retries, 5000));
   };
 
   const start = async () => {
@@ -221,10 +222,13 @@ export function mount(
     const coarse = matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
     const budget = coarse ? coarsePixels : finePixels;
     const resize = () => {
-      const { clientWidth: w, clientHeight: h } = element;
-      const r = pixelRatio(w, h, devicePixelRatio, budget) * (quality?.state.scale ?? 1);
-      c.width = Math.max(1, Math.round(w * r));
-      c.height = Math.max(1, Math.round(h * r));
+      if (opts.size) [c.width, c.height] = opts.size;
+      else {
+        const { clientWidth: w, clientHeight: h } = element;
+        const r = pixelRatio(w, h, devicePixelRatio, budget) * (quality?.state.scale ?? 1);
+        c.width = Math.max(1, Math.round(w * r));
+        c.height = Math.max(1, Math.round(h * r));
+      }
       sc.resize?.(c.width, c.height);
     };
     const ro = new ResizeObserver(resize);
@@ -266,6 +270,7 @@ export function mount(
     let raf = 0;
     let last = 0;
     let pending = 0;
+    const settle = () => void pending--;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
       if (pending >= maxPending) return;
@@ -276,7 +281,7 @@ export function mount(
       if (q) apply(q);
       step(dt);
       pending++;
-      device.queue.onSubmittedWorkDone().then(() => pending--);
+      device.queue.onSubmittedWorkDone().then(settle, settle); // rejects on device loss
     };
     const run = () => {
       last = performance.now();

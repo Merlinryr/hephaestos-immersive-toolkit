@@ -1,0 +1,36 @@
+# passes
+
+`@hephaestos/kit/passes` holds screen passes. All have the same form: `create(device, options)` returns `{ resize, encode, destroy }`. A pass owns its textures and nothing else.
+
+```ts
+import { createBloom } from "@hephaestos/kit/passes/bloom";
+import { createGrade } from "@hephaestos/kit/passes/grade";
+import type { SceneContext } from "@hephaestos/kit/shell";
+
+export function post({ device, format, own }: SceneContext) {
+  const bloom = createBloom(device, { intensity: 0.2 });
+  const grade = createGrade(device, { format, tonemap: "agx" });
+  own(() => { bloom.destroy(); grade.destroy(); });
+  return {
+    resize(w: number, h: number) { bloom.resize(w, h); grade.resize(w, h); },
+    encode(encoder: GPUCommandEncoder, scene: GPUTextureView, temp: GPUTextureView, screen: GPUTextureView, time: number) {
+      bloom.encode(encoder, scene, temp);
+      grade.encode(encoder, temp, screen, time);
+    },
+  };
+}
+```
+
+`scene` and `temp` are `rgba16float` textures of canvas size with `RENDER_ATTACHMENT | TEXTURE_BINDING`. Each pass has a live `settings` object.
+
+| Path | Pass | Notes |
+|---|---|---|
+| `passes/bloom` | `createBloom` | HDR in, HDR out |
+| `passes/grade` | `createGrade` | Last pass. Tone map, vignette, grain, sRGB, dither |
+| `passes/mipchain` | `createMipChain` | Blurred levels of one texture |
+| `passes/timing` | `createGpuTimer` | GPU time per pass. Give the result to `setPassTimings` |
+| `passes/taa` | `createTaa` | Offset the camera with `halton23(frame)`. Call `reset()` after a cut |
+| `passes/shadow` | `createShadowMap` | `shadowPcf` and `shadowPcss` are the WGSL filters |
+| `passes/fog` | `createFog` | `analytic` or `volumetric`. Needs the depth texture |
+
+`@hephaestos/kit/passes` exports the first four. Import the others by path.
