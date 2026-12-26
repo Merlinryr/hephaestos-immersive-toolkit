@@ -4,10 +4,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "tunnel": "node tunnel.mjs",
     "build": "tsc --noEmit && vite build && node test/verify.mjs",
     "test:studio": "node test/studio.mjs",
     "test:veil": "node test/veil.mjs",
     "test:styles": "node test/styles.mjs",
+    "test:silpom": "node test/silpom.mjs",
     "test:particle-field": "pnpm run build && node test/particle-field.mjs",
     "preview": "vite preview",
     "capture": "vite build && node test/capture.mjs"

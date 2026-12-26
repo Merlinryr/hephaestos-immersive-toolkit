@@ -1,0 +1,27 @@
+:root { --thumb: 44px; color-scheme: dark; background: #08080a; color: #e9e8e2; font: 14px/1.5 system-ui, sans-serif }
+body { margin: 0; overflow: hidden }
+#stage, #status { position: fixed; inset: 0; display: grid; place-items: center }
+#stage { grid-template: 100% / 100% }
+#stage canvas { min-width: 0; min-height: 0; cursor: grab }
+#stage canvas:active { cursor: grabbing }
+#status { pointer-events: none }
+#status[hidden] { display: none }
+body[data-status=fallback] :is(.divider, #split, fieldset) { display: none }
+
+.divider { position: fixed; inset-block: 0; left: calc(var(--split) * 100%); width: 0; border-left: 1px solid #fff9; pointer-events: none }
+.divider b { position: absolute; top: 20px; padding: 0 14px; font-weight: 600; text-shadow: 0 1px 4px #000 }
+.divider b:first-child { right: 0 }
+.divider b:last-child { left: 0 }
+
+/* Wider than the page by one thumb, so that the thumb centre is exactly on the divider. */
+#split { position: fixed; top: 50%; left: calc(var(--thumb) / -2); width: calc(100% + var(--thumb)); height: var(--thumb); margin: calc(var(--thumb) / -2) 0 0; appearance: none; background: none; pointer-events: none; outline: none }
+#split::-webkit-slider-thumb { appearance: none; box-sizing: border-box; width: var(--thumb); height: var(--thumb); border: 1px solid #fffc; border-radius: 50%; background: #0009 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='m18 15-7 7 7 7M26 15l7 7-7 7'/%3E%3C/svg%3E"); pointer-events: auto; cursor: ew-resize }
+#split::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: var(--thumb); border: 1px solid #fffc; border-radius: 50%; background: #0009; pointer-events: auto; cursor: ew-resize }
+#split:focus-visible::-webkit-slider-thumb { outline: 2px solid #fff; outline-offset: 3px }
+#split:focus-visible::-moz-range-thumb { outline: 2px solid #fff; outline-offset: 3px }
+
+fieldset { position: fixed; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; translate: -50%; display: flex; margin: 0; padding: 4px; border: 0; border-radius: 8px; background: #000a }
+legend, fieldset input { position: absolute; opacity: 0; pointer-events: none }
+label { padding: 8px 16px; border-radius: 5px; cursor: pointer }
+label:has(:checked) { background: #e9e8e2; color: #111 }
+label:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 2px }

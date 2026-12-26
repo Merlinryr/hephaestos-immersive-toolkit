@@ -28,10 +28,19 @@ pnpm play           # builds the kit, then starts Vite
 
 Open the URL that Vite prints (usually http://localhost:5173). The home page is a gallery. Each card opens one experiment. Use the browser back button to return.
 
+To test on a phone or another device:
+
+```sh
+pnpm play:tunnel    # production build behind a temporary public link + QR code
+```
+
+This opens an SSH tunnel through [localhost.run](https://localhost.run/docs/). It needs `ssh`, but no account. The free link is slowed when the service is busy, and it changes from time to time: the command then prints a new QR code. The link uses HTTPS, which WebGPU requires. There is no hot reload: after you save a playground file, reload the page on the device. Anyone with the link can open the playground, so stop the command (Ctrl+C) when you finish.
+
 | Page | What it shows | Useful queries |
 |---|---|---|
 | `experiments/studio/` | Template scene (graph, shaders, `scene.json`) | `?debug` debug panel |
 | `experiments/particle-field/` | 3D particle field and land-only Earth | Space switches modes. Move to stir, drag to turn Earth. P pauses, F toggles fullscreen, H hides the controls. `?debug` opens every parameter, Save 4K included. |
+| `experiments/silpom/` | POM and silhouette POM side by side, procedural 4K material | Drag the divider to compare, drag the shape to turn it, scroll to zoom. `?debug` opens the panel: inspection views (normals, height, occlusion, shadow, step count), the steps of both techniques, stones, moss, light and GPU time. `?reference` replaces SilPOM with a slow brute-force march. |
 | `experiments/scroll/` | Scroll-linked and inline canvases, input | |
 | `experiments/styles/` | An automatic show: one garden in three looks, from the same passes | `?style=natural`, `painted` or `cel` holds one look. `?debug` shows GPU times |
 
@@ -45,6 +54,7 @@ pnpm size                                   # bundle size budgets
 pnpm play:build                             # type-check + production build of the playground
 pnpm --filter playground test:studio        # debug panel, real Chrome WebGPU
 pnpm --filter playground test:styles        # every style compiles and gives its own picture
+pnpm --filter playground test:silpom       # SilPOM against a brute-force march, and the divider
 pnpm --filter playground test:particle-field # WebGPU rendering, morph, cursor, controls and 4K PNG
 pnpm --filter playground test:particle-field --bench # 4K live playback, needs an 80 Hz or faster display
 ```
