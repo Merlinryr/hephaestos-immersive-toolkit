@@ -25,6 +25,6 @@ test("light passes bundle excludes heavy passes and sims (R8)", async () => {
   for (const contents of [`export * from ${dist("passes/index")}`, `export { createBloom } from ${dist("passes/bloom")}; export { createGrade } from ${dist("passes/grade")}`]) {
     const { outputFiles } = await build({ stdin: { contents, resolveDir: "." }, bundle: true, write: false, format: "esm" });
     const text = outputFiles[0].text;
-    for (const marker of ["catmullRom", "shadowPcss", "henyeyGreenstein", "advectDye", "particlesUpdate", "curlNoise"]) assert.ok(!text.includes(marker), marker);
+    for (const marker of ["catmullRom", "shadowPcss", "henyeyGreenstein", "advectDye", "particlesUpdate", "curlNoise", "viewDepth", "rampLight", "BrushU"]) assert.ok(!text.includes(marker), marker);
   }
 });

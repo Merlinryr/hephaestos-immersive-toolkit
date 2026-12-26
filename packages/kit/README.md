@@ -14,12 +14,13 @@ There is no main entry. Import each module by its path, for example `hephaestos-
 | [shell](docs/shell.md) | Start, frame loop, quality steps, device loss, fallback tiers |
 | [graph](docs/graph.md) | Step order, switches and settings in `scene.json` |
 | [utils](docs/utils.md) | Bind groups, uniforms, full-screen passes |
-| [wgsl](docs/wgsl.md) | Hash, noise, colour and tone map functions |
+| [wgsl](docs/wgsl.md) | Hash, noise, wind, colour and tone map functions |
 | [input](docs/input.md) | Pointer, keyboard, camera controls |
 | [dom](docs/dom.md) | Page elements in canvas space, scroll progress |
 | [preload](docs/preload.md) | Load progress |
 | [assets](docs/assets.md) | Meshes, textures, HDR, KTX2 |
-| [passes](docs/passes.md) | Bloom, grade, TAA, shadow, fog, GPU times |
+| [passes](docs/passes.md) | Bloom, grade, TAA, shadow, fog, ambient occlusion, depth of field, GPU times |
+| [stylized](docs/stylized.md) | Optional looks: painted surfaces, light ramps, outlines, brush strokes |
 | [sim](docs/sim.md) | Fluid and particles |
 | [debug](docs/debug.md) | Live settings panel |
 | [installation](docs/installation.md) | Idle detection, watchdog, sensor socket |

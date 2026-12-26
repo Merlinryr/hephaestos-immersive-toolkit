@@ -34,6 +34,7 @@ Status: `Planned` · `In progress` · `Done` · `Dropped`. Each milestone has a 
 | D12 | **Compact asset formats:** own `.bin` mesh (quantized 16-byte vertex), texture arrays, KTX2/Basis, minimal glTF/meshopt reader. | Fast loading and small memory on phones. |
 | D13 | **Promote by use.** Code enters the kit only after 2–3 projects used it unchanged. | Keeps the kit small and proven. |
 | D14 | **Versioning:** pnpm workspace, semver with changesets, kit version pinned per project. Size budget checked per module in CI. | Old sites stay stable; size regressions fail early. |
+| D15 | **Neutral core, optional looks.** Passes and `wgsl` stay neutral by default. Opinionated looks live in `stylized/`, one import path each. No other module imports them, and a test checks this. | The kit must serve any shading style. This is an exception to D3 and D13: the author asked for these looks in the kit before a second project used them. |
 
 ## Milestones
 

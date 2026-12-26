@@ -17,3 +17,8 @@ declare module "node:assert/strict" {
   };
   export default assert;
 }
+
+declare module "node:fs" {
+  export function readdirSync(path: URL, options: { recursive: true; encoding: "utf8" }): string[];
+  export function readFileSync(path: URL, encoding: "utf8"): string;
+}

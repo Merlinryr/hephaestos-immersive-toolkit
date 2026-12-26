@@ -1,5 +1,6 @@
 import { bindGroup, fullscreenPass, fullscreenPipeline, groupLayout } from "../utils/index.ts";
 import { hash } from "../wgsl/index.ts";
+import { multisample } from "./depth.ts";
 import type { Pass } from "./types.ts";
 
 export const fogShader = /* wgsl */ `${hash}
@@ -77,15 +78,15 @@ type Vec3 = readonly [number, number, number];
 export type FogMode = "analytic" | "volumetric";
 export interface FogSettings { density: number; falloff: number; baseHeight: number; maxDistance: number; anisotropy: number; color: Vec3; sunColor: Vec3 }
 export interface FogShadow { readonly view: GPUTextureView; readonly compareSampler: GPUSampler }
-export interface FogOptions extends Partial<FogSettings> { format?: GPUTextureFormat; mode?: FogMode; halfRes?: boolean; shadow?: FogShadow }
+export interface FogOptions extends Partial<FogSettings> { format?: GPUTextureFormat; mode?: FogMode; halfRes?: boolean; multisampled?: boolean; shadow?: FogShadow }
 export interface FogParams { depth: GPUTextureView; invViewProj: Float32Array; camera: Vec3; sunDir: Vec3; lightViewProj?: Float32Array; time?: number }
 export interface Fog extends Pass<GPUTextureView, GPUTextureView, FogParams> { readonly settings: FogSettings }
 
-export function createFog(device: GPUDevice, { format = "rgba16float", mode = "analytic", halfRes = false, shadow, ...rest }: FogOptions = {}): Fog {
+export function createFog(device: GPUDevice, { format = "rgba16float", mode = "analytic", halfRes = false, multisampled = false, shadow, ...rest }: FogOptions = {}): Fog {
   const settings: FogSettings = { density: 0.04, falloff: 0.3, baseHeight: 0, maxDistance: 200, anisotropy: 0.6, color: [0.5, 0.6, 0.7], sunColor: [1, 0.9, 0.7], ...rest };
-  const layout = groupLayout(device, ["depth", "depth", "compare", "uniform"]);
+  const layout = groupLayout(device, [multisampled ? "depthMs" : "depth", "depth", "compare", "uniform"]);
   const compLayout = groupLayout(device, ["tex", "tex", "sampler"]);
-  const fog = fullscreenPipeline(device, layout, fogShader, [{ format: "rgba16float" }], "fs", { VOLUMETRIC: +(mode === "volumetric"), SHADOWED: +!!shadow });
+  const fog = fullscreenPipeline(device, layout, multisample(fogShader, multisampled), [{ format: "rgba16float" }], "fs", { VOLUMETRIC: +(mode === "volumetric"), SHADOWED: +!!shadow });
   const comp = fullscreenPipeline(device, compLayout, COMPOSITE, [{ format }]);
   const lin = device.createSampler({ magFilter: "linear", minFilter: "linear" });
   const data = new Float32Array(52);

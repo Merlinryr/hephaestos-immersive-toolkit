@@ -37,6 +37,11 @@ fn shadowProject(lightVP: mat4x4f, p: vec3f, n: vec3f, l: vec3f, texelWorld: f32
   let q = c.xyz / select(c.w, 1e-6, abs(c.w) < 1e-6);
   return vec3f(q.xy * vec2f(0.5, -0.5) + 0.5, q.z);
 }
+// Shadows end softly at the border of the map
+fn shadowFade(c: vec3f, s: f32) -> f32 {
+  let edge = min(min(c.x, 1.0 - c.x), min(c.y, 1.0 - c.y));
+  return mix(1.0, s, smoothstep(0.0, 0.04, edge) * step(c.z, 1.0));
+}
 fn shadowFilter(map: texture_depth_2d, cmp: sampler_comparison, c: vec3f, radiusTexels: f32, pixel: vec2f) -> f32 {
   let texel = 1.0 / vec2f(textureDimensions(map));
   let phi = hash12(pixel) * 6.2831853;
@@ -44,9 +49,7 @@ fn shadowFilter(map: texture_depth_2d, cmp: sampler_comparison, c: vec3f, radius
   for (var i = 0u; i < 16u; i++) {
     s += textureSampleCompareLevel(map, cmp, c.xy + vogelDisk(i, 16u, phi) * radiusTexels * texel, c.z);
   }
-  let edge = min(min(c.x, 1.0 - c.x), min(c.y, 1.0 - c.y));
-  let fade = smoothstep(0.0, 0.04, edge) * step(c.z, 1.0);
-  return mix(1.0, s / 16.0, fade);
+  return shadowFade(c, s / 16.0);
 }
 fn shadowPcf(map: texture_depth_2d, cmp: sampler_comparison, lightVP: mat4x4f, p: vec3f, n: vec3f, l: vec3f, texelWorld: f32, radiusTexels: f32, pixel: vec2f) -> f32 {
   return shadowFilter(map, cmp, shadowProject(lightVP, p, n, l, texelWorld), radiusTexels, pixel);
@@ -67,6 +70,8 @@ fn shadowPcss(map: texture_depth_2d, cmp: sampler_comparison, pt: sampler, light
   }
   if (count < 0.5) { return 1.0; }
   let penumbra = clamp((c.z - sum / count) * lightSize, 1.0, 32.0);
+  // Full shade: every search tap hit, and the filter disc is inside the search disc
+  if (count > 15.5 && penumbra <= 24.0) { return shadowFade(c, 0.0); }
   return shadowFilter(map, cmp, c, penumbra, pixel);
 }
 `;

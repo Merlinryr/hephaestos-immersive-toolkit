@@ -23,7 +23,7 @@ A WebGPU scene in vanilla TypeScript and WGSL, built with Vite on `hephaestos-co
 | `index.html` | The page and its fallback video for browsers without WebGPU |
 | `capture.mjs` | Renders the fallback video and poster |
 
-Read `node_modules/hephaestos-core/docs/<module>.md` before you use a kit module or write a helper: `shell`, `graph`, `utils`, `wgsl`, `input`, `dom`, `preload`, `assets`, `passes`, `sim`, `debug`, `installation`. Import by path, for example `hephaestos-core/passes/bloom`. There is no root export.
+Read `node_modules/hephaestos-core/docs/<module>.md` before you use a kit module or write a helper: `shell`, `graph`, `utils`, `wgsl`, `input`, `dom`, `preload`, `assets`, `passes`, `stylized` (optional painted, cel and ink looks), `sim`, `debug`, `installation`. Import by path, for example `hephaestos-core/passes/bloom`. There is no root export.
 
 ## Skills
 

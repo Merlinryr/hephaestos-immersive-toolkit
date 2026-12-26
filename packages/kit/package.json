@@ -46,6 +46,10 @@
       "types": "./dist/wgsl/noise-texture.d.ts",
       "default": "./dist/wgsl/noise-texture.js"
     },
+    "./wgsl/wind": {
+      "types": "./dist/wgsl/wind.d.ts",
+      "default": "./dist/wgsl/wind.js"
+    },
     "./input": {
       "types": "./dist/input/index.d.ts",
       "default": "./dist/input/index.js"
@@ -126,6 +130,14 @@
       "types": "./dist/passes/fog.d.ts",
       "default": "./dist/passes/fog.js"
     },
+    "./passes/ao": {
+      "types": "./dist/passes/ao.d.ts",
+      "default": "./dist/passes/ao.js"
+    },
+    "./passes/dof": {
+      "types": "./dist/passes/dof.d.ts",
+      "default": "./dist/passes/dof.js"
+    },
     "./sim/fluid": {
       "types": "./dist/sim/fluid.d.ts",
       "default": "./dist/sim/fluid.js"
@@ -133,6 +145,22 @@
     "./sim/particles": {
       "types": "./dist/sim/particles.d.ts",
       "default": "./dist/sim/particles.js"
+    },
+    "./stylized/light": {
+      "types": "./dist/stylized/light.d.ts",
+      "default": "./dist/stylized/light.js"
+    },
+    "./stylized/surface": {
+      "types": "./dist/stylized/surface.d.ts",
+      "default": "./dist/stylized/surface.js"
+    },
+    "./stylized/outline": {
+      "types": "./dist/stylized/outline.d.ts",
+      "default": "./dist/stylized/outline.js"
+    },
+    "./stylized/brush": {
+      "types": "./dist/stylized/brush.d.ts",
+      "default": "./dist/stylized/brush.js"
     }
   },
   "bin": {

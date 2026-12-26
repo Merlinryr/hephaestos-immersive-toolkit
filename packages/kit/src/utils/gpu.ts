@@ -48,6 +48,7 @@ struct VsOut { @builtin(position) pos: vec4f, @location(0) uv: vec2f }
 const KINDS = {
   tex: { texture: {} },
   depth: { texture: { sampleType: "depth" } },
+  depthMs: { texture: { sampleType: "depth", multisampled: true } },
   sampler: { sampler: {} },
   compare: { sampler: { type: "comparison" } },
   nearest: { sampler: { type: "non-filtering" } },

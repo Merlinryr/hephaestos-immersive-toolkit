@@ -31,6 +31,14 @@ export function post({ device, format, own }: SceneContext) {
 | `passes/timing` | `createGpuTimer` | GPU time per pass. Give the result to `setPassTimings` |
 | `passes/taa` | `createTaa` | Offset the camera with `halton23(frame)`. Call `reset()` after a cut |
 | `passes/shadow` | `createShadowMap` | `shadowPcf` and `shadowPcss` are the WGSL filters |
-| `passes/fog` | `createFog` | `analytic` or `volumetric`. Needs the depth texture |
+| `passes/fog` | `createFog` | `analytic` or `volumetric`. Needs depth |
+| `passes/ao` | `createAo` | Contact shade. `radius` in world units. Needs depth. `composite: false` gives only `view` |
+| `passes/dof` | `createDof` | Depth of field. `focus` and `range` in world units. Needs depth |
 
 `hephaestos-core/passes` exports the first four. Import the others by path.
+
+`fog`, `ao` and `dof` get `{ depth, invViewProj, camera }` as the last argument of `encode`. For a depth texture with `sampleCount: 4`, create them with `multisampled: true`.
+
+The defaults are neutral: black occlusion, no colour tint. To set a mood, change `tint` in `createAo`, or `shadowTint` and `highlightTint` in `createGrade`. For painted, cel and ink looks, see [stylized](stylized.md).
+
+Order: scene, `ao`, `fog`, `dof`, `bloom`, `grade`.

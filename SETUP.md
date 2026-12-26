@@ -33,6 +33,7 @@ Open the URL that Vite prints (usually http://localhost:5173). The home page is 
 | `experiments/studio/` | Template scene (graph, shaders, `scene.json`) | `?debug` debug panel |
 | `experiments/particle-field/` | 3D particle field and land-only Earth | Space switches modes. Move to stir, drag to turn Earth. P pauses, F toggles fullscreen, H hides the controls. `?debug` opens every parameter, Save 4K included. |
 | `experiments/scroll/` | Scroll-linked and inline canvases, input | |
+| `experiments/styles/` | An automatic show: one garden in three looks, from the same passes | `?style=natural`, `painted` or `cel` holds one look. `?debug` shows GPU times |
 
 To add an experiment: create `playground/experiments/<name>/index.html` and `<name>.ts` next to it, add `<name>` to `pages` in `playground/vite.config.ts`, add a 640 × 360 thumbnail to `playground/thumbs/`, and add a card to `playground/index.html`. Shaders shared by pages stay in `playground/shaders/`. Test scripts and `capture.mjs` live in `playground/test/`.
 
@@ -43,6 +44,7 @@ pnpm test                                   # unit tests (all packages)
 pnpm size                                   # bundle size budgets
 pnpm play:build                             # type-check + production build of the playground
 pnpm --filter playground test:studio        # debug panel, real Chrome WebGPU
+pnpm --filter playground test:styles        # every style compiles and gives its own picture
 pnpm --filter playground test:particle-field # WebGPU rendering, morph, cursor, controls and 4K PNG
 pnpm --filter playground test:particle-field --bench # 4K live playback, needs an 80 Hz or faster display
 ```

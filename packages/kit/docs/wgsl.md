@@ -23,9 +23,20 @@ export const code = /* wgsl */ `${hash}${noise}${srgb}${agx}
 | `ycocg` | `rgbToYcocg`, `ycocgToRgb` | |
 | `lens` | `cocRadius`, `discBlur` | |
 
-Two more modules have their own path, because each one also needs a texture:
+Three more modules have their own path, because each one also needs a texture:
 
 - `wgsl/film`: `filmTable` makes a thin-film colour table. Read it in WGSL with `filmReflectance` from `filmLookup`.
 - `wgsl/noise-texture`: `createNoiseTexture` makes a random texture. `noiseTex2`, `noiseTex3` and `noiseTexSmooth` from `noiseTexture` read it. They cost less than `noise2` and `noise3`.
+- `wgsl/wind`: `windGust` and `windClouds` read one moving field at a ground position. Use the same `travel` for grass, leaves, cloth and particles, so that a gust crosses the whole scene. It needs `noiseTexture`.
+
+```ts
+import { WIND_PERIOD } from "hephaestos-core/wgsl/wind";
+
+const travel = [0, 0];
+export function blow(direction: [number, number], speed: number, dt: number) {
+  for (const i of [0, 1]) travel[i] = (travel[i] + direction[i] * speed * dt) % WIND_PERIOD;
+  return travel;
+}
+```
 
 Tone map one time, at the end. Encode to sRGB after it.

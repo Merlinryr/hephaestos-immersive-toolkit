@@ -26,4 +26,5 @@ export function smoke({ device, canvas, signal, own }: SceneContext) {
 
 - `sim/fluid`: a 2D fluid that the pointer moves. Read `velocityView` and `dyeView`, or give a target to `encode`.
 - `sim/particles`: 2D particles in screen space. `emitter` and `gravity` use 0-1 coordinates with `y` down.
+- To push grass or cloth, stretch a small fluid over the ground, add a splat where the pointer meets it, and read `velocityView` in the vertex shader. See `playground/experiments/styles`.
 - Both have a live `settings` object. `timeScale` comes from the [graph](graph.md) step.
