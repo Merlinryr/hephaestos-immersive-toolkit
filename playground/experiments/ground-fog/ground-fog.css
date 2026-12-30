@@ -1,11 +1,23 @@
 :root { color-scheme: dark; background: #08080a; color: #e9e8e2; font: 14px/1.5 system-ui, sans-serif }
-body { margin: 0; overflow: hidden }
+body { margin: 0; overflow: hidden; touch-action: none }
 #stage, #status { position: fixed; inset: 0; display: grid; place-items: center }
 #stage { grid-template: 100% / 100% }
 #stage canvas { min-width: 0; min-height: 0; cursor: grab }
 #stage canvas:active { cursor: grabbing }
 #stage canvas:focus-visible { outline: none }
 #status { pointer-events: none }
-#status[hidden], body[data-status=fallback] #keys { display: none }
+#status[hidden], body[data-status=fallback] #keys, .touch { display: none }
 #keys { position: fixed; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; translate: -50%; box-sizing: border-box; width: max-content; max-width: calc(100% - 40px); margin: 0; padding: 8px 16px; border-radius: 8px; background: #000a; pointer-events: none }
 kbd { font: inherit; font-weight: 600 }
+
+@media (pointer: coarse) {
+  .desktop { display: none }
+  span.touch { display: inline }
+  #keys { top: max(12px, env(safe-area-inset-top)); bottom: auto; font-size: 12px; text-align: center }
+  body[data-status=running] :is(#stick, #jump) { display: grid; place-items: center }
+  #stick, #jump { position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); box-sizing: border-box; border: 1px solid #fff5; border-radius: 50%; background: #0006; color: inherit; font: inherit; font-weight: 600; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
+  #stick { left: max(24px, env(safe-area-inset-left)); width: 128px; height: 128px }
+  #stick::before { content: ""; width: 52px; height: 52px; border-radius: 50%; background: #fff9; translate: calc(var(--x, 0) * 38px) calc(var(--y, 0) * 38px) }
+  #jump { right: max(24px, env(safe-area-inset-right)); width: 84px; height: 84px; padding: 0 }
+  #jump:active { background: #fff4 }
+}

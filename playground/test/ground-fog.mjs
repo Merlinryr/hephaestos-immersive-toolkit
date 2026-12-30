@@ -1,4 +1,4 @@
-// The player stays between the walls and out of the columns. A walk and a jump push the fog, and the fog comes back.
+// The player stays between the walls and out of the columns. The touch controls work with two fingers at once. A walk and a jump push the fog, and the fog comes back.
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -82,6 +82,78 @@ try {
   assert(healed < 0.002, "The fog does not come back");
   assert.deepEqual(errors, []);
   console.log("ok   the player pushes the fog, the fog comes back");
+
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const mobile = await phone.newPage();
+  mobile.on("pageerror", (e) => errors.push(String(e)));
+  await mobile.goto(`${server.resolvedUrls.local[0]}experiments/ground-fog/?capture`);
+  await mobile.waitForFunction(() => document.body.dataset.status === "running", null, { timeout: 30000 });
+  // Keep what the game gives to the GPU: the camera and the bodies. The pill is the body 10
+  await mobile.evaluate(() => {
+    const write = GPUQueue.prototype.writeBuffer;
+    GPUQueue.prototype.writeBuffer = function (buffer, offset, data) {
+      if (data.length === 128) globalThis.bodies = data;
+      if (data.length === 16 && offset === 0) globalThis.viewProj = data;
+      return write.apply(this, arguments);
+    };
+  });
+  const cdp = await phone.newCDPSession(mobile);
+  const fingers = (type, ...points) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
+  const box = async (id) => { const b = await mobile.locator(id).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2, b.width / 2]; };
+  const [sx, sy, radius] = await box("#stick"), [jx, jy] = await box("#jump");
+  const place = async () => { await run(mobile, 1 / 60); return mobile.evaluate(() => [...globalThis.bodies.slice(80, 83)]); };
+  const moved = async (tilt, seconds) => {
+    const from = await place();
+    await fingers("touchStart", [sx, sy]);
+    await fingers("touchMove", [sx, sy - radius * tilt]);
+    await run(mobile, seconds);
+    const to = await place();
+    return Math.hypot(to[0] - from[0], to[2] - from[2]);
+  };
+  const walked = await moved(0.7, 0.5);
+  await fingers("touchEnd");
+  await run(mobile, 1);
+  const ran = await moved(1.2, 0.5);
+  const floor = (await place())[1];
+  await fingers("touchStart", [sx, sy - radius * 1.2], [jx, jy]);
+  await run(mobile, 0.2);
+  if (out) await mobile.screenshot({ path: `${out}/touch.png` });
+  const air = (await place())[1] - floor;
+  await fingers("touchEnd");
+  await run(mobile, 2);
+  const still = await place();
+  await run(mobile, 0.5);
+  const drift = Math.hypot(...(await place()).map((v, i) => v - still[i]));
+  // The last row of the matrix is the view direction, then the depth of the pill
+  const camera = () => mobile.evaluate(() => {
+    const [m, b] = [globalThis.viewProj, globalThis.bodies];
+    return { side: m[3], depth: m[3] * b[80] + m[7] * b[81] + m[11] * b[82] + m[15] };
+  });
+  const before = await camera();
+  await fingers("touchStart", [sx, sy]);
+  await fingers("touchStart", [sx, sy], [200, 300]);
+  await run(mobile, 1 / 60);
+  await fingers("touchMove", [sx, sy], [260, 300]);
+  await run(mobile, 1 / 60);
+  await fingers("touchEnd");
+  await run(mobile, 1);
+  const turned = await camera();
+  await fingers("touchStart", [150, 300], [250, 300]);
+  await run(mobile, 1 / 60);
+  await fingers("touchMove", [100, 300], [300, 300]);
+  await run(mobile, 1 / 60);
+  await fingers("touchEnd");
+  await run(mobile, 1);
+  const pinched = await camera();
+  console.log({ walked, ran, air, drift, before, turned, pinched });
+  assert(Math.abs(turned.side - before.side) > 0.1, "A drag does not turn the camera while the stick is held");
+  assert(pinched.depth < turned.depth * 0.8, "A pinch does not zoom");
+  assert(Math.abs(pinched.side - turned.side) < 0.01, "A pinch turns the camera");
+  assert(walked > 0.5 && ran > walked * 1.8, "The stick does not walk and run");
+  assert(air > 0.4, "The jump button does not work while the stick is held");
+  assert(drift < 0.01, "The player moves after the fingers are up");
+  assert.deepEqual(errors, []);
+  console.log("ok   touch: walk, run, jump, look and zoom");
 
   if (out) {
     const large = await open("capture", { width: 1600, height: 900 });

@@ -8,6 +8,7 @@ import { hash } from "hephaestos-core/wgsl";
 import { view } from "../styles/view";
 import { createFluid } from "./fluid";
 import { look } from "./settings";
+import { touchControls } from "./touch";
 import { arena, createPlayer, firstBlocker, kinds, lampCount, movePlayer, packBodies, pill } from "./world";
 import shared from "./common.wgsl?raw";
 import fogCode from "./fog.wgsl?raw";
@@ -97,29 +98,40 @@ const handle = mount(stage, (ctx) => {
 
   const keys = keyboard(canvas, signal);
   const mouse = pointer(canvas, signal);
+  const touch = touchControls(document.getElementById("stick")!, document.getElementById("jump")!, signal);
   canvas.style.touchAction = "none";
   canvas.focus();
   const boom = { yaw: 0.35, pitch: 0.42, distance: 8 };
   const target: Vec3 = [player.position[0], 1, player.position[2]];
   let grab: [number, number] | undefined;
+  const zoom = (factor: number) => { boom.distance = clamp(boom.distance * factor, 3, 16); };
   canvas.addEventListener("wheel", (e) => {
     e.preventDefault();
-    boom.distance = clamp(boom.distance * Math.exp(e.deltaY * 0.001), 3, 16);
+    zoom(Math.exp(e.deltaY * 0.001));
   }, { passive: false, signal });
+  let pinch = 0; // distance between two fingers on the canvas, 0 without a pinch
+  for (const type of ["touchstart", "touchmove", "touchend", "touchcancel"] as const) {
+    canvas.addEventListener(type, ({ targetTouches }) => {
+      const [a, b] = Array.from(targetTouches);
+      const span = b ? Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) : 0;
+      if (pinch && span) zoom(pinch / span);
+      pinch = span;
+    }, { passive: true, signal });
+  }
 
   const axis = (plus: string[], minus: string[]) => +plus.some(keys.has) - +minus.some(keys.has);
   function walk(dt: number) {
-    const right = axis(["KeyD", "ArrowRight"], ["KeyA", "ArrowLeft"]);
-    const ahead = axis(["KeyW", "ArrowUp"], ["KeyS", "ArrowDown"]);
+    const right = axis(["KeyD", "ArrowRight"], ["KeyA", "ArrowLeft"]) + touch.x;
+    const ahead = axis(["KeyW", "ArrowUp"], ["KeyS", "ArrowDown"]) + touch.y;
     const sin = Math.sin(boom.yaw), cos = Math.cos(boom.yaw);
     movePlayer(player, {
       x: right * cos - ahead * sin, z: -right * sin - ahead * cos,
-      run: keys.has("ShiftLeft") || keys.has("ShiftRight"), jump: keys.has("Space"),
+      run: keys.has("ShiftLeft") || keys.has("ShiftRight") || touch.run, jump: keys.has("Space") || touch.jump,
     }, dt);
   }
   /** The camera follows the player. It stays between the walls and above the fog. */
   function follow(dt: number): Vec3 {
-    if (mouse.press === "down") {
+    if (mouse.press === "down" && !pinch) {
       if (grab) Object.assign(boom, orbitAngles(boom.yaw, boom.pitch, mouse.px - grab[0], mouse.py - grab[1], 0.005));
       boom.pitch = clamp(boom.pitch, 0.12, 1.4);
       grab = [mouse.px, mouse.py];
