@@ -41,18 +41,20 @@ jobs:
       - run: pnpm test
       - run: pnpm size
 
+      - name: Install Wrangler
+        run: npm install -g wrangler@4
+
       - name: Build site
         if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'site'
         run: pnpm site:build
 
       - name: Deploy hephaestos-site
         if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'site'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: site
-          wranglerVersion: '4'
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: wrangler deploy
 
       - name: Build playground
         if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'lab'
@@ -60,9 +62,8 @@ jobs:
 
       - name: Deploy lab-hephaestos
         if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'lab'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: playground
-          wranglerVersion: '4'
+        working-directory: playground
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: wrangler deploy
