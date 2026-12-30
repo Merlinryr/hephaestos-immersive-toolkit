@@ -11,9 +11,7 @@ body { margin: 0; overflow: hidden; touch-action: none }
 kbd { font: inherit; font-weight: 600 }
 
 @media (pointer: coarse) {
-  .desktop { display: none }
-  span.touch { display: inline }
-  #keys { top: max(12px, env(safe-area-inset-top)); bottom: auto; font-size: 12px; text-align: center }
+  #keys { display: none }
   body[data-status=running] :is(#stick, #jump) { display: grid; place-items: center }
   #stick, #jump { position: fixed; bottom: max(28px, env(safe-area-inset-bottom)); box-sizing: border-box; border: 1px solid #fff5; border-radius: 50%; background: #0006; color: inherit; font: inherit; font-weight: 600; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent }
   #stick { left: max(24px, env(safe-area-inset-left)); width: 128px; height: 128px }
