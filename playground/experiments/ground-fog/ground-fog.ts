@@ -8,9 +8,10 @@ import { hash } from "hephaestos-core/wgsl";
 import { view } from "../styles/view";
 import { createFluid } from "./fluid";
 import { look } from "./settings";
-import { arena, createPlayer, kinds, movePlayer, packBodies, pill } from "./world";
+import { arena, createPlayer, firstBlocker, kinds, lampCount, movePlayer, packBodies, pill } from "./world";
 import shared from "./common.wgsl?raw";
 import fogCode from "./fog.wgsl?raw";
+import lampCode from "./lamps.wgsl?raw";
 import sceneCode from "./scene.wgsl?raw";
 
 const hdr = "rgba16float", depthFormat = "depth32float";
@@ -24,7 +25,8 @@ const uniforms = {
 } satisfies Uniforms;
 const common = `${uniformStruct("Scene", uniforms)}
 const arena = ${arena}.0; const segments = ${segments}u; const quads = ${quads}u;
-const boxKind = ${kinds.box}.0; const columnKind = ${kinds.column}.0; const pillKind = ${kinds.pill}.0;
+const boxKind = ${kinds.box}.0; const columnKind = ${kinds.column}.0; const pillKind = ${kinds.pill}.0; const lampKind = ${kinds.lamp}.0;
+const lampCount = ${lampCount}u; const firstBlocker = ${firstBlocker}u;
 const shadowTexel = ${2 * shadowRadius / shadowSize};
 ${shared}`;
 
@@ -39,7 +41,8 @@ const handle = mount(stage, (ctx) => {
     return b;
   };
   const player = createPlayer();
-  const bodies = packBodies(player.position);
+  let lampTurn = 0;
+  const bodies = packBodies(player.position, lampTurn);
   const cameraBuffer = buffer(192, GPUBufferUsage.UNIFORM);
   const uniformBuffer = buffer(packUniforms(uniforms).byteLength, GPUBufferUsage.UNIFORM);
   const bodyBuffer = buffer(bodies.byteLength, GPUBufferUsage.STORAGE);
@@ -59,8 +62,8 @@ const handle = mount(stage, (ctx) => {
 
   const layout = (...bindGroupLayouts: GPUBindGroupLayout[]) => device.createPipelineLayout({ bindGroupLayouts });
   const depthStencil: GPUDepthStencilState = { format: depthFormat, depthWriteEnabled: true, depthCompare: "less" };
-  const sceneModule = shader(common + hash + shadowPcf + sceneCode, "Test level");
-  const fogModule = shader(common + fogCode, "Fog plane");
+  const sceneModule = shader(common + hash + shadowPcf + lampCode + sceneCode, "Test level");
+  const fogModule = shader(common + lampCode + fogCode, "Fog plane");
   const caster = device.createRenderPipeline({
     layout: layout(worldLayout),
     vertex: { module: sceneModule, entryPoint: "vsShadow" },
@@ -147,7 +150,7 @@ const handle = mount(stage, (ctx) => {
       const { viewProj, invViewProj } = view(eye, target, 50 * degree, canvas.width / canvas.height);
       const light = snapOrthoLightMatrix([-sun[0], -sun[1], -sun[2]], [0, 0, 0], shadowRadius, shadowSize);
       [viewProj, invViewProj, light].forEach((matrix, i) => device.queue.writeBuffer(cameraBuffer, i * 64, matrix));
-      device.queue.writeBuffer(bodyBuffer, 0, packBodies(player.position));
+      device.queue.writeBuffer(bodyBuffer, 0, packBodies(player.position, lampTurn += dt * look.lampSpeed));
       device.queue.writeBuffer(uniformBuffer, 0, packUniforms(Object.assign(uniforms, look, {
         player: [...player.position, pill.radius], motion: [...player.velocity, 0], sun: [...sun, 0], eye: [...eye, 0],
         dt: Math.min(dt, 1 / 30), time,
@@ -156,19 +159,19 @@ const handle = mount(stage, (ctx) => {
 
       const encoder = device.createCommandEncoder();
       fluid.encode(encoder, timer?.timestampWrites("fluid"));
-      const drawBodies = (pass: GPURenderPassEncoder, pipeline: GPURenderPipeline) => {
+      const drawBodies = (pass: GPURenderPassEncoder, pipeline: GPURenderPipeline, count: number) => {
         pass.setPipeline(pipeline);
         pass.setBindGroup(0, worldGroup);
-        pass.draw(segments * 17 * 6, bodies.length / 8);
+        pass.draw(segments * 17 * 6, count);
       };
-      shadow.encode(encoder, (pass) => drawBodies(pass, caster), undefined);
+      shadow.encode(encoder, (pass) => drawBodies(pass, caster, bodies.length / 8 - lampCount), undefined);
       const scenePass = encoder.beginRenderPass({
-        colorAttachments: [{ view: views.color, resolveTarget: views.light, clearValue: [0.3, 0.38, 0.5, 1], loadOp: "clear", storeOp: "discard" }],
+        colorAttachments: [{ view: views.color, resolveTarget: views.light, clearValue: [0.3 * look.sky, 0.38 * look.sky, 0.5 * look.sky, 1], loadOp: "clear", storeOp: "discard" }],
         depthStencilAttachment: { view: views.depth, depthClearValue: 1, depthLoadOp: "clear", depthStoreOp: "store" },
         timestampWrites: timer?.timestampWrites("scene"),
       });
       scenePass.setBindGroup(1, solidGroup);
-      drawBodies(scenePass, solid);
+      drawBodies(scenePass, solid, bodies.length / 8);
       scenePass.end();
       const fogPass = encoder.beginRenderPass({
         colorAttachments: [{ view: views.light, loadOp: "load", storeOp: "store" }],

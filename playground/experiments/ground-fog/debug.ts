@@ -35,9 +35,13 @@ export default configure({
       refill: num("Refill", 0, 2, 0.01, "How fast the fog goes back to its rest level"),
     });
     bind("Light", {
+      lamps: num("Lamps", 0, 4, 0.01),
+      lampSpeed: num("Lamp speed", 0, 3, 0.01, "Radians per second"),
+      sunlight: num("Sunlight", 0, 2, 0.01),
+      sky: num("Sky light", 0, 2, 0.01),
       azimuth: num("Sun azimuth", 0, 360, 1),
       elevation: num("Sun height", 5, 85, 1),
       exposure: num("Exposure", 0.2, 4, 0.01),
-    }, false);
+    });
   },
 });

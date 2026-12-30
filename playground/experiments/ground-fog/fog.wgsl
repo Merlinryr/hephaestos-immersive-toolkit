@@ -1,5 +1,3 @@
-@group(0) @binding(0) var<uniform> camera: Camera;
-@group(0) @binding(1) var<uniform> u: Scene;
 @group(1) @binding(0) var shadowMap: texture_depth_2d;
 @group(1) @binding(1) var compare: sampler_comparison;
 @group(1) @binding(2) var surface: texture_2d<f32>;
@@ -49,6 +47,15 @@ fn pixelNoise(p: vec2f) -> f32 { return fract(52.9829189 * fract(dot(p, vec2f(0.
 
   let sun = u.sun.xyz;
   let phase = 0.55 + 0.23 / pow(1.49 - 1.4 * dot(dir, sun), 1.5); // isotropic + forward lobe, g = 0.7
+  let e = 0.08;
+  let slope = vec2f(fogAt(v.world.xz + vec2f(e, 0)).x - fogAt(v.world.xz - vec2f(e, 0)).x, fogAt(v.world.xz + vec2f(0, e)).x - fogAt(v.world.xz - vec2f(0, e)).x);
+  let n = normalize(vec3f(-slope.x, 2.0 * e, -slope.y));
+  // Shadow and relief of the lamps change little inside the thin fog: once for each pixel.
+  var lampGain: array<f32, lampCount>;
+  for (var i = 0u; i < lampCount; i++) {
+    let ray = lampAt(i) - v.world;
+    if (lampReaches(ray)) { lampGain[i] = (0.35 + 0.65 * saturate(dot(n, normalize(ray)))) * lampShadow(i, v.world); }
+  }
   let count = max(u.taps, 1.0);
   let jitter = pixelNoise(v.clip.xy);
   var clear = 1.0;
@@ -64,8 +71,13 @@ fn pixelNoise(p: vec2f) -> f32 { return fract(52.9829189 * fract(dot(p, vec2f(0.
     let stop = 1.0 - exp(-amount * u.density * span);
     let above = p + sun * 0.4;
     let cover = max(depth, 0.0) + 2.0 * max(fogAt(above.xz).x - above.y, 0.0);
-    let direct = sunColor * 0.42 * phase * exp(-0.55 * u.density * cover) * sunlit(p);
-    glow += clear * stop * (direct + skyColor * (0.45 + 0.55 * exp(-1.5 * max(depth, 0.0))));
+    let direct = sunColor * u.sunlight * 0.42 * phase * exp(-0.55 * u.density * cover) * sunlit(p);
+    var lamps = vec3f(0);
+    for (var j = 0u; j < lampCount; j++) {
+      if (lampGain[j] > 0.0) { lamps += lampLight(j, lampAt(j) - p) * lampGain[j]; }
+    }
+    lamps *= exp(-0.8 * u.density * max(depth, 0.0));
+    glow += clear * stop * (direct + lamps + skyColor * u.sky * (0.45 + 0.55 * exp(-1.5 * max(depth, 0.0))));
     clear *= 1.0 - stop;
   }
   return vec4f(glow, 1.0 - clear);

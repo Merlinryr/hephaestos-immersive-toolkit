@@ -1,6 +1,3 @@
-@group(0) @binding(0) var<uniform> camera: Camera;
-@group(0) @binding(1) var<uniform> u: Scene;
-@group(0) @binding(2) var<storage, read> bodies: array<Body>;
 @group(1) @binding(0) var shadowMap: texture_depth_2d;
 @group(1) @binding(1) var compare: sampler_comparison;
 
@@ -9,6 +6,7 @@ struct Solid {
   @location(0) world: vec3f,
   @location(1) normal: vec3f,
   @location(2) @interpolate(flat) kind: f32,
+  @location(3) @interpolate(flat) body: u32,
 }
 
 // One lathe of 17 strips gives every body. The middle strip is the side; a box snaps the circle to 4 corners.
@@ -22,7 +20,7 @@ fn lathe(vertex: u32, body: Body) -> Solid {
   let circle = vec2f(cos(angle), sin(angle));
   var o: Solid;
   o.kind = body.kind;
-  if (body.kind == pillKind) {
+  if (body.kind == pillKind || body.kind == lampKind) {
     let tilt = select(f32(line) / 8.0 - 1.0, (f32(line) - 9.0) / 8.0, top) * 1.5707963;
     o.normal = vec3f(circle * cos(tilt), sin(tilt)).xzy;
     let core = body.half.y - body.half.x;
@@ -39,6 +37,7 @@ fn lathe(vertex: u32, body: Body) -> Solid {
 @vertex fn vs(@builtin(vertex_index) vertex: u32, @builtin(instance_index) i: u32) -> Solid {
   var o = lathe(vertex, bodies[i]);
   o.clip = camera.viewProj * vec4f(o.world, 1);
+  o.body = i;
   return o;
 }
 @vertex fn vsShadow(@builtin(vertex_index) vertex: u32, @builtin(instance_index) i: u32) -> @builtin(position) vec4f {
@@ -58,6 +57,7 @@ fn lines(p: vec2f, pixel: vec2f) -> f32 {
   let view = normalize(u.eye.xyz - v.world);
   let pixel = fwidth(v.world);
   let face = normalize(cross(dpdx(v.world), dpdy(v.world)));
+  if (v.kind == lampKind) { return vec4f(lampColors[v.body - firstLamp()] * u.lamps, 1); }
   var n = face * sign(dot(face, view));
   if (v.kind == pillKind || (v.kind == columnKind && abs(n.y) < 0.5)) { n = normalize(v.normal); }
 
@@ -75,5 +75,13 @@ fn lines(p: vec2f, pixel: vec2f) -> f32 {
   let facing = saturate(dot(n, sun));
   let gloss = 0.12 * pow(saturate(dot(n, normalize(view + sun))), 40.0) * sign(facing);
   let lit = shadowPcf(shadowMap, compare, camera.light, v.world, n, sun, shadowTexel, 2.5, v.clip.xy);
-  return vec4f(albedo * skyColor * (0.65 + 0.35 * n.y) + (albedo * facing + gloss) * lit * sunColor * 0.6, 1);
+  var light = albedo * skyColor * u.sky * (0.65 + 0.35 * n.y) + (albedo * facing + gloss) * lit * sunColor * u.sunlight * 0.6;
+  for (var i = 0u; i < lampCount; i++) {
+    let ray = lampAt(i) - v.world;
+    if (!lampReaches(ray)) { continue; }
+    let l = normalize(ray);
+    let shine = 0.25 * pow(saturate(dot(n, normalize(view + l))), 40.0);
+    light += (albedo + shine) * saturate(dot(n, l)) * lampLight(i, ray) * lampShadow(i, v.world);
+  }
+  return vec4f(light, 1);
 }

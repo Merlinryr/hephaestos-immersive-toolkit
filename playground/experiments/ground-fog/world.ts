@@ -7,7 +7,8 @@ const jumpSpeed = 6;
 const gravity = 16;
 const wall = { half: 0.25, height: 3 };
 
-export const kinds = { box: 0, column: 1, pill: 2 };
+export const kinds = { box: 0, column: 1, pill: 2, lamp: 3 };
+export const lampCount = 5;
 interface Body { kind: number; center: Vec3; half: Vec3 }
 const column = (x: number, z: number, radius = 0.6): Body => ({ kind: kinds.column, center: [x, 2, z], half: [radius, 2, radius] });
 const side = arena / 2 + wall.half;
@@ -17,11 +18,22 @@ const walls = [[side, 0], [-side, 0], [0, side], [0, -side]].map(([x, z]): Body 
 }));
 export const columns = [column(-5, -5), column(5, -5), column(-5, 1), column(5, 1), column(0, -8, 0.9)];
 
-/** The last body is the player. */
-export const packBodies = ([x, y, z]: Vec3) => new Float32Array([
+export const firstBlocker = 1 + walls.length;
+
+// Two lamps turn inside the columns, three turn the other way outside them.
+const lamp = (i: number, turn: number): Body => {
+  const inner = i < 2;
+  const angle = inner ? turn + i * Math.PI : i * Math.PI * 2 / 3 - turn * 0.6;
+  const radius = inner ? 3 : 9.8;
+  return { kind: kinds.lamp, center: [Math.sin(angle) * radius, 1.1 + 0.25 * Math.sin(turn * 2 + i), Math.cos(angle) * radius], half: [0.12, 0.12, 0.12] };
+};
+
+/** Floor and walls, then what stops the light of a lamp: columns and player. The lamps are last. turn: angle of the lamps in radians. */
+export const packBodies = ([x, y, z]: Vec3, turn: number) => new Float32Array([
   { kind: kinds.box, center: [0, -0.5, 0], half: [side, 0.5, side] },
   ...walls, ...columns,
   { kind: kinds.pill, center: [x, y + pill.half, z], half: [pill.radius, pill.half, pill.radius] },
+  ...Array.from({ length: lampCount }, (_, i) => lamp(i, turn)),
 ].flatMap(({ kind, center, half }) => [...center, kind, ...half, 0]));
 
 export interface Intent { x: number; z: number; run: boolean; jump: boolean }

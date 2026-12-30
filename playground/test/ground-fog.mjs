@@ -63,7 +63,7 @@ try {
   assert(escapes.top > 0.8, `The jump is ${escapes.top} m high`);
 
   // Without noise the fog at rest is a constant picture.
-  await page.evaluate(async () => { Object.assign((await import("/experiments/ground-fog/settings.ts")).look, { view: 1, relief: 0, refill: 0.5 }); });
+  await page.evaluate(async () => { Object.assign((await import("/experiments/ground-fog/settings.ts")).look, { view: 1, relief: 0, refill: 0.5, lamps: 0, lampSpeed: 0 }); });
   const shot = (name) => page.locator("canvas").screenshot({ path: out && `${out}/${name}.png`, style: "#keys{display:none}" });
   await run(page, 1);
   const rest = await shot("rest");
