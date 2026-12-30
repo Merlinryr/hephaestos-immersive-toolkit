@@ -1,5 +1,7 @@
 node_modules
 dist
+.wrangler
 *.mp4
-playground/public/
+playground/public/*
+!playground/public/_headers
 /.claude/

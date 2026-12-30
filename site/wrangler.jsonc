@@ -1,0 +1,12 @@
+{
+  "name": "hephaestos-site",
+  "compatibility_date": "2025-07-15",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "hephaestos.merlinroyer.com", "custom_domain": true }
+  ]
+}

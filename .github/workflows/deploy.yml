@@ -1,0 +1,68 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - packages/kit/**
+      - site/**
+      - playground/**
+      - package.json
+      - pnpm-lock.yaml
+      - .github/workflows/deploy.yml
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Worker target to deploy
+        type: choice
+        default: all
+        options: [all, site, lab]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm size
+
+      - name: Build site
+        if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'site'
+        run: pnpm site:build
+
+      - name: Deploy hephaestos-site
+        if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'site'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: site
+          wranglerVersion: '4'
+
+      - name: Build playground
+        if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'lab'
+        run: pnpm play:build
+
+      - name: Deploy lab-hephaestos
+        if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'lab'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: playground
+          wranglerVersion: '4'

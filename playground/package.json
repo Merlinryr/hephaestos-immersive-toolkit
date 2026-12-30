@@ -12,6 +12,7 @@
     "test:silpom": "node test/silpom.mjs",
     "test:particle-field": "pnpm run build && node test/particle-field.mjs",
     "preview": "vite preview",
+    "test": "node --test \"worker.test.ts\"",
     "capture": "vite build && node test/capture.mjs"
   },
   "dependencies": {
