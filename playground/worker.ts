@@ -3,6 +3,7 @@ export const LAB_URL = "https://merlinroyer.com/lab";
 export const HOSTS: Record<string, string> = {
   "veil.merlinroyer.com": "veil",
   "silpom.merlinroyer.com": "silpom",
+  "fog.merlinroyer.com": "ground-fog",
 };
 
 export interface Env {

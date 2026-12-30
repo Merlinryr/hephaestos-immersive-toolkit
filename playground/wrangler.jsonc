@@ -12,6 +12,7 @@
   },
   "routes": [
     { "pattern": "veil.merlinroyer.com", "custom_domain": true },
-    { "pattern": "silpom.merlinroyer.com", "custom_domain": true }
+    { "pattern": "silpom.merlinroyer.com", "custom_domain": true },
+    { "pattern": "fog.merlinroyer.com", "custom_domain": true }
   ]
 }
