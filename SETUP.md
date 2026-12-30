@@ -40,6 +40,7 @@ This opens an SSH tunnel through [localhost.run](https://localhost.run/docs/). I
 |---|---|---|
 | `experiments/studio/` | Template scene (graph, shaders, `scene.json`) | `?debug` debug panel |
 | `experiments/particle-field/` | 3D particle field and land-only Earth | Space switches modes. Move to stir, drag to turn Earth. P pauses, F toggles fullscreen, H hides the controls. `?debug` opens every parameter, Save 4K included. |
+| `experiments/ground-fog/` | Fake volumetric ground fog: one plane, its vertices and texture moved by a 2D fluid | WASD, ZQSD or arrows move, Shift runs, Space jumps, drag to look, scroll to zoom. `?debug` opens the panel: views (height, flow, texture), plane, texture, fluid and light. |
 | `experiments/silpom/` | POM and silhouette POM side by side, procedural 4K material | Drag the divider to compare, drag the shape to turn it, scroll to zoom. `?debug` opens the panel: inspection views (normals, height, occlusion, shadow, step count), the steps of both techniques, stones, moss, light and GPU time. `?reference` replaces SilPOM with a slow brute-force march. |
 | `experiments/scroll/` | Scroll-linked and inline canvases, input | |
 | `experiments/styles/` | An automatic show: one garden in three looks, from the same passes | `?style=natural`, `painted` or `cel` holds one look. `?debug` shows GPU times |
@@ -55,6 +56,7 @@ pnpm play:build                             # type-check + production build of t
 pnpm --filter playground test:studio        # debug panel, real Chrome WebGPU
 pnpm --filter playground test:styles        # every style compiles and gives its own picture
 pnpm --filter playground test:silpom       # SilPOM against a brute-force march, and the divider
+pnpm --filter playground test:ground-fog   # the player stays in the level, pushes the fog, and the fog comes back
 pnpm --filter playground test:particle-field # WebGPU rendering, morph, cursor, controls and 4K PNG
 pnpm --filter playground test:particle-field --bench # 4K live playback, needs an 80 Hz or faster display
 ```

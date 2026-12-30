@@ -10,6 +10,7 @@
     "test:veil": "node test/veil.mjs",
     "test:styles": "node test/styles.mjs",
     "test:silpom": "node test/silpom.mjs",
+    "test:ground-fog": "node test/ground-fog.mjs",
     "test:particle-field": "pnpm run build && node test/particle-field.mjs",
     "preview": "vite preview",
     "test": "node --test \"worker.test.ts\"",
