@@ -26,3 +26,25 @@ There is no main entry. Import each module by its path, for example `hephaestos-
 | [installation](docs/installation.md) | Idle detection, watchdog, sensor socket |
 
 Add `@webgpu/types` for TypeScript. Tier A needs a browser with WebGPU.
+
+## Agent skills and rules
+
+`hephaestos-core` ships portable rules and four Agent Skills for coding agents:
+
+- Rules: `node_modules/hephaestos-core/rules/hephaestos.md` (copy into `AGENTS.md` or import with `@node_modules/hephaestos-core/rules/hephaestos.md`).
+- Skills: `node_modules/hephaestos-core/skills/`:
+
+| Skill | Use |
+|---|---|
+| `hephaestos-workflow` | Procedural & WGSL scene architecture, baking, uniforms, debug panels, verification |
+| `gpu-gems` | Rendering techniques, pass layout, GPU compute, bottleneck optimization |
+| `shader-craft` | Writing, reviewing, and debugging WGSL shaders |
+| `graphics-glossary` | CG & GPU technical glossary (SDF, BVH, culling, PBR, SilPOM, octahedral impostors, etc.) |
+
+Install them into a project:
+
+```sh
+npx hephaestos-skills                 # copies all 4 skills to .claude/skills
+npx hephaestos-skills .agents/skills  # custom target folder
+npx hephaestos-skills --rules         # also copies rules to AGENTS.md (refuses overwrite without --force)
+```

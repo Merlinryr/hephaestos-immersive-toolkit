@@ -23,14 +23,16 @@ A WebGPU scene in vanilla TypeScript and WGSL, built with Vite on `hephaestos-co
 | `index.html` | The page and its fallback video for browsers without WebGPU |
 | `capture.mjs` | Renders the fallback video and poster |
 
-Read `node_modules/hephaestos-core/docs/<module>.md` before you use a kit module or write a helper: `shell`, `graph`, `utils`, `wgsl`, `input`, `dom`, `preload`, `assets`, `passes`, `stylized` (optional painted, cel and ink looks), `sim`, `debug`, `installation`. Import by path, for example `hephaestos-core/passes/bloom`. There is no root export.
+Read `node_modules/hephaestos-core/docs/<module>.md` before you use a kit module or write a helper: `shell`, `graph`, `utils`, `wgsl`, `input`, `dom`, `preload`, `assets`, `passes`, `stylized` (optional painted, cel and ink looks), `sim`, `debug`, `installation`. Import by path, for example `hephaestos-core/passes/bloom`. There is no root export. Portable rules also live at `node_modules/hephaestos-core/rules/hephaestos.md`.
 
 ## Skills
 
-Both are in `.claude/skills/`. If your tool does not load them by itself, open the `SKILL.md`, then only the reference file that you need.
+All four are in `.claude/skills/` (sourced from `hephaestos-core/skills/`). If your tool does not load them by itself, open the `SKILL.md`, then only the reference file that you need.
 
+- [hephaestos-workflow](.claude/skills/hephaestos-workflow/SKILL.md): procedural & WGSL scene architecture, baking, uniforms, debug panels, and WebGPU verification.
 - [gpu-gems](.claude/skills/gpu-gems/SKILL.md): choose the technique and the pass layout. Read it before you design a rendering feature or optimize one.
 - [shader-craft](.claude/skills/shader-craft/SKILL.md): write the shader. Read it before you write, review or debug WGSL.
+- [graphics-glossary](.claude/skills/graphics-glossary/SKILL.md): definitions, math, trade-offs, and WebGPU hooks for CG/GPU terms (SDF, BVH, culling, PBR, SilPOM, octahedral impostors, etc.).
 
 ## Coding rules
 

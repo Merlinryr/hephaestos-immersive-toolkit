@@ -17,7 +17,7 @@ When speaking directly to a human (and, ideally, when composing text that a huma
 ## Research and references
 
 - Always take the given references as ground truth for your work
-- Always refer to the gpu-gems and shader-craft skills (`packages/create-hephaestos/template/.claude/skills/`) for optimization and good practices
+- Always refer to the agent skills in `packages/kit/skills/` (`hephaestos-workflow`, `gpu-gems`, `shader-craft`, `graphics-glossary`) and portable rules in `packages/kit/rules/hephaestos.md` for workflow, optimization, terminology, and good practices
 
 ## Coding rules
 

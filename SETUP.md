@@ -63,7 +63,7 @@ pnpm --filter playground test:particle-field --bench # 4K live playback, needs a
 
 The browser tests need `pnpm play:build` first. They use your installed Chrome through `playwright-core`.
 
-The particle field runs at the display pixel ratio up to 8.29 MP. The color button opens the Copper and Silver looks, three color stops, focus, aperture, bloom and lattice controls. **Save 4K** renders a clean 3840 × 2160 PNG. Use `?mode=earth`, `?look=silver` or `?clean` to set the initial view.
+The particle field runs at the display pixel ratio up to 8.29 MP. The color button opens the Copper and Silver looks, three color stops, focus, aperture, bloom and lattice controls. **Save 4K** renders a clean 3840 × 2160 PNG. **Export JSON** in the debug panel downloads the current settings. Press `1` or `2` (or `Space`) to switch between the free field and the globe. Use `?mode=earth`, `?look=silver` or `?clean` to set the initial view. The globe returns to the free field after 30 s without input. Use `?idle=<seconds>` to change this delay.
 
 Measure live playback with `--bench`. The kit's `?capture` mode steps at a fixed 1/60 s and waits for the GPU. If 4K slows down, check free GPU memory and compare per-pass timings with `?debug` and `window.particleStats`. Shared GPU memory can make full-resolution blending much slower. Bloom starts at quarter resolution on 4K frames.
 
@@ -109,7 +109,7 @@ The new project contains:
 - `scene.ts`: step implementations.
 - `shaders/`: WGSL files.
 - `main.ts`: mounts the scene. Add `?debug` to the URL for the debug panel.
-- `AGENTS.md` and `.claude/skills/`: project brief, rules and the `gpu-gems` and `shader-craft` skills for coding agents.
+- `AGENTS.md` and `.claude/skills/`: project brief, rules, and the `hephaestos-workflow`, `gpu-gems`, `shader-craft`, and `graphics-glossary` skills (source of truth: `packages/kit/skills/`).
 - `pnpm capture`: renders `public/capture.mp4` and `public/poster.png` (the WebGPU fallback). Needs `ffmpeg`.
 
 ## 7. Release

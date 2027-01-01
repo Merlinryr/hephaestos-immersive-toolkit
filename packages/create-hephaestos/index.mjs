@@ -22,6 +22,14 @@ try { version = read("../kit/package.json").version; } catch { version = read("p
 
 cpSync(new URL("template", import.meta.url), dir, { recursive: true });
 renameSync(`${dir}/_gitignore`, `${dir}/.gitignore`);
+const packedSkills = new URL("skills", import.meta.url);
+const localSkills = new URL("../kit/skills", import.meta.url);
+const skillsSource = existsSync(packedSkills) ? packedSkills : existsSync(localSkills) ? localSkills : undefined;
+if (!skillsSource) {
+  console.error("Could not locate bundled Hephaestos skills.");
+  process.exit(1);
+}
+cpSync(skillsSource, `${dir}/.claude/skills`, { recursive: true });
 const file = `${dir}/package.json`;
 const pkg = JSON.parse(readFileSync(file, "utf8"));
 pkg.name = basename(dir);

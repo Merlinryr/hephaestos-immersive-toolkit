@@ -73,9 +73,10 @@ Snippets are GLSL as in the source; translate to WGSL (see "This project" below)
 
 ## This project (WebGPU + WGSL, `hephaestos-core`)
 
-- **Reuse:** before writing a hash, noise, colour or tone map function, check `hephaestos-core/wgsl` (`node_modules/hephaestos-core/docs/wgsl.md`), then `shaders/`.
+- **Reuse:** before writing a hash, noise, colour, lens or tone map function, check `hephaestos-core/wgsl` and its texture-backed subpaths (`wgsl/film`, `wgsl/noise-texture`, `wgsl/wind`), plus `hephaestos-core/stylized/*` (`light`, `surface`, `outline`, `brush`). Docs: `node_modules/hephaestos-core/docs/`.
+- **Companion skills:** `hephaestos-workflow` (scene architecture, WGSL concatenation, baking, uniform packing, debug and verification), `gpu-gems` (technique and pass layout selection, profiling), and `graphics-glossary` (technical definitions, math, trade-offs and WebGPU hooks).
 - **Tonemapping/output:** `shaders/tonemap.wgsl` runs once, as the last step. Everything before it is linear HDR, so bloom thresholds are linear values. `createGrade` from `hephaestos-core/passes/grade` tone maps, encodes and dithers too: use it in place of the `Tonemap` step, not after it.
-- **Render targets holding HDR or accumulated data:** `rgba16float`. Colour textures: an `-srgb` format; data textures (normals, noise, LUTs): a linear format.
+- **Render targets holding HDR or accumulated data:** `rgba16float` (or `rg11b10ufloat` when `rg11b10ufloat-renderable` is available). Colour textures: an `-srgb` format; data textures (normals, noise, LUTs): a linear format.
 - **WGSL equivalents:** `dpdx`, `dpdy`, `fwidth`, `mix`, `smoothstep`, `fract`; `select(b, a, cond)` for ternaries (false value first, both sides evaluated); `textureSampleLevel`, `textureSampleBias`, `textureSampleGrad` for LOD control. Derivatives and `textureSample` need uniform control flow. GLSL `mod(x, y)` is `x - y * floor(x / y)`; WGSL `%` keeps the sign of `x`.
 - **Heavy, static fields** (noise, height, gradients): bake once into a texture, sample in fragment (rule 9). `hephaestos-core/wgsl/noise-texture` does this for noise.
 

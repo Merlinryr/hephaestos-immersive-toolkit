@@ -1,6 +1,6 @@
 {
   "name": "create-hephaestos",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "license": "MIT",
   "description": "Scaffold a Hephaestos WebGPU project",
@@ -14,10 +14,13 @@
   },
   "files": [
     "index.mjs",
-    "template"
+    "template",
+    "skills"
   ],
   "scripts": {
-    "typecheck": "tsc -p template/tsconfig.json --noEmit"
+    "typecheck": "tsc -p template/tsconfig.json --noEmit",
+    "prepack": "node -e \"import('node:fs').then(f=>f.cpSync('../kit/skills','skills',{recursive:true}))\"",
+    "postpack": "node -e \"import('node:fs').then(f=>f.rmSync('skills',{recursive:true,force:true}))\""
   },
   "devDependencies": {
     "hephaestos-core": "workspace:*",

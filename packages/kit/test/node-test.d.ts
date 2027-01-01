@@ -19,6 +19,32 @@ declare module "node:assert/strict" {
 }
 
 declare module "node:fs" {
-  export function readdirSync(path: URL, options: { recursive: true; encoding: "utf8" }): string[];
-  export function readFileSync(path: URL, encoding: "utf8"): string;
+  export function readdirSync(path: string | URL, options: { recursive: true; encoding: "utf8" }): string[];
+  export function readdirSync(path: string | URL): string[];
+  export function readFileSync(path: string | URL, encoding: "utf8"): string;
+  export function existsSync(path: string | URL): boolean;
+  export function mkdtempSync(prefix: string): string;
+  export function rmSync(path: string | URL, options?: { recursive?: boolean; force?: boolean }): void;
+  export function statSync(path: string | URL): { size: number; isFile(): boolean };
+}
+
+declare module "node:os" {
+  export function tmpdir(): string;
+}
+
+declare module "node:path" {
+  export function join(...paths: string[]): string;
+}
+
+declare module "node:child_process" {
+  export function execFileSync(file: string, args?: string[], options?: { cwd?: string; encoding?: "utf8" }): string;
+}
+
+declare module "node:url" {
+  export function fileURLToPath(url: URL | string): string;
+}
+
+declare module "node:process" {
+  const proc: { execPath: string };
+  export default proc;
 }

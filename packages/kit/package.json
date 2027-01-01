@@ -1,6 +1,6 @@
 {
   "name": "hephaestos-core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "license": "MIT",
   "description": "WebGPU building blocks for immersive websites and installations",
@@ -19,7 +19,9 @@
   "files": [
     "dist",
     "docs",
-    "THIRD_PARTY.md"
+    "bin",
+    "rules",
+    "skills"
   ],
   "exports": {
     "./shell": {
@@ -164,7 +166,8 @@
     }
   },
   "bin": {
-    "hephaestos-mesh": "./dist/assets/cli.js"
+    "hephaestos-mesh": "./dist/assets/cli.js",
+    "hephaestos-skills": "./bin/skills.mjs"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

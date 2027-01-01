@@ -70,8 +70,8 @@ Tags `[GG<book>-<chapter>]` resolve via the index. "Modern:" bullets are later a
 ## This project (WebGPU + WGSL, `hephaestos-core`)
 
 - The books' render-to-texture "GPGPU" passes map to compute shaders with storage buffers or textures: scatter and atomics are allowed, so prefer the modern bullet whenever a chapter works around a 2004 limitation.
-- Check the kit before building a technique: `hephaestos-core/passes/*` has bloom, grade, mip chain, TAA, shadow maps, fog and GPU timing; `hephaestos-core/sim/*` has fluid and particles. Docs: `node_modules/hephaestos-core/docs/`.
-- For shader-level details (tonemapping curves, noise, AA, NaN guards, WGSL equivalents, render-target formats), follow `shader-craft`. This skill decides which technique and pass layout to use; `shader-craft` decides how to write the shader.
+- Check the kit before building a technique: `hephaestos-core/passes/*` has `bloom`, `grade`, `mipchain`, `taa`, `shadow`, `fog`, `ao`, `dof` and `timing`; `hephaestos-core/sim/*` has `fluid` and `particles`; `hephaestos-core/stylized/*` has `light`, `surface`, `outline` and `brush`. Docs: `node_modules/hephaestos-core/docs/`.
+- Companion skills: `hephaestos-workflow` (scene architecture, procedural baking, WGSL assembly, debug and verification), `shader-craft` (per-shader WGSL craft, tonemapping curves, noise, AA, NaN guards, formats), and `graphics-glossary` (concise term definitions, math, trade-offs and WebGPU hooks). This skill decides which technique and pass layout to use.
 - Reuse before adding: a new technique helper (scan, SH projection, blur chain, cascades) goes into shared utils once, not inline per scene.
 
 ## Coverage notes

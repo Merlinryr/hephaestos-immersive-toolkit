@@ -17,4 +17,4 @@ npm create hephaestos my-scene
 
 To work on the kit itself, read [SETUP.md](SETUP.md).
 
-[MIT license](LICENSE). See also the [third-party notices](packages/kit/THIRD_PARTY.md).
+[MIT license](LICENSE).
